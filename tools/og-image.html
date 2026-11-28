@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Source of assets/og.png (1200×630). See README.md for how to rebuild it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>doji share image</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  /* Always doji's dark theme, whatever the system uses. */
+  body {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #151412;
+    color: #ece7de;
+  }
+
+  .mark {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin: 52px 0 0 64px;
+    font-size: 112px;
+    font-weight: 800;
+    font-stretch: 118%;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .mark img {
+    width: 112px;
+    height: 112px;
+  }
+
+  .line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 214px;
+    height: 4px;
+    background: #f0a04b;
+  }
+
+  .shot {
+    position: absolute;
+    left: 64px;
+    top: 250px;
+    width: 1072px;
+    border: 1px solid #2e2b27;
+    border-radius: 12px;
+  }
+</style>
+</head>
+<body>
+  <div class="mark"><img src="../favicon.svg" alt="">doji</div>
+  <div class="line"></div>
+  <img class="shot" src="../assets/shots/doji-dark.webp" alt="">
+</body>
+</html>
