@@ -57,6 +57,8 @@
         <li><a href="#sync">When it syncs</a></li>
         <li><a href="#first-time">The first time</a></li>
         <li><a href="#two-computers">Two computers</a></li>
+        <li><a href="#when-it-asks">When it asks instead of merging</a></li>
+        <li><a href="#versions">Different versions</a></li>
         <li><a href="#offline">Offline</a></li>
         <li><a href="#sign-out">Signing out</a></li>
         <li><a href="#expired">Expired session</a></li>
@@ -77,11 +79,11 @@
       </ul>
 
       <h2 id="copy">Where the copy lives</h2>
-      <p>In the <code>state.json</code> file of a <code>doji</code> folder in “My Drive”. It holds the same as <code>data/state.json</code>: watchlists, drawings, alerts, notes and positions.</p>
-      <p>Your Telegram and Twelve Data keys, <code>data/cache/</code> and your Google session are not uploaded.</p>
+      <p>In the <code>state.json</code> file of a <code>doji</code> folder in “My Drive”. It holds the same as <code>data/state.json</code>: watchlists, drawings, alerts, notes and positions, and records which version of doji wrote it.</p>
+      <p>Your Telegram keys and those of the backup data sources, <code>data/cache/</code> and your Google session are not uploaded.</p>
 
       <h2 id="sync">When it syncs</h2>
-      <p>doji checks Drive and brings the copy over if it is newer:</p>
+      <p>doji checks Drive and brings over whatever has changed:</p>
       <ul>
         <li>when it starts;</li>
         <li>when you sign in;</li>
@@ -95,7 +97,8 @@
       <h2 id="first-time">The first time</h2>
       <ul>
         <li>If this computer has no settings yet, doji uses the ones in Drive without asking.</li>
-        <li>If both exist and differ, doji asks which one to keep (“Keep this computer’s” or “Use Google Drive’s”) and shows the watchlists, symbols, drawings and date of each. Until you answer, nothing is uploaded or changed.</li>
+        <li>If there are none in Drive either, nothing is uploaded: factory defaults don’t replace anyone’s settings. The first one goes up with your first change; if another computer has uploaded its own by then, doji asks.</li>
+        <li>If both exist and differ, doji asks which one to keep (“Keep this computer’s” or “Use Google Drive’s”) and shows the watchlists, symbols, drawings and date of each. The question is in “Settings”, and while it waits the top bar warns you (“Google Drive differs. Choose in Settings.”). Until you answer, nothing is uploaded or changed.</li>
         <li>The copy you don’t choose is saved first in <code>data/state.json.bak-…</code>.</li>
       </ul>
       <h3>If something changes while you decide</h3>
@@ -106,19 +109,37 @@
       </ul>
 
       <h2 id="two-computers">Two computers</h2>
-      <p>The latest change wins.</p>
-      <h3>When the Drive copy wins</h3>
-      <p>When the Drive copy replaces this computer’s, doji first saves the local one in <code>data/state.json.bak-…</code>, and the top bar tells you (“Your settings were replaced by the copy in Google Drive.”). You also see that notice when you open doji in the browser, if the change arrived while you weren’t looking and doji has kept running since.</p>
-      <p>If a change can’t be saved because Drive had a newer copy, the tab reloads with the Drive one and the notice also says that last change wasn’t saved (“Replaced by Google Drive. Last change not saved.”).</p>
-      <p>If an alert fires just as a Drive copy arrives in which it is no longer on (or, if it repeats, in which it already fired that day), you aren’t notified.</p>
-      <h3>When this computer wins</h3>
-      <p>The previous copy stays in Drive, in the file’s version history (“Manage versions”), which Drive keeps for a limited time (generally 30 days or 100 versions).</p>
+      <p>doji merges, field by field, what has changed in each place since the last time they caught up. If you write a note on one and set a flag on the other, both end up with both, even if one was offline. Each watchlist and its symbols, and each drawing, alert, note, flag, position, filter, average and setting, are merged separately.</p>
+      <ul>
+        <li>Only when both change the same thing does one have to be chosen, and the copy changed later wins, only for that. Where a drawing is (its points and levels) counts as one thing, and its alert as another, so that half a change from each side isn’t put together; the same goes for the order of a list.</li>
+        <li>If you delete something on one computer and change it on the other, it stays: that way nothing is lost, though you may have to delete it again.</li>
+        <li>If an alert fires, or you remove it, on one computer while on another you move its line, the line stays where you moved it, with the alert on.</li>
+        <li>An alert that both computers have seen fire (less than two minutes apart) appears once in the history.</li>
+      </ul>
+      <h3>The backups</h3>
+      <p>Before the merge, or the Drive copy, changes this computer’s settings, doji saves the local ones in <code>data/state.json.bak-…</code>; whatever didn’t win is there. What didn’t win and was already in Drive stays in the file’s version history (“Manage versions”), which Drive keeps for a limited time (generally 30 days or 100 versions).</p>
+      <h3>The notices</h3>
+      <p>The top bar tells you what happened: “Your settings were replaced by the copy in Google Drive.” if this computer had nothing to add, or “Your settings were merged with the changes in Google Drive.” if changes from both were put together. You also see the notice when you open doji in the browser, if it happened while you weren’t looking, even if doji has restarted.</p>
+      <p>If a change can’t be saved because the Drive changes arrived first, the tab reloads and the notice also says that last change wasn’t saved (“Replaced by Google Drive. Last change not saved.” or “Merged with Google Drive. Last change not saved.”).</p>
+      <p>If an alert fires just as a change from Drive arrives in which it is no longer on (or, if it repeats, in which it already fired that day), you aren’t notified.</p>
+
+      <h2 id="when-it-asks">When it asks instead of merging</h2>
+      <p>doji asks instead of merging:</p>
+      <ul>
+        <li>if it doesn’t know which copy the two changes come from (for example, the first time after updating doji with changes in both places, if <code>data/google-synced.json</code> has been lost, or if the Drive copy was made without seeing this computer’s, such as a file deleted and created again by another computer that never had it, or two computers that have uploaded several times without seeing each other, and sometimes when a doji older than the merge has written in between);</li>
+        <li>if there is a readable copy in Drive, but some part of it or of <code>data/state.json</code> isn’t;</li>
+        <li>or if the merge would go over what doji keeps (20 watchlists, 30 filters, 6 averages or 12 symbols in the ticker) or would leave you with no watchlist.</li>
+      </ul>
+      <p>The question and its buttons are the same as the first time.</p>
+
+      <h2 id="versions">Different versions</h2>
+      <p>If another of your computers writes the Drive copy with a newer or older doji, “Settings” says so for 14 days, or until this one has the same version (“Another of your computers has a newer doji…” or “…an older doji…”). Fields this doji doesn’t know are kept when reading, saving, merging and uploading.</p>
 
       <h2 id="offline">Offline</h2>
       <p>Everything keeps working and is saved on your computer. “Settings” tells you, and doji tries again: after 30 seconds, then less and less often, down to once every five minutes.</p>
 
       <h2 id="sign-out">Signing out</h2>
-      <p>“Sign out” deletes <code>data/google.json</code> and asks Google to withdraw the permission.</p>
+      <p>“Sign out” deletes <code>data/google.json</code> and <code>data/google-synced.json</code> and asks Google to withdraw the permission.</p>
       <ul>
         <li>The file stays in your Drive; if you don’t want it, delete it from Drive.</li>
         <li>When Google withdraws the permission, doji loses it for your whole account: your other computers will say the session has expired and you’ll have to sign in again on them. They keep their settings and, when you sign in with the same account, they carry on without asking anything.</li>

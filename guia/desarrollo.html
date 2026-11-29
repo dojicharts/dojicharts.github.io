@@ -72,19 +72,21 @@
           </ul>
         </li>
         <li>«Clientes» › «Crear cliente» › tipo «App de escritorio». Copia el ID y el secreto del cliente.</li>
-        <li>Pégalos en <code>GOOGLE_CLIENT_ID</code> y <code>GOOGLE_CLIENT_SECRET</code>, en <code>server/googleClient.ts</code>, o arranca doji con las variables <code>DOJI_GOOGLE_CLIENT_ID</code> y <code>DOJI_GOOGLE_CLIENT_SECRET</code>. Google no trata como secreto el de una app de escritorio, así que puede ir en el código.</li>
+        <li>Pégalos en <code>GOOGLE_CLIENT_ID</code> y <code>GOOGLE_CLIENT_SECRET</code>, en <code>packages/core/googleClient.ts</code>, o arranca doji con las variables <code>DOJI_GOOGLE_CLIENT_ID</code> y <code>DOJI_GOOGLE_CLIENT_SECRET</code>. Google no trata como secreto el de una app de escritorio, así que puede ir en el código.</li>
       </ol>
       <h3>Probar sin Google</h3>
       <p><code>DOJI_GOOGLE_API=http://127.0.0.1:&lt;puerto&gt;</code> hace que doji hable con un Google falso en ese puerto (con cualquier ID y secreto).</p>
 
       <h2 id="proveedores">Proveedores de datos</h2>
-      <p>Todo lo que habla con Yahoo está en <code>server/provider/</code>:</p>
+      <p>Todo lo que habla con Yahoo está en <code>packages/core/provider/</code>:</p>
       <ul>
         <li><code>yahoo.ts</code>: históricos, precios y búsqueda;</li>
         <li><code>yahooStream.ts</code>: el canal en vivo;</li>
         <li><code>pricing.ts</code>: el formato de sus mensajes.</li>
       </ul>
-      <p>Cambiar de fuente es reescribir esos archivos. Las fuentes de logos están en <code>server/logoSources.ts</code>.</p>
+      <p>Cambiar de fuente es reescribir esos archivos.</p>
+      <p>Las fuentes de reserva están en la misma carpeta: <code>twelveData.ts</code>, <code>alphaVantage.ts</code> y <code>finnhub.ts</code>, con lo que comparten en <code>backupSource.ts</code>, <code>backupSymbols.ts</code> y <code>requestBudget.ts</code>.</p>
+      <p>Las fuentes de logos están en <code>packages/core/logoSources.ts</code>.</p>
 
       <h2 id="prueba">Prueba completa en Chrome</h2>
       <p><code class="nowrap">npm run smoke</code> recorre la app entera en Chrome y guarda una captura de cada paso.</p>
@@ -92,9 +94,9 @@
       <p>Arranca la app que vayas a probar con estas variables:</p>
       <ul>
         <li><code>DOJI_TEST_HOOKS=1</code>, que activa <code>PUT /api/test/prices</code> (da precios inventados al vigilante de alertas) y <code>PUT /api/test/yahoo</code> (simula que Yahoo no responde);</li>
-        <li><code>DOJI_TELEGRAM_API=http://127.0.0.1:4799</code> y <code>DOJI_TWELVE_API=http://127.0.0.1:4799</code>: la prueba levanta ahí un Telegram y un Twelve Data falsos.</li>
+        <li><code>DOJI_TELEGRAM_API=http://127.0.0.1:4799</code>, <code>DOJI_TWELVE_API=http://127.0.0.1:4799</code>, <code>DOJI_ALPHA_VANTAGE_API=http://127.0.0.1:4799</code> y <code>DOJI_FINNHUB_API=http://127.0.0.1:4799</code>: la prueba levanta ahí un Telegram, un Twelve Data, un Alpha Vantage y un Finnhub falsos.</li>
       </ul>
-      <pre class="wraps"><code>DOJI_TEST_HOOKS=1 DOJI_TELEGRAM_API=<wbr>http://127.0.0.1:4799 DOJI_TWELVE_API=http://127.0.0.1:4799 DOJI_DATA_DIR=/tmp/doji-prueba PORT=4781 npm start</code></pre>
+      <pre class="wraps"><code>DOJI_TEST_HOOKS=1 DOJI_TELEGRAM_API=<wbr>http://127.0.0.1:4799 DOJI_TWELVE_API=<wbr>http://127.0.0.1:4799 DOJI_ALPHA_VANTAGE_API=<wbr>http://127.0.0.1:4799 DOJI_FINNHUB_API=<wbr>http://127.0.0.1:4799 DOJI_DATA_DIR=/tmp/doji-prueba PORT=4781 npm start</code></pre>
       <p>Con la app en marcha, lanza la prueba en otra Terminal:</p>
       <pre class="wraps"><code>npm run smoke -- http://127.0.0.1:4781 /tmp/capturas</code></pre>
     </div>

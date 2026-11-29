@@ -72,19 +72,21 @@
           </ul>
         </li>
         <li>“Clients” › “Create client” › type “Desktop app”. Copy the client ID and secret.</li>
-        <li>Paste them into <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code>, in <code>server/googleClient.ts</code>, or start doji with the <code>DOJI_GOOGLE_CLIENT_ID</code> and <code>DOJI_GOOGLE_CLIENT_SECRET</code> variables. Google doesn’t treat a desktop app’s secret as secret, so it can live in the code.</li>
+        <li>Paste them into <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code>, in <code>packages/core/googleClient.ts</code>, or start doji with the <code>DOJI_GOOGLE_CLIENT_ID</code> and <code>DOJI_GOOGLE_CLIENT_SECRET</code> variables. Google doesn’t treat a desktop app’s secret as secret, so it can live in the code.</li>
       </ol>
       <h3>Testing without Google</h3>
       <p><code>DOJI_GOOGLE_API=http://127.0.0.1:&lt;port&gt;</code> makes doji talk to a fake Google on that port (with any ID and secret).</p>
 
       <h2 id="providers">Data providers</h2>
-      <p>Everything that talks to Yahoo is in <code>server/provider/</code>:</p>
+      <p>Everything that talks to Yahoo is in <code>packages/core/provider/</code>:</p>
       <ul>
         <li><code>yahoo.ts</code>: histories, prices and search;</li>
         <li><code>yahooStream.ts</code>: the live stream;</li>
         <li><code>pricing.ts</code>: the format of its messages.</li>
       </ul>
-      <p>Changing the source means rewriting those files. The logo sources are in <code>server/logoSources.ts</code>.</p>
+      <p>Changing the source means rewriting those files.</p>
+      <p>The backup sources are in the same folder: <code>twelveData.ts</code>, <code>alphaVantage.ts</code> and <code>finnhub.ts</code>, with what they share in <code>backupSource.ts</code>, <code>backupSymbols.ts</code> and <code>requestBudget.ts</code>.</p>
+      <p>The logo sources are in <code>packages/core/logoSources.ts</code>.</p>
 
       <h2 id="smoke-test">End-to-end test in Chrome</h2>
       <p><code class="nowrap">npm run smoke</code> goes through the whole app in Chrome and saves a screenshot of each step.</p>
@@ -92,9 +94,9 @@
       <p>Start the app you are going to test with these variables:</p>
       <ul>
         <li><code>DOJI_TEST_HOOKS=1</code>, which turns on <code>PUT /api/test/prices</code> (gives made-up prices to the alert watcher) and <code>PUT /api/test/yahoo</code> (simulates Yahoo not answering);</li>
-        <li><code>DOJI_TELEGRAM_API=http://127.0.0.1:4799</code> and <code>DOJI_TWELVE_API=http://127.0.0.1:4799</code>: the test starts a fake Telegram and a fake Twelve Data there.</li>
+        <li><code>DOJI_TELEGRAM_API=http://127.0.0.1:4799</code>, <code>DOJI_TWELVE_API=http://127.0.0.1:4799</code>, <code>DOJI_ALPHA_VANTAGE_API=http://127.0.0.1:4799</code> and <code>DOJI_FINNHUB_API=http://127.0.0.1:4799</code>: the test starts a fake Telegram, a fake Twelve Data, a fake Alpha Vantage and a fake Finnhub there.</li>
       </ul>
-      <pre class="wraps"><code>DOJI_TEST_HOOKS=1 DOJI_TELEGRAM_API=<wbr>http://127.0.0.1:4799 DOJI_TWELVE_API=http://127.0.0.1:4799 DOJI_DATA_DIR=/tmp/doji-test PORT=4781 npm start</code></pre>
+      <pre class="wraps"><code>DOJI_TEST_HOOKS=1 DOJI_TELEGRAM_API=<wbr>http://127.0.0.1:4799 DOJI_TWELVE_API=<wbr>http://127.0.0.1:4799 DOJI_ALPHA_VANTAGE_API=<wbr>http://127.0.0.1:4799 DOJI_FINNHUB_API=<wbr>http://127.0.0.1:4799 DOJI_DATA_DIR=/tmp/doji-test PORT=4781 npm start</code></pre>
       <p>With the app running, start the test in another Terminal:</p>
       <pre class="wraps"><code>npm run smoke -- http://127.0.0.1:4781 /tmp/screenshots</code></pre>
     </div>
