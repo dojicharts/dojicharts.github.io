@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primeros pasos con doji</title>
+<meta name="description" content="Instala doji en Mac, Windows o Linux, abre tu primer gráfico, crea una lista, recibe alertas en Telegram, conecta tu IA y entra con Google.">
+<link rel="canonical" href="https://dojicharts.github.io/primeros-pasos">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/primeros-pasos">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/getting-started">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/primeros-pasos">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="Primeros pasos con doji">
+<meta property="og:description" content="De la instalación a tu primera alerta en el móvil, paso a paso.">
+<meta property="og:url" content="https://dojicharts.github.io/primeros-pasos">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El logotipo de doji junto a un gráfico de velas en la aplicación">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Principal">
+    <a href="/primeros-pasos" aria-current="page">Primeros pasos</a>
+    <a href="/privacidad">Privacidad</a>
+    <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+  </nav>
+  <a class="lang" href="/en/getting-started" hreflang="en" lang="en" data-lang-switch>English</a>
+</header>
+
+<main id="contenido" class="wrap">
+  <div class="page-head">
+    <h1>Primeros pasos con doji</h1>
+    <p class="lead">De la instalación a tu primera alerta en el móvil. doji está en inglés: los nombres entre comillas son los que verás en pantalla.</p>
+  </div>
+
+  <div class="guide">
+    <nav class="toc" aria-label="Pasos">
+      <ol>
+        <li><a href="#instalar">Instalar doji</a></li>
+        <li><a href="#primer-grafico">Tu primer gráfico</a></li>
+        <li><a href="#lista">Una lista de seguimiento</a></li>
+        <li><a href="#alerta">Una alerta a Telegram</a></li>
+        <li><a href="#ia">Conectar tu IA</a></li>
+        <li><a href="#google">Entrar con Google</a></li>
+      </ol>
+    </nav>
+
+    <div class="steps">
+      <section class="step" id="instalar">
+        <h2>Instalar doji</h2>
+        <p>Necesitas dos programas gratuitos, Node 26 o posterior y git. Lo demás se hace en la Terminal, una ventana donde se escriben comandos: copia cada línea, pégala y pulsa <kbd>Enter</kbd>.</p>
+        <p>Empieza por tu sistema: <a href="#mac">Mac</a>, <a href="#windows">Windows</a> o <a href="#linux">Linux</a>.</p>
+
+        <div class="system" id="mac" data-system-steps="mac">
+          <h3>Mac <span class="yours" data-yours hidden>Tu sistema</span></h3>
+          <ol>
+            <li>Abre la Terminal: pulsa <kbd>Cmd</kbd> + <kbd>Espacio</kbd>, escribe «Terminal» y pulsa <kbd>Enter</kbd>.</li>
+            <li>Instala Node 26 o posterior desde <a href="https://nodejs.org/en/download">la página de descarga de Node</a>. Para comprobarlo, escribe <code class="nowrap">node --version</code>: tiene que responder <code>v26</code> o un número mayor.</li>
+            <li>Escribe <code class="nowrap">git --version</code>. Si no tienes git, tu Mac te ofrecerá instalar las herramientas de línea de comandos: pulsa «Instalar».</li>
+          </ol>
+          <p><a href="#arrancar">Después, descarga doji y arráncalo</a>.</p>
+        </div>
+
+        <div class="system" id="windows" data-system-steps="windows">
+          <h3>Windows <span class="yours" data-yours hidden>Tu sistema</span></h3>
+          <ol>
+            <li>Instala Node 26 o posterior desde <a href="https://nodejs.org/en/download">la página de descarga de Node</a>.</li>
+            <li>Instala git desde <a href="https://git-scm.com/downloads">git-scm.com</a>.</li>
+            <li>Abre la Terminal: en el menú Inicio, escribe «cmd» y abre «Símbolo del sistema».</li>
+            <li>Comprueba que están los dos: <code class="nowrap">node --version</code> tiene que responder <code>v26</code> o un número mayor, y <code class="nowrap">git --version</code>, la versión de git.</li>
+          </ol>
+          <p><a href="#arrancar">Después, descarga doji y arráncalo</a>.</p>
+        </div>
+
+        <div class="system" id="linux" data-system-steps="linux">
+          <h3>Linux <span class="yours" data-yours hidden>Tu sistema</span></h3>
+          <ol>
+            <li>Abre la aplicación Terminal (en muchas distribuciones, con <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd>).</li>
+            <li>Instala Node 26 o posterior desde <a href="https://nodejs.org/en/download">la página de descarga de Node</a>. Algunas distribuciones traen una versión antigua: <code class="nowrap">node --version</code> tiene que responder <code>v26</code> o un número mayor.</li>
+            <li>Instala git con el gestor de paquetes de tu distribución. En Ubuntu o Debian: <code class="nowrap">sudo apt install git</code>.</li>
+          </ol>
+          <p><a href="#arrancar">Después, descarga doji y arráncalo</a>.</p>
+        </div>
+
+        <h3 id="arrancar">Descargar doji y arrancarlo</h3>
+        <p>Es igual en los tres sistemas. Escribe estos comandos uno detrás de otro y espera a que termine cada uno:</p>
+        <pre tabindex="0"><code>git clone https://github.com/dojicharts/doji.git
+cd doji
+npm install
+npm start</code></pre>
+        <p>El primero descarga doji en una carpeta nueva y el segundo entra en ella. <code class="nowrap">npm install</code> añade lo que doji necesita y <code class="nowrap">npm start</code> lo pone en marcha; la primera vez tarda un poco más.</p>
+        <p>Cuando la Terminal diga <code>doji at http://127.0.0.1:4780</code>, abre <a href="http://127.0.0.1:4780">http://127.0.0.1:4780</a> en tu navegador. Deja la Terminal abierta mientras uses doji.</p>
+
+        <h3>Pararlo, volver a abrirlo y actualizarlo</h3>
+        <ul>
+          <li>Para parar doji, pulsa <kbd>Ctrl</kbd> + <kbd>C</kbd> en la Terminal.</li>
+          <li>Para abrirlo otro día, abre una Terminal nueva y escribe:
+            <pre tabindex="0"><code>cd doji
+npm start</code></pre>
+          </li>
+          <li>Para actualizarlo, páralo y, en una Terminal nueva, escribe:
+            <pre tabindex="0"><code>cd doji
+git pull
+npm install
+npm start</code></pre>
+          </li>
+        </ul>
+        <p>Tus datos se guardan en la carpeta <code>data</code>, dentro de la carpeta <code>doji</code>. Para tener una copia de seguridad, usa «Settings» › «Export settings».</p>
+        <p>¿Algo no funciona? Cuéntalo en <a href="https://github.com/dojicharts/doji/issues">las incidencias de GitHub</a>.</p>
+      </section>
+
+      <section class="step" id="primer-grafico">
+        <h2>Tu primer gráfico</h2>
+        <ul>
+          <li><strong>Elige un valor.</strong> Pulsa el botón del símbolo, arriba a la izquierda, o empieza a escribir con el gráfico delante. Busca por ticker o por nombre de empresa; <kbd>Enter</kbd> abre el primer resultado. También hay divisas (<code>EURUSD</code>), criptomonedas (<code class="nowrap">BTC-USD</code>), índices (<code>^GSPC</code>) y futuros (<code>ES=F</code>).</li>
+          <li><strong>Elige el periodo</strong> con los botones de arriba: «D» (diario), «W» (semanal) o «M» (mensual).</li>
+          <li><strong>Añade indicadores</strong> desde el menú «Indicators»: volumen, RSI, medias móviles («Add moving average»), soportes y resistencias («Support &amp; resistance») y más.</li>
+          <li><strong>Cambia de tema</strong> con el botón de la paleta, arriba a la derecha: Doji, Midnight o Light.</li>
+          <li><strong>Pulsa <kbd>?</kbd></strong> para ver todos los atajos de teclado.</li>
+        </ul>
+      </section>
+
+      <section class="step" id="lista">
+        <h2>Una lista de seguimiento</h2>
+        <ol>
+          <li>Pulsa el nombre de la lista, arriba a la derecha, elige «New watchlist» y ponle un nombre.</li>
+          <li>Pulsa el botón «+» que hay encima de la lista, escribe un ticker y pulsa <kbd>Enter</kbd>. Puedes añadir varios seguidos; <kbd>Esc</kbd> cierra el buscador. Añadir no cambia el gráfico.</li>
+          <li>Para agrupar valores, el botón que hay junto a «+» añade una sección con título.</li>
+          <li>Para destacar un valor, pasa el ratón por la izquierda de su fila y elige una bandera de color.</li>
+        </ol>
+        <p>¿Ya tienes listas en otro sitio? En el desplegable de listas, «Import list…» lee archivos exportados desde TradingView y archivos CSV.</p>
+      </section>
+
+      <section class="step" id="alerta">
+        <h2>Una alerta a Telegram</h2>
+        <p>doji puede escribirte a Telegram cuando el precio cruce una línea. Primero conecta Telegram, solo una vez:</p>
+        <ol>
+          <li>En Telegram, crea un bot con @BotFather y copia la clave que te da.</li>
+          <li>En doji, abre «Settings» › «Telegram alerts», pega la clave y pulsa «Connect».</li>
+          <li>En Telegram, escribe cualquier cosa a tu bot. Vuelve a doji y pulsa «Link chat».</li>
+          <li>Pulsa «Send test message» para comprobar que te llega.</li>
+        </ol>
+        <h3>Pon la alerta</h3>
+        <ol>
+          <li>En la barra de la izquierda, elige «Horizontal line» (si no la ves, abre el menú desde la pequeña esquina del botón de líneas) y haz clic en el precio que quieras vigilar.</li>
+          <li>Con la línea seleccionada, pulsa la campana de su barra.</li>
+        </ol>
+        <p>Cuando el precio cruce la línea, te llegará el mensaje a Telegram; si tienes doji abierto en una pestaña, avisa también en pantalla. La alerta salta una vez. Con «Every cross» sigue armada y avisa en cada cruce, como mucho una vez al día.</p>
+        <p class="notice">Las alertas las vigila tu ordenador. Puedes cerrar el navegador, pero <code class="nowrap">npm start</code> tiene que seguir en marcha y el ordenador, encendido y despierto.</p>
+      </section>
+
+      <section class="step" id="ia">
+        <h2>Conectar tu IA</h2>
+        <p>doji incluye un servidor MCP, la forma estándar de dar herramientas a una aplicación de IA. Con él, la aplicación que ya uses puede leer tus listas y gráficos, dibujar líneas, poner alertas y escribir notas, con tu propia suscripción. doji no llama a ninguna IA ni necesita claves.</p>
+        <ol>
+          <li>Ten doji en marcha (<code class="nowrap">npm start</code>).</li>
+          <li>Averigua la ruta completa de la carpeta de doji. En Mac y Linux, abre una Terminal nueva y escribe:
+            <pre tabindex="0"><code>cd doji
+pwd</code></pre>
+          </li>
+          <li>Registra doji en tu aplicación con una de las opciones de abajo, cambiando <code>&lt;doji&gt;</code> por esa ruta.</li>
+        </ol>
+        <p>Estos ejemplos usan rutas de Mac y Linux.</p>
+
+        <h3>Claude Code</h3>
+        <pre class="wraps"><code>claude mcp add --scope user doji -- &lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/mcp/index.ts</code></pre>
+
+        <h3>Claude Desktop</h3>
+        <p>En el archivo <code>claude_desktop_config.json</code>:</p>
+        <pre class="wraps"><code>{ "mcpServers": { "doji": { "command": "&lt;doji&gt;/node_modules/.bin/tsx", "args": ["&lt;doji&gt;/mcp/index.ts"] } } }</code></pre>
+
+        <h3>Codex y la aplicación de escritorio de ChatGPT</h3>
+        <p>En el archivo <code>~/.codex/config.toml</code>:</p>
+        <pre tabindex="0"><code>[mcp_servers.doji]
+command = "&lt;doji&gt;/node_modules/.bin/tsx"
+args = ["&lt;doji&gt;/mcp/index.ts"]</code></pre>
+
+        <h3>GitHub Copilot CLI</h3>
+        <pre class="wraps"><code>copilot mcp add doji -- &lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/mcp/index.ts</code></pre>
+
+        <h3>Otras aplicaciones</h3>
+        <p>Sirve cualquiera que admita servidores MCP locales (stdio), con ese mismo comando y ese argumento. Si tu doji usa otro puerto, añade la variable de entorno <code>DOJI_URL=http://127.0.0.1:&lt;puerto&gt;</code>. ChatGPT en el navegador no puede conectarse, porque solo llega a servidores accesibles desde internet.</p>
+
+        <h3>Qué no puede hacer la IA</h3>
+        <ul>
+          <li>No puede borrar listas enteras ni tus dibujos; solo los que haya hecho ella.</li>
+          <li>Sí puede quitar valores de una lista o sustituir una nota. Las aplicaciones de IA suelen pedirte confirmación antes.</li>
+          <li>No ve tus posiciones salvo que actives «Share positions with the AI» en «Settings».</li>
+        </ul>
+      </section>
+
+      <section class="step" id="google">
+        <h2>Entrar con Google</h2>
+        <p>Es opcional: sin iniciar sesión, doji funciona igual y no manda nada a Google. Si entras, guarda una copia de tu configuración en tu propio Google Drive, para tenerla en cualquier ordenador.</p>
+        <ol>
+          <li>En doji, abre «Settings» › «Google Drive» y pulsa «Sign in with Google».</li>
+          <li>La página de Google se abre en otra pestaña; si el navegador la bloquea, usa «Open the Google page». Google te pide permiso solo para los archivos que crea doji.</li>
+          <li>Cuando termines, cierra esa pestaña y vuelve a doji.</li>
+        </ol>
+        <ul>
+          <li>La copia es el archivo <code>state.json</code>, en una carpeta <code>doji</code> de «Mi unidad»: tus listas, dibujos, alertas, notas y posiciones. No se suben las claves de Telegram ni de Twelve Data, ni tu sesión de Google.</li>
+          <li>La primera vez, si ese ordenador aún no tiene configuración, usa la de Drive. Si hay dos distintas, doji pregunta cuál quieres: «Keep this computer’s» (la del ordenador) o «Use Google Drive’s» (la de Drive).</li>
+          <li>Entre varios ordenadores, gana el último cambio.</li>
+          <li>«Sign out» borra la sesión de ese ordenador y retira el permiso en Google, así que en los demás tendrás que volver a entrar. La copia sigue en tu Drive.</li>
+        </ul>
+        <p>Los detalles están en la <a href="/privacidad">política de privacidad</a>.</p>
+      </section>
+
+      <div class="after">
+        <h2>Y después</h2>
+        <p>La <a href="https://github.com/dojicharts/doji/blob/main/docs/guia.md">guía completa de doji</a>, en GitHub, explica cada función.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nada de lo que muestra doji es una recomendación de inversión.</p>
+      <p>Los datos vienen de Yahoo Finance y pueden fallar o llegar con retraso (15 minutos en las bolsas europeas).</p>
+      <p>doji es un proyecto independiente, sin relación con TradingView ni con Yahoo.</p>
+    </div>
+    <nav class="footer-links" aria-label="Pie de página">
+      <a href="/primeros-pasos">Primeros pasos</a>
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+      <a href="https://github.com/dojicharts/doji/blob/main/docs/guia.md">Guía completa</a>
+      <a class="lang" href="/en/getting-started" hreflang="en" lang="en" data-lang-switch>English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

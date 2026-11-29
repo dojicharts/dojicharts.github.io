@@ -1,24 +1,193 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>doji</title><meta name="description" content="Gráficos de bolsa que corren en tu ordenador.">
-<link rel="icon" href="favicon.svg"><style>
-:root{--bg:#FBFAFF;--ink:#1D1A2B;--muted:#5D5876;--accent:#7C5CFF;--line:#E4E0F3}
-@media (prefers-color-scheme:dark){:root{--bg:#14121D;--ink:#ECEAF5;--muted:#A9A4C2;--accent:#A08BFF;--line:#2C2840}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:680px;margin:0 auto;padding:48px 20px 64px}
-header{display:flex;align-items:center;gap:14px;margin-bottom:28px}header img{width:48px;height:48px}
-h1{font-size:34px;line-height:1.1;margin:0}h2{font-size:21px;margin:36px 0 8px}
-p,li{color:var(--ink)}.muted{color:var(--muted)}a{color:var(--accent)}
-ul{padding-left:22px}nav{display:flex;flex-wrap:wrap;gap:18px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
-.lang{font-size:15px;color:var(--muted)}
-</style></head>
-<body><main>
-<header><img src="favicon.svg" alt=""><h1>doji</h1></header>
-<p>Gráficos de bolsa que corren en tu ordenador. Sin cuentas, sin suscripciones y sin mandar tus listas a ningún sitio.</p>
-<p>Tiene listas de seguimiento, indicadores, dibujos y alertas que te llegan a Telegram aunque no tengas el navegador abierto. Además, tu aplicación de IA puede leer tus gráficos y trabajar sobre ellos.</p>
-<p>Si quieres, puedes entrar con tu cuenta de Google para guardar una copia de tu configuración en tu propio Google Drive y tenerla en cualquier ordenador. Es opcional.</p>
-<h2>Empezar</h2>
-<p>Necesitas Node 22. Descarga el código, ejecuta <code>npm install</code> y <code>npm start</code>, y abre <a href="http://127.0.0.1:4780">127.0.0.1:4780</a>.</p>
-<p class="lang">doji runs stock charts on your own computer: watchlists, indicators, drawings and Telegram alerts, with no account. Signing in with Google to keep your settings in your own Drive is optional.</p>
-<nav><a href="https://github.com/dojicharts/doji">Código en GitHub</a><a href="https://github.com/dojicharts/doji/blob/main/docs/guia.md">Guía</a><a href="privacidad">Política de privacidad</a></nav>
-</main></body></html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // First visit with a browser that prefers English to Spanish, or lists neither: show the English home.
+  // A chosen language wins. Crawlers are never moved, so that search engines keep this page.
+  try {
+    if (!/bot|crawl|spider|slurp|inspectiontool/i.test(navigator.userAgent.replace(/cubot/gi, ''))) {
+      var chosen = localStorage.getItem('doji-lang')
+      var languages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']
+      var ours = ''
+      for (var i = 0; i < languages.length && !ours; i++) if (/^(es|en)\b/i.test(languages[i])) ours = languages[i]
+      var english = ours ? /^en/i.test(ours) : Boolean(languages[0])
+      if (chosen === 'en' || (!chosen && english)) {
+        var anchors = { '#contenido': '#content', '#que-hace': '#what-it-does', '#gratis': '#free', '#descargar': '#download' }
+        location.replace('/en/' + location.search + (anchors[location.hash] || location.hash))
+      }
+    }
+  } catch (error) {}
+</script>
+<title>doji: gráficos de bolsa gratis en tu ordenador</title>
+<meta name="description" content="Aplicación gratuita y de código abierto para ver gráficos de bolsa en tu ordenador, con indicadores, listas y alertas a Telegram. Sin cuentas ni suscripciones.">
+<link rel="canonical" href="https://dojicharts.github.io/">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="doji: gráficos de bolsa gratis en tu ordenador">
+<meta property="og:description" content="Gráficos, indicadores, listas y alertas a Telegram en una aplicación gratuita que se ejecuta en tu ordenador.">
+<meta property="og:url" content="https://dojicharts.github.io/">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El logotipo de doji junto a un gráfico de velas en la aplicación">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Principal">
+    <a href="/primeros-pasos">Primeros pasos</a>
+    <a href="/privacidad">Privacidad</a>
+    <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+  </nav>
+  <a class="lang" href="/en/" hreflang="en" lang="en" data-lang-switch>English</a>
+</header>
+
+<main id="contenido">
+  <div class="wrap hero">
+    <h1>Gráficos de bolsa gratis que funcionan en tu ordenador</h1>
+    <p class="lead">doji es de código abierto y no pide cuentas ni suscripciones. Tus listas, dibujos y alertas se guardan en tu ordenador.</p>
+    <p class="actions">
+      <a class="button" href="#descargar">Instalar doji</a>
+      <a href="/primeros-pasos">Ver los primeros pasos</a>
+    </p>
+  </div>
+
+  <div class="price-line" aria-hidden="true"><span class="price-tag">0 €</span></div>
+
+  <figure class="wrap shot">
+    <picture>
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="/assets/shots/doji-dark-narrow.webp" width="720" height="800">
+      <source media="(max-width: 600px)" srcset="/assets/shots/doji-light-narrow.webp" width="720" height="800">
+      <source media="(prefers-color-scheme: dark)" srcset="/assets/shots/doji-dark.webp" width="1440" height="900">
+      <img src="/assets/shots/doji-light.webp" width="1440" height="900" fetchpriority="high" alt="doji con el gráfico diario de Apple: velas, medias móviles, soportes y resistencias, perfil de volumen, una línea de tendencia con alerta y el RSI debajo.">
+    </picture>
+    <figcaption>Una captura real de doji. La aplicación está en inglés.</figcaption>
+  </figure>
+
+  <section class="wrap section" aria-labelledby="que-hace">
+    <h2 id="que-hace">Qué hace</h2>
+    <dl class="features">
+      <div class="feature">
+        <dt>Gráficos</dt>
+        <dd>Acciones, ETF, divisas, criptomonedas, índices y futuros en velas diarias, semanales o mensuales, con precios en vivo. Puedes verlos en euros, poner dos gráficos lado a lado, elegir entre tres temas y usar el modo repetición para practicar sobre el pasado.</dd>
+      </div>
+      <div class="feature">
+        <dt>Análisis</dt>
+        <dd>Volumen, RSI, MACD, bandas de Bollinger y medias móviles. Además, soportes y resistencias automáticos, perfil de volumen, patrones de velas, huecos sin cerrar, divergencias del RSI y marcas de resultados y dividendos sobre el gráfico.</dd>
+      </div>
+      <div class="feature">
+        <dt>Listas, dibujos y notas</dt>
+        <dd>Varias listas con secciones, banderas y filtros, que puedes importar y exportar en CSV o en el formato de TradingView. Dibuja líneas, canales, rectángulos, zonas y texto, mide con la regla y apunta tus posiciones para ver cuánto ganas o pierdes. Cada acción tiene su nota.</dd>
+      </div>
+      <div class="feature">
+        <dt>Contexto</dt>
+        <dd>La ficha de cada empresa, sus últimas noticias y un calendario con los resultados de las empresas de tus listas.</dd>
+      </div>
+      <div class="feature">
+        <dt>Alertas</dt>
+        <dd>Sobre líneas, posiciones e indicadores. Te llegan a Telegram aunque no tengas el navegador abierto, mientras doji siga en marcha y el ordenador encendido.</dd>
+      </div>
+      <div class="feature">
+        <dt>Tu IA</dt>
+        <dd><a href="/primeros-pasos#ia">Conecta tu aplicación de IA</a> (mediante MCP) para que lea tus listas y gráficos, dibuje líneas, ponga alertas y escriba notas, con tu propia suscripción. No puede borrar listas enteras ni los dibujos que hiciste tú, y no ve tus posiciones salvo que lo actives.</dd>
+      </div>
+      <div class="feature">
+        <dt>Tus datos</dt>
+        <dd>No hace falta ninguna cuenta y no hay ningún servidor nuestro: todo se guarda en tu ordenador. Si quieres, entra con Google y doji guardará una copia de tu configuración en tu propio Google Drive, para tenerla en cualquier ordenador. Solo puede ver los archivos que crea él. <a href="/privacidad">Lee la política de privacidad</a>.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="wrap section free" aria-labelledby="gratis">
+    <div>
+      <h2 id="gratis">Gratis aquí, de pago en muchas plataformas</h2>
+      <p class="section-intro">Muchas plataformas reservan estas funciones para quien paga. En doji vienen incluidas.</p>
+      <p class="free-note">Las alertas necesitan doji en marcha y el ordenador encendido.</p>
+    </div>
+    <table class="prices">
+      <thead>
+        <tr><th scope="col">Función</th><th scope="col">En doji</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Alertas a Telegram con el navegador cerrado</th><td>0 €</td></tr>
+        <tr><th scope="row">Dos gráficos lado a lado</th><td>0 €</td></tr>
+        <tr><th scope="row">Modo repetición para practicar sobre el pasado</th><td>0 €</td></tr>
+        <tr><th scope="row">Perfil de volumen</th><td>0 €</td></tr>
+        <tr><th scope="row">Soportes y resistencias automáticos</th><td>0 €</td></tr>
+        <tr><th scope="row">Patrones de velas y divergencias del RSI</th><td>0 €</td></tr>
+        <tr><th scope="row">Hasta seis medias móviles a la vez</th><td>0 €</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap section" id="descargar" aria-labelledby="descargar-titulo">
+    <div class="panel" data-download>
+      <div>
+        <h2 id="descargar-titulo">Instalar doji</h2>
+        <p data-without-installer>Por ahora doji se instala desde su código, escribiendo unos comandos en la Terminal (una ventana para escribir comandos que ya viene en tu ordenador). Las aplicaciones para Mac, Windows y Linux que se instalan con un clic están de camino.</p>
+        <p>doji es para ordenadores y está en inglés.</p>
+        <p class="notice" data-download-phone hidden>Estás en un móvil o una tableta. Abre esta página en tu ordenador para instalar doji.</p>
+        <a class="button" data-download-main href="/primeros-pasos#instalar"
+          data-label-mac="Ver cómo instalarlo en Mac"
+          data-label-windows="Ver cómo instalarlo en Windows"
+          data-label-linux="Ver cómo instalarlo en Linux"
+          data-download-label-mac="Descargar para Mac"
+          data-download-label-windows="Descargar para Windows"
+          data-download-label-linux="Descargar para Linux">Ver cómo instalarlo</a>
+        <div class="systems">
+          <p data-label-detected="Otros sistemas:">Elige tu sistema:</p>
+          <ul>
+            <li><a href="/primeros-pasos#mac" data-system="mac">Mac</a></li>
+            <li><a href="/primeros-pasos#windows" data-system="windows">Windows</a></li>
+            <li><a href="/primeros-pasos#linux" data-system="linux">Linux</a></li>
+          </ul>
+        </div>
+      </div>
+      <div data-without-installer>
+        <h3>Los cuatro comandos</h3>
+        <p>Con Node 26 o posterior y git instalados, escribe:</p>
+        <pre tabindex="0"><code>git clone https://github.com/dojicharts/doji.git
+cd doji
+npm install
+npm start</code></pre>
+        <p>Después abre <a href="http://127.0.0.1:4780">http://127.0.0.1:4780</a> en tu navegador.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nada de lo que muestra doji es una recomendación de inversión.</p>
+      <p>Los datos vienen de Yahoo Finance y pueden fallar o llegar con retraso (15 minutos en las bolsas europeas).</p>
+      <p>doji es un proyecto independiente, sin relación con TradingView ni con Yahoo.</p>
+      <p>Las capturas muestran datos de mercado y logotipos que pertenecen a sus dueños.</p>
+    </div>
+    <nav class="footer-links" aria-label="Pie de página">
+      <a href="/primeros-pasos">Primeros pasos</a>
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+      <a href="https://github.com/dojicharts/doji/blob/main/docs/guia.md">Guía completa</a>
+      <a class="lang" href="/en/" hreflang="en" lang="en" data-lang-switch>English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
