@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data – doji guide</title>
+<meta name="description" content="Data in doji: Yahoo Finance, live prices, logos, price history and known limits.">
+<link rel="canonical" href="https://dojicharts.github.io/en/guide/data">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/datos">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/data">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/datos">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="Data – doji guide">
+<meta property="og:description" content="Where prices come from, how they update and the known limits.">
+<meta property="og:url" content="https://dojicharts.github.io/en/guide/data">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The doji logo next to a candlestick chart in the app">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header wrap">
+  <a class="brand" href="/en/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/en/getting-started">Getting started</a>
+    <a href="/en/guide" aria-current="true">Guide</a>
+    <a href="/en/privacy">Privacy</a>
+    <a href="https://github.com/dojicharts/doji">Code on GitHub</a>
+  </nav>
+  <a class="lang" href="/guia/datos" hreflang="es" lang="es" data-lang-switch>Español</a>
+</header>
+
+<main id="content" class="wrap">
+  <div class="page-head">
+    <p class="crumb"><a href="/en/guide">doji guide</a></p>
+    <h1>Data</h1>
+    <p class="lead">Where prices come from, how they update and the known limits.</p>
+  </div>
+
+  <div class="guide">
+    <nav class="toc" aria-label="On this page">
+      <ul>
+        <li><a href="#source">Where it comes from</a></li>
+        <li><a href="#live">Live prices</a></li>
+        <li><a href="#logos">Logos</a></li>
+        <li><a href="#history">History and speed</a></li>
+        <li><a href="#limits">Known limits</a></li>
+      </ul>
+    </nav>
+
+    <div class="prose">
+      <h2 id="source">Where it comes from</h2>
+      <p>Prices come from Yahoo Finance’s public endpoints. It is not an official API: it can change or stop answering without notice, and prices arrive with a delay.</p>
+      <p>If Yahoo doesn’t answer, doji shows the last saved history with a notice of its date. You can also set up a <a href="/en/guide/settings#backup-data">backup data source</a>.</p>
+
+      <h2 id="live">Live prices</h2>
+      <p>While the tab is visible, the server opens a single connection to Yahoo’s price stream (a WebSocket) and passes every change on to the browser. The watchlist, the tab title, alerts and the last candle (on weekly and monthly charts too, with their indicators) follow the price about once a second.</p>
+      <p>A dot next to the watchlist’s name shows the state: green, live prices are arriving; gray, the fallback polling is in use.</p>
+      <h3>Delay</h3>
+      <p>For US stocks and currencies the delay is around 1–2 seconds. European exchanges come through the same stream, but with the 15-minute delay Yahoo publishes them with.</p>
+      <h3>Fallback polling</h3>
+      <p>It keeps running alongside the stream:</p>
+      <ul>
+        <li>every 15 seconds for symbols that haven’t received a live price in the last half minute (closed market, indices and futures Yahoo doesn’t stream, stream down);</li>
+        <li>and every minute for all of them.</li>
+      </ul>
+      <p>If the stream stops working, doji behaves as it did before having it. Without the stream, the price and the day’s candle refresh every 15 seconds while the tab is visible.</p>
+      <h3>How changes show</h3>
+      <ul>
+        <li>The price never goes back in time: one only replaces another if its trade is later, whether it comes from the stream, from polling or from the history.</li>
+        <li>When a row’s price changes, the figure turns green (up) or red (down) for a moment, and the digits that changed stay colored for a couple of seconds more.</li>
+        <li>The day’s candle keeps the high and low the live price has reached, even if the history doesn’t include them yet.</li>
+        <li>Before the open and after the close, the “Ext” column moves with the stream only once polling has confirmed which session the symbol is in.</li>
+      </ul>
+      <h3>The connection</h3>
+      <p>The connection to Yahoo closes 10 seconds after the last tab stops watching, and if it drops it is retried with growing waits (from 1 second to 1 minute). Hidden tabs don’t use it, unless there are alerts set.</p>
+
+      <h2 id="logos">Logos</h2>
+      <p>Logos are requested first from Finnhub (square tiles in the brand’s color; only large ones are accepted), then from Yahoo and, if neither has one, from <code>financialmodelingprep.com</code>. Services other than Yahoo are only sent the ticker.</p>
+      <p>They are saved to disk and not requested again for a month, unless the list of sources changes.</p>
+      <p>The app looks at each logo’s pixels to draw it well: a colored tile fills the circle, a bare logo sits on white with a margin, and a white logo sits on a dark circle. Without a logo, you see the initial.</p>
+
+      <h2 id="history">History and speed</h2>
+      <p>Each stock’s full price history is downloaded again every 12 hours; in between, only the latest days are requested.</p>
+      <p>Switching stocks within a watchlist is instant: when the app opens, the histories of the active list (up to 24 stocks) are preloaded in the background, from the copy the server already has and without asking Yahoo. When you switch, that copy is drawn and fresh data replaces it a moment later.</p>
+      <p>A stock that has never been opened and isn’t on the list does have to be downloaded.</p>
+
+      <h2 id="limits">Known limits</h2>
+      <h3>Dates and holidays</h3>
+      <ul>
+        <li>Holidays are only known for the US exchange, and only applied when the stock’s history shows it observes them (at least three holidays without a candle in the last year). In other markets, and with unexpected closures, a line with one end in the future shifts one candle for every holiday that goes by.</li>
+        <li>For instruments that trade on weekends, the stretch after the last candle is counted in weekdays.</li>
+      </ul>
+      <h3>Browser and server</h3>
+      <ul>
+        <li>Dragging watchlist rows has been tested in Chrome; it hasn’t been checked in Firefox.</li>
+        <li>Each tab with live prices keeps a connection to the server open, and browsers allow about six per site: with more than five doji tabs visible at once (or with alerts set), the rest are left waiting.</li>
+        <li>The server only listens on <code>127.0.0.1</code> and rejects requests to <code>/api</code> that another website makes from the browser.</li>
+      </ul>
+      <h3>Several computers and Google Drive</h3>
+      <ul>
+        <li>With doji running on two computers at once, both watch the same alerts and every notification reaches Telegram twice.</li>
+        <li>In Google Drive, doji only sees what it creates: it doesn’t use a <code>doji</code> folder made by hand and creates its own.</li>
+        <li>Copies larger than 5&nbsp;MB aren’t accepted in Google Drive.</li>
+        <li>Use the same version of doji on all your computers: when it uploads your settings, an old version loses whatever it doesn’t know about.</li>
+        <li>In Google Drive the latest change wins for the settings as a whole, without merging field by field: of changes made on two computers within the same minute, while offline, or while Google takes more than a few seconds to answer or fails (and for up to a minute afterwards), only the most recent survives. The other one stays in a <code>bak</code> copy on its computer and, if it got uploaded, in Drive’s versions.</li>
+        <li>After signing out and in again, Google may not let doji see the earlier folder; it then creates a new one.</li>
+      </ul>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Guide pages">
+    <a href="/en/guide/shortcuts" rel="prev"><span>Previous</span> <strong>Keyboard shortcuts</strong></a>
+    <a href="/en/guide/development" rel="next"><span>Next</span> <strong>For publishers and developers</strong></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nothing doji shows is investment advice.</p>
+      <p>Data comes from Yahoo Finance and can fail or arrive late (15 minutes for European exchanges).</p>
+      <p>doji is an independent project, not affiliated with TradingView or Yahoo.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/en/getting-started">Getting started</a>
+      <a href="/en/privacy">Privacy policy</a>
+      <a href="https://github.com/dojicharts/doji">Code on GitHub</a>
+      <a href="/en/guide">Full guide</a>
+      <a class="lang" href="/guia/datos" hreflang="es" lang="es" data-lang-switch>Español</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

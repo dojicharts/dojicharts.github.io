@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indicadores – Guía de doji</title>
+<meta name="description" content="Indicadores de doji: medias móviles, RSI, MACD, soportes y resistencias, patrones de velas, perfil de volumen, resultados y dividendos.">
+<link rel="canonical" href="https://dojicharts.github.io/guia/indicadores">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/indicadores">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/indicators">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/indicadores">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="Indicadores – Guía de doji">
+<meta property="og:description" content="Lo que puedes dibujar sobre el gráfico desde el menú «Indicators».">
+<meta property="og:url" content="https://dojicharts.github.io/guia/indicadores">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El logotipo de doji junto a un gráfico de velas en la aplicación">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Principal">
+    <a href="/primeros-pasos">Primeros pasos</a>
+    <a href="/guia" aria-current="true">Guía</a>
+    <a href="/privacidad">Privacidad</a>
+    <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+  </nav>
+  <a class="lang" href="/en/guide/indicators" hreflang="en" lang="en" data-lang-switch>English</a>
+</header>
+
+<main id="contenido" class="wrap">
+  <div class="page-head">
+    <p class="crumb"><a href="/guia">Guía de doji</a></p>
+    <h1>Indicadores</h1>
+    <p class="lead">Lo que puedes dibujar sobre el gráfico desde el menú «Indicators».</p>
+  </div>
+
+  <div class="guide">
+    <nav class="toc" aria-label="En esta página">
+      <ul>
+        <li><a href="#basicos">Volumen, RSI, Bollinger y MACD</a></li>
+        <li><a href="#medias">Medias móviles</a></li>
+        <li><a href="#soportes">Soportes y resistencias</a></li>
+        <li><a href="#patrones">Patrones de velas</a></li>
+        <li><a href="#divergencias">Divergencias del RSI</a></li>
+        <li><a href="#huecos">Huecos sin cerrar</a></li>
+        <li><a href="#perfil">Perfil de volumen</a></li>
+        <li><a href="#resultados">Resultados</a></li>
+        <li><a href="#dividendos">Dividendos</a></li>
+        <li><a href="#marcas">Ocultar las marcas</a></li>
+      </ul>
+    </nav>
+
+    <div class="prose">
+      <h2 id="basicos">Volumen, RSI, Bollinger y MACD</h2>
+      <p>El volumen, el RSI, las Bandas de Bollinger y el MACD se activan o se quitan desde el menú «Indicators», cada uno con sus ajustes.</p>
+      <ul>
+        <li>El volumen puede llevar su media móvil.</li>
+        <li>El MACD va en un panel propio, debajo del RSI.</li>
+      </ul>
+
+      <h2 id="medias">Medias móviles</h2>
+      <p>En el mismo menú, «Add moving average» añade una media móvil; puedes tener hasta seis. Se calculan sobre el cierre.</p>
+      <p>En cada una eliges:</p>
+      <ul>
+        <li>si es simple o exponencial, con el botón «SMA»/«EMA»;</li>
+        <li>su periodo;</li>
+        <li>su color y su grosor: el círculo de color abre la paleta (16 colores, o cualquier otro con el selector) y el grosor.</li>
+      </ul>
+      <p>La «×» la quita.</p>
+
+      <h2 id="soportes">Soportes y resistencias</h2>
+      <p>En el menú «Indicators», «Support &amp; resistance» dibuja en el gráfico los niveles donde el precio ha rebotado más veces: líneas blancas finas, discontinuas y tenues (oscuras en el tema Light). «Per side» elige cuántos hay por encima y por debajo del precio (3 por defecto).</p>
+      <p>Se calculan al abrir cada acción con todo su histórico diario, así que siempre están al día y no guardan nada.</p>
+      <h3>Cómo los busca</h3>
+      <ul>
+        <li>Parte de los giros de las velas semanales (el punto más alto o más bajo de 5 semanas a cada lado) y agrupa los que están cerca.</li>
+        <li>Cuenta las semanas en que el precio entró en la zona y cerró rechazado, y da más peso a las zonas con más toques, a las que han sido soporte y resistencia, a las de más volumen y a las recientes.</li>
+        <li>Solo enseña niveles a menos de un 30&nbsp;% del precio, separados entre sí, y el máximo histórico si está a menos de un 15&nbsp;%.</li>
+        <li>Con menos de dos años de historia usa velas diarias.</li>
+      </ul>
+      <h3>Quedarte con un nivel</h3>
+      <p>Un clic en un nivel lo fija: se convierte en una línea horizontal tuya, con el mismo aspecto, que ya puedes mover y editar, y a la que puedes poner alerta o texto.</p>
+      <p>La <a href="/guia/ia">IA conectada por MCP</a> también ve los niveles: <code>get_chart</code> los incluye y <code>scan_watchlist</code> da la distancia al soporte y a la resistencia más cercanos.</p>
+
+      <h2 id="patrones">Patrones de velas</h2>
+      <p>En «Indicators», «Candle patterns» (apagado por defecto) marca sobre las velas cinco patrones, y debajo se elige cuáles. Como salen muy a menudo, cada uno exige contexto: un movimiento de al menos un 3&nbsp;% entre la vela de hace cinco y la anterior.</p>
+      <ul>
+        <li><strong>Martillo</strong> («Hammer», flecha verde debajo): tras una caída, cuerpo de como mucho un tercio del rango, sombra inferior de al menos el doble del cuerpo y sombra superior no mayor que el cuerpo.</li>
+        <li><strong>Estrella fugaz</strong> («Star», flecha roja encima): lo mismo al revés, tras una subida.</li>
+        <li><strong>Envolvente alcista</strong> («Engulfing», flecha verde debajo): tras una caída, una vela alcista cuyo cuerpo cubre entero el de la anterior, que era bajista.</li>
+        <li><strong>Envolvente bajista</strong> (flecha roja encima): lo mismo al revés, tras una subida.</li>
+        <li><strong>Doji</strong> (círculo gris encima): tras una subida o una caída, un cuerpo de como mucho el 5&nbsp;% del rango. Si la vela ya es otro de los patrones, cuenta como ese.</li>
+      </ul>
+
+      <h2 id="divergencias">Divergencias del RSI</h2>
+      <p>En «Indicators», «RSI divergences» (apagado por defecto) marca dos tipos de divergencia:</p>
+      <ul>
+        <li><strong>Alcista:</strong> una línea verde une dos mínimos seguidos del precio cuando el segundo es más bajo y el RSI está más alto.</li>
+        <li><strong>Bajista:</strong> una línea roja une dos máximos seguidos cuando el segundo es más alto y el RSI más bajo.</li>
+      </ul>
+      <p>La línea sale sobre el precio y sobre el RSI si su panel está visible.</p>
+      <p>Usa los mismos giros que los soportes y resistencias (el mínimo o máximo de cinco velas a cada lado), así que una divergencia aparece cinco velas después de su segundo giro. Solo se unen giros a menos de 80 velas.</p>
+
+      <h2 id="huecos">Huecos sin cerrar</h2>
+      <p>En «Indicators», «Open gaps» (apagado por defecto) sombrea cada hueco que el precio aún no ha rellenado, desde su vela hasta la derecha:</p>
+      <ul>
+        <li><strong>en verde</strong> si el precio saltó hacia arriba (el mínimo de la vela quedó por encima del máximo de la anterior);</li>
+        <li><strong>en rojo</strong> si saltó hacia abajo.</li>
+      </ul>
+      <p>Cuando el precio entra en el hueco, la zona se encoge hasta donde llegó, y desaparece cuando lo cruza entero.</p>
+      <p>«Minimum %» fija el tamaño mínimo del hueco respecto al precio (1&nbsp;% por defecto).</p>
+      <p>El indicador está pensado para velas diarias; en semanal o mensual los huecos son raros.</p>
+
+      <h2 id="perfil">Perfil de volumen</h2>
+      <p>En el mismo menú, «Volume profile» muestra a la derecha del gráfico cuánto se negoció a cada precio en el tramo que estás viendo, y se recalcula al mover o acercar el gráfico.</p>
+      <ul>
+        <li>Cada fila separa el volumen de las velas alcistas y bajistas.</li>
+        <li>Las filas que reúnen el 70&nbsp;% del volumen (el área de valor) se ven más intensas.</li>
+        <li>Una línea marca el precio con más volumen (POC).</li>
+        <li>«Rows» elige en cuántas filas se reparte (24 por defecto).</li>
+      </ul>
+      <p>Se calcula con velas diarias, semanales o mensuales, así que es una aproximación.</p>
+
+      <h2 id="resultados">Resultados</h2>
+      <p>Una marca «E» en la parte de abajo del gráfico señala las cuatro últimas presentaciones de resultados (rellena) y la próxima (hueca). La leyenda dice la fecha de la próxima (con «~» si Yahoo solo la estima) y el beneficio por acción que se espera («EPS est.»).</p>
+      <ul>
+        <li>La «E» de una presentación pasada sale en verde si el beneficio por acción superó lo esperado y en rojo si no; en gris si Yahoo no da la estimación.</li>
+        <li>Al pasar el ratón por esa vela, la leyenda dice el beneficio real, el esperado y la sorpresa («EPS 2.02 vs 1.89 est. (+6.88%)»). Yahoo solo da estas cifras de las cuatro últimas presentaciones.</li>
+        <li>Las fechas vienen de Yahoo y se guardan 12 horas. Los ETF y las divisas no tienen.</li>
+      </ul>
+
+      <h2 id="dividendos">Dividendos</h2>
+      <p>Una marca «D», en la misma franja que la «E», señala el día en que la acción empezó a cotizar sin el dividendo (la fecha ex-dividendo). Si cae en la misma vela que unos resultados, va encima.</p>
+      <p>Al pasar el ratón por esa vela, la leyenda dice el importe por acción (por ejemplo, «Dividend 0.26»); en semanal o mensual, el de esa semana o ese mes.</p>
+      <p>Los dividendos vienen de Yahoo con el histórico y ya están ajustados a los splits.</p>
+      <p>La IA conectada por MCP ve en <code>get_chart</code> los cuatro últimos dividendos y la rentabilidad de los últimos doce meses sobre el precio.</p>
+
+      <h2 id="marcas">Ocultar las marcas</h2>
+      <p>En el menú «Indicators», en «Marks», «Earnings marks» y «Dividend marks» muestran u ocultan cada tipo de marca; las dos están encendidas por defecto. Quitar las de resultados quita también de la leyenda la fecha de la próxima.</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Páginas de la guía">
+    <a href="/guia/grafico" rel="prev"><span>Anterior</span> <strong>Gráfico</strong></a>
+    <a href="/guia/dibujos" rel="next"><span>Siguiente</span> <strong>Dibujos</strong></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nada de lo que muestra doji es una recomendación de inversión.</p>
+      <p>Los datos vienen de Yahoo Finance y pueden fallar o llegar con retraso (15 minutos en las bolsas europeas).</p>
+      <p>doji es un proyecto independiente, sin relación con TradingView ni con Yahoo.</p>
+    </div>
+    <nav class="footer-links" aria-label="Pie de página">
+      <a href="/primeros-pasos">Primeros pasos</a>
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+      <a href="/guia">Guía completa</a>
+      <a class="lang" href="/en/guide/indicators" hreflang="en" lang="en" data-lang-switch>English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

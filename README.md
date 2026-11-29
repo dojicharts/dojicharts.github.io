@@ -2,7 +2,9 @@
 
 La web de [doji](https://github.com/dojicharts/doji), en español y en inglés.
 
-Se publica sola en <https://dojicharts.github.io> con cada cambio en `main` (GitHub Pages desde la rama, sin compilar nada). El archivo `.nojekyll` hace que GitHub sirva el repo tal cual.
+Se publica sola en <https://dojicharts.github.io> con cada cambio en `main`: `.github/workflows/site.yml` copia la web, la comprueba y la publica en GitHub Pages con GitHub Actions, sin compilar nada. En un pull request solo la comprueba.
+
+Se publica únicamente lo que lista `tools/build-site.mjs`: las páginas de la raíz, `assets/`, `en/`, `es/`, `guia/`, los iconos, `robots.txt` y `sitemap.xml`. Una carpeta o un archivo nuevo en la raíz que no sea una página hay que añadirlo ahí. El archivo `.nojekyll` no se publica: sirve para que publicar desde la rama (GitHub sirviendo el repo tal cual) también funcione.
 
 ## Dos direcciones que no pueden cambiar
 
@@ -18,15 +20,55 @@ Google Cloud las tiene apuntadas para el inicio de sesión de doji:
 | `/` | `index.html` | `/en/` | `en/index.html` |
 | `/primeros-pasos` | `primeros-pasos.html` | `/en/getting-started` | `en/getting-started.html` |
 | `/privacidad` | `privacidad.html` | `/en/privacy` | `en/privacy.html` |
+| `/guia` | `guia.html` | `/en/guide` | `en/guide.html` |
+
+Las páginas de cada apartado de la guía están en `guia/` y `en/guide/` (la lista, [más abajo](#la-guía)).
 
 Además: `es/index.html` (`/es/` lleva a `/`), `404.html`, `sitemap.xml`, `robots.txt`, y `assets/` (estilos, el único script, tipografía, capturas e imagen para compartir).
 
 - La cabecera, el pie y las etiquetas de `<head>` están escritos a mano en cada página: un cambio en ellos se repite en todas, en los dos idiomas.
 - Los enlaces internos empiezan por `/` y van sin `.html`.
-- Al cambiar una página, actualiza su `lastmod` en `sitemap.xml`. Al cambiar la privacidad, cambia también la fecha en las dos versiones.
+- Al cambiar una página, actualiza su `lastmod` en `sitemap.xml`. Al cambiar el texto de la política de privacidad, cambia también la fecha en las dos versiones.
 - La primera visita a `/` pasa a `/en/` si el navegador prefiere el inglés al español, o no incluye ninguno de los dos. A los robots de los buscadores no se les redirige. El idioma que elija la persona se guarda en su navegador (`doji-lang`) y manda desde entonces.
 - Los enlaces de las páginas en inglés a la portada en español apuntan a `/es/`, que guarda la elección y lleva a `/` aunque el enlace se abra en otra pestaña.
 - Nada se carga de otros sitios: ni analítica, ni scripts, ni tipografías externas. La tipografía es [Archivo](https://github.com/Omnibus-Type/Archivo), con su licencia en `assets/fonts/OFL.txt`.
+
+## La guía
+
+Sale de [`docs/guia.md` de doji en el commit `b8d4fc2`](https://github.com/dojicharts/doji/blob/b8d4fc2ebbc3d9940dec51ee49818725e013fddf/docs/guia.md) (`b8d4fc2ebbc3d9940dec51ee49818725e013fddf`): los mismos datos, escritos en cada idioma, sin añadir ninguno.
+
+| Apartado de `docs/guia.md` | Español | Inglés |
+|---|---|---|
+| Gráfico | `guia/grafico.html` | `en/guide/chart.html` |
+| Indicadores | `guia/indicadores.html` | `en/guide/indicators.html` |
+| Dibujos | `guia/dibujos.html` | `en/guide/drawings.html` |
+| Alertas | `guia/alertas.html` | `en/guide/alerts.html` |
+| Listas | `guia/listas.html` | `en/guide/watchlists.html` |
+| Paneles y calendario | `guia/paneles.html` | `en/guide/panels.html` |
+| Configuración; Dónde se guarda todo | `guia/configuracion.html` | `en/guide/settings.html` |
+| Guardar en Google Drive | `guia/google-drive.html` | `en/guide/google-drive.html` |
+| Conectar tu IA (MCP) | `guia/ia.html` | `en/guide/ai.html` |
+| Atajos, y las teclas que salen en otros apartados | `guia/atajos.html` | `en/guide/shortcuts.html` |
+| Datos; Límites conocidos | `guia/datos.html` | `en/guide/data.html` |
+| Crear el cliente de Google; de Datos, el código de los proveedores; Prueba completa en Chrome | `guia/desarrollo.html` | `en/guide/development.html` |
+
+Para ponerla al día, en un clon de doji mira qué ha cambiado:
+
+```bash
+git diff b8d4fc2ebbc3d9940dec51ee49818725e013fddf..main -- docs/guia.md
+```
+
+Lleva cada cambio a su página en los dos idiomas, con los nombres de los botones tal como salen en pantalla (en doji, en inglés). Si añades, quitas o renombras un apartado (un `<h2>` con su `id`), cambia también la lista «En esta página» y el índice (`guia.html` y `en/guide.html`). Después pon aquí el commit nuevo y actualiza el `lastmod` de las páginas cambiadas.
+
+## Comprobar
+
+Con Node 26, lo mismo que hace GitHub antes de publicar:
+
+```bash
+node --test tools/*.test.mjs && node tools/build-site.mjs && node tools/check-site.mjs
+```
+
+La copia queda en `_site/`. La comprobación falla si un enlace interno o un ancla no lleva a ningún sitio, si a una página le falta el título, la descripción, la dirección canónica o los idiomas alternativos, si el mapa del sitio no coincide con las páginas, si la cabecera o el pie no son iguales en todas las de un idioma, o si algo se carga de otro sitio.
 
 ## Verla en local
 

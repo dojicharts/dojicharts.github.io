@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saving to Google Drive – doji guide</title>
+<meta name="description" content="Saving your doji settings to your Google Drive: signing in, when it syncs, two computers and signing out.">
+<link rel="canonical" href="https://dojicharts.github.io/en/guide/google-drive">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/google-drive">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/google-drive">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/google-drive">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="Saving to Google Drive – doji guide">
+<meta property="og:description" content="A copy of your settings in your own Google Drive, so you don’t lose them and can use them on any computer.">
+<meta property="og:url" content="https://dojicharts.github.io/en/guide/google-drive">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The doji logo next to a candlestick chart in the app">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header wrap">
+  <a class="brand" href="/en/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/en/getting-started">Getting started</a>
+    <a href="/en/guide" aria-current="true">Guide</a>
+    <a href="/en/privacy">Privacy</a>
+    <a href="https://github.com/dojicharts/doji">Code on GitHub</a>
+  </nav>
+  <a class="lang" href="/guia/google-drive" hreflang="es" lang="es" data-lang-switch>Español</a>
+</header>
+
+<main id="content" class="wrap">
+  <div class="page-head">
+    <p class="crumb"><a href="/en/guide">doji guide</a></p>
+    <h1>Saving to Google Drive</h1>
+    <p class="lead">A copy of your settings in your own Google Drive, so you don’t lose them and can use them on any computer.</p>
+  </div>
+
+  <div class="guide">
+    <nav class="toc" aria-label="On this page">
+      <ul>
+        <li><a href="#sign-in">Signing in</a></li>
+        <li><a href="#copy">Where the copy lives</a></li>
+        <li><a href="#sync">When it syncs</a></li>
+        <li><a href="#first-time">The first time</a></li>
+        <li><a href="#two-computers">Two computers</a></li>
+        <li><a href="#offline">Offline</a></li>
+        <li><a href="#sign-out">Signing out</a></li>
+        <li><a href="#expired">Expired session</a></li>
+      </ul>
+    </nav>
+
+    <div class="prose">
+      <p>This is optional: without signing in, doji works as usual and sends nothing to Google. If you sign in with your account, doji keeps a copy of your settings in your own Google Drive, so it isn’t lost and follows you to any computer where you open doji.</p>
+      <p>We run no server: doji talks to your Drive from your computer. doji already comes with its <a href="/en/guide/development#google">Google client</a>, so there is nothing to set up.</p>
+
+      <h2 id="sign-in">Signing in</h2>
+      <p>In “Settings” › “Google Drive”, click “Sign in with Google”.</p>
+      <ul>
+        <li>Google’s page opens in another tab; if your browser blocks it, use “Open the Google page”.</li>
+        <li>The link is valid for ten minutes. If you closed the page before finishing, “Start again” opens a new one.</li>
+        <li>Google asks for permission only for the files doji creates: it can’t see the rest of your Drive.</li>
+        <li>When you’re done, close that tab and go back to doji.</li>
+      </ul>
+
+      <h2 id="copy">Where the copy lives</h2>
+      <p>In the <code>state.json</code> file of a <code>doji</code> folder in “My Drive”. It holds the same as <code>data/state.json</code>: watchlists, drawings, alerts, notes and positions.</p>
+      <p>Your Telegram and Twelve Data keys, <code>data/cache/</code> and your Google session are not uploaded.</p>
+
+      <h2 id="sync">When it syncs</h2>
+      <p>doji checks Drive and brings the copy over if it is newer:</p>
+      <ul>
+        <li>when it starts;</li>
+        <li>when you sign in;</li>
+        <li>every five minutes;</li>
+        <li>every minute while doji is in view;</li>
+        <li>when you click “Sync now”.</li>
+      </ul>
+      <p>It also checks before saving a change, if more than a minute has passed since it last checked Drive (for example, when your computer wakes up), so it doesn’t upload outdated settings. That save waits for Drive for five seconds at most; if Drive doesn’t answer in time, changes are saved without waiting during the following minute.</p>
+      <p>Every change (made in the app, by your AI or by an alert that fires) is uploaded a few seconds later. “Settings” shows which account you’re signed in with and when the last sync was.</p>
+
+      <h2 id="first-time">The first time</h2>
+      <ul>
+        <li>If this computer has no settings yet, doji uses the ones in Drive without asking.</li>
+        <li>If both exist and differ, doji asks which one to keep (“Keep this computer’s” or “Use Google Drive’s”) and shows the watchlists, symbols, drawings and date of each. Until you answer, nothing is uploaded or changed.</li>
+        <li>The copy you don’t choose is saved first in <code>data/state.json.bak-…</code>.</li>
+      </ul>
+      <h3>If something changes while you decide</h3>
+      <p>If, by the time you answer, doji has already seen that the Drive copy or this computer’s changed, your answer isn’t applied and it asks again with the new data. If it hasn’t seen it yet:</p>
+      <ul>
+        <li>“Keep this computer’s” checks Drive before uploading, so it asks again too;</li>
+        <li>“Use Google Drive’s”, on the other hand, uses the copy it showed you, and the newer one arrives at the next check, unless you make another change here before a minute has passed since doji last checked Drive: then that change wins.</li>
+      </ul>
+
+      <h2 id="two-computers">Two computers</h2>
+      <p>The latest change wins.</p>
+      <h3>When the Drive copy wins</h3>
+      <p>When the Drive copy replaces this computer’s, doji first saves the local one in <code>data/state.json.bak-…</code>, and the top bar tells you (“Your settings were replaced by the copy in Google Drive.”). You also see that notice when you open doji in the browser, if the change arrived while you weren’t looking and doji has kept running since.</p>
+      <p>If a change can’t be saved because Drive had a newer copy, the tab reloads with the Drive one and the notice also says that last change wasn’t saved (“Replaced by Google Drive. Last change not saved.”).</p>
+      <p>If an alert fires just as a Drive copy arrives in which it is no longer on (or, if it repeats, in which it already fired that day), you aren’t notified.</p>
+      <h3>When this computer wins</h3>
+      <p>The previous copy stays in Drive, in the file’s version history (“Manage versions”), which Drive keeps for a limited time (generally 30 days or 100 versions).</p>
+
+      <h2 id="offline">Offline</h2>
+      <p>Everything keeps working and is saved on your computer. “Settings” tells you, and doji tries again: after 30 seconds, then less and less often, down to once every five minutes.</p>
+
+      <h2 id="sign-out">Signing out</h2>
+      <p>“Sign out” deletes <code>data/google.json</code> and asks Google to withdraw the permission.</p>
+      <ul>
+        <li>The file stays in your Drive; if you don’t want it, delete it from Drive.</li>
+        <li>When Google withdraws the permission, doji loses it for your whole account: your other computers will say the session has expired and you’ll have to sign in again on them. They keep their settings and, when you sign in with the same account, they carry on without asking anything.</li>
+        <li>If there is no connection or Google doesn’t answer at that moment, the session is still deleted from this computer, but the permission remains granted and doji doesn’t tell you. To check or remove it, go to <a href="https://myaccount.google.com/connections">your Google Account’s connections</a>.</li>
+      </ul>
+
+      <h2 id="expired">Expired session</h2>
+      <p>If Google stops accepting the session (for example, because you signed out on another computer or removed the permission in your Google Account), “Settings” says so. Sign in again with “Sign in with Google”.</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Guide pages">
+    <a href="/en/guide/settings" rel="prev"><span>Previous</span> <strong>Settings</strong></a>
+    <a href="/en/guide/ai" rel="next"><span>Next</span> <strong>Connect your AI (MCP)</strong></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nothing doji shows is investment advice.</p>
+      <p>Data comes from Yahoo Finance and can fail or arrive late (15 minutes for European exchanges).</p>
+      <p>doji is an independent project, not affiliated with TradingView or Yahoo.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/en/getting-started">Getting started</a>
+      <a href="/en/privacy">Privacy policy</a>
+      <a href="https://github.com/dojicharts/doji">Code on GitHub</a>
+      <a href="/en/guide">Full guide</a>
+      <a class="lang" href="/guia/google-drive" hreflang="es" lang="es" data-lang-switch>Español</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

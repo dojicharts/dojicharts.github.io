@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart – doji guide</title>
+<meta name="description" content="The chart in doji: search, market ticker, timeframes, two charts, prices in euros, date ranges, themes and replay mode.">
+<link rel="canonical" href="https://dojicharts.github.io/en/guide/chart">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/grafico">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/chart">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/grafico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="Chart – doji guide">
+<meta property="og:description" content="Find a symbol, choose how the chart looks, move around it and replay the past.">
+<meta property="og:url" content="https://dojicharts.github.io/en/guide/chart">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The doji logo next to a candlestick chart in the app">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header wrap">
+  <a class="brand" href="/en/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/en/getting-started">Getting started</a>
+    <a href="/en/guide" aria-current="true">Guide</a>
+    <a href="/en/privacy">Privacy</a>
+    <a href="https://github.com/dojicharts/doji">Code on GitHub</a>
+  </nav>
+  <a class="lang" href="/guia/grafico" hreflang="es" lang="es" data-lang-switch>Español</a>
+</header>
+
+<main id="content" class="wrap">
+  <div class="page-head">
+    <p class="crumb"><a href="/en/guide">doji guide</a></p>
+    <h1>Chart</h1>
+    <p class="lead">Find a symbol, choose how the chart looks, move around it and replay the past.</p>
+  </div>
+
+  <div class="guide">
+    <nav class="toc" aria-label="On this page">
+      <ul>
+        <li><a href="#search">Finding a symbol</a></li>
+        <li><a href="#ticker">Market ticker</a></li>
+        <li><a href="#timeframe">Timeframe</a></li>
+        <li><a href="#two-charts">Two charts side by side</a></li>
+        <li><a href="#type">Type, scale and cursor</a></li>
+        <li><a href="#euros">Prices in euros</a></li>
+        <li><a href="#moving">Moving the chart</a></li>
+        <li><a href="#ranges">Ranges and dates</a></li>
+        <li><a href="#view">Each stock’s view</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#full-width">Full width</a></li>
+        <li><a href="#browser-tab">The browser tab</a></li>
+        <li><a href="#replay">Replay mode</a></li>
+      </ul>
+    </nav>
+
+    <div class="prose">
+      <h2 id="search">Finding a symbol</h2>
+      <p>The symbol button at the top left opens the search: type a ticker or a company name. <kbd>Enter</kbd> picks the first result, even if you press it before the search has finished.</p>
+      <p>You can also just start typing. While you look at the chart (and aren’t typing in another field), pressing a letter or a number opens the search with that character already in it; keep typing, and <kbd>Enter</kbd> opens the first result. This doesn’t happen with a dialog open, or with <kbd>Alt</kbd>, <kbd>Cmd</kbd> or <kbd>Ctrl</kbd>, which are left to other shortcuts.</p>
+      <h3>Currencies</h3>
+      <p>The search finds currency pairs (for example <code>EURUSD</code> or <code>USDJPY</code>), shown as they are on TradingView: without Yahoo’s <code>=X</code>, with the flags of both currencies and four decimals (three for yen pairs).</p>
+      <h3>Crypto, indices and futures</h3>
+      <ul>
+        <li><strong>Crypto</strong>, such as <code class="nowrap">BTC-USD</code>, listed with the exchange “Crypto”. It trades every day, so its date axis counts weekends too, and so do trend lines and their alerts. Very small prices are shown with 6 or 8 decimals.</li>
+        <li><strong>Indices</strong>, such as <code>^GSPC</code>. They have no volume, and hardly any has a logo.</li>
+        <li><strong>Futures</strong>, such as <code>ES=F</code> or <code>CL=F</code>.</li>
+      </ul>
+
+      <h2 id="ticker">Market ticker</h2>
+      <p>Under the top bar, a thin strip shows the S&amp;P 500, the Nasdaq, the VIX, EUR/USD, gold and bitcoin: the last price and the day’s change in percent, live like the watchlist. Click one to open its chart; the one on screen is highlighted.</p>
+      <p>The pencil on the right edits the strip:</p>
+      <ul>
+        <li>“×” removes a symbol;</li>
+        <li>“Add to ticker” opens the search to add another (up to 12);</li>
+        <li>“Hide ticker” hides the whole strip. Bring it back in “Settings”, with “Market ticker”.</li>
+      </ul>
+      <p>The ticker is saved with the rest of your settings.</p>
+
+      <h2 id="timeframe">Timeframe</h2>
+      <p>“D” is daily, “W” weekly and “M” monthly.</p>
+
+      <h2 id="two-charts">Two charts side by side</h2>
+      <p>The button next to the timeframes opens a second chart of the same stock beside the first, with its own timeframe (the “D”/“W”/“M” selector in its corner).</p>
+      <p>Both share drawings, indicators and the selected tool: a line drawn on the price in one shows up in the other. Drawings made on the RSI only show in the timeframe they were drawn in, because the RSI changes with the timeframe.</p>
+
+      <h2 id="type">Type, scale and cursor</h2>
+      <p>In the “Chart” menu you choose:</p>
+      <ul>
+        <li><strong>The chart type:</strong> “Candles”, “Bars”, “Line”, “Area” or “Baseline”.</li>
+        <li><strong>The price scale:</strong> “Normal”, “Logarithmic”, “Percent” or “Indexed to 100”; you can also invert it (“Invert scale”).</li>
+        <li><strong>The cursor:</strong> “Free”, or a magnet that snaps to the close (“Magnet to close”) or to the open, high, low and close (“Magnet to OHLC”).</li>
+      </ul>
+      <p>The camera icon saves a picture of the chart.</p>
+
+      <h2 id="euros">Prices in euros</h2>
+      <p>In the “Chart” menu, “Currency” switches between the stock’s own currency (“Symbol currency”) and “Euros”.</p>
+      <p>Each candle is converted at the exchange rate of its own day (Yahoo’s <code>EURUSD=X</code>, <code>EURGBP=X</code>… pairs, from 2003). Stocks priced in pence or cents are turned into pounds or rand first. Indicators, the volume profile, levels and dividends are calculated from the converted prices, and the legend says “in EUR”. The watchlist and the browser tab stay in each stock’s currency.</p>
+      <h3>What changes in euros</h3>
+      <ul>
+        <li>Drawings only show in the currency they were made in: a line at 100 dollars is not a fixed level in euros.</li>
+        <li>Drawings made in euros can’t have an alert, because the server watches prices in the stock’s currency.</li>
+        <li>Your <a href="/en/guide/watchlists#positions">position</a> line doesn’t show in euros.</li>
+        <li>Candles older than the exchange rate data (2003 for the dollar) aren’t shown in euros. A stock that already trades in euros looks the same.</li>
+      </ul>
+      <h3>The exchange rate</h3>
+      <p>The rate is requested again every minute, so a chart left open in euros for a long time uses the current one. If it doesn’t arrive, the chart stays in the stock’s currency and the top bar says so until it does.</p>
+      <p>Each currency remembers its own view; when you switch currency, the price scale fits itself again.</p>
+
+      <h2 id="moving">Moving the chart</h2>
+      <p>Drag to move the chart through time; the price fits itself to the screen.</p>
+      <p>If you start the drag upward or downward, the chart moves vertically too and stops fitting itself: from then on you can drag it freely in any direction.</p>
+      <p>To fit it again, click “Auto” in the bottom right corner, or double-click the price axis. It also fits itself when you switch stocks.</p>
+
+      <h2 id="ranges">Ranges and dates</h2>
+      <p>Under the chart, “1M”, “3M”, “6M”, “YTD” (since January 1), “1Y”, “5Y” and “All” show that stretch up to today, with the usual margin on the right, and fit the price again.</p>
+      <p>To jump to a date, use the field on the right (“Go to date”): press <kbd>Enter</kbd> and the chart centers on that day without changing the zoom.</p>
+      <p>The stretch left on screen is remembered just like one you set by hand.</p>
+
+      <h2 id="view">Each stock’s view</h2>
+      <p>When you come back to a stock, the chart shows the same dates and, if you had moved it vertically, the same height. This is saved in your browser, so it also survives reloading the page; the second chart has its own memory.</p>
+      <p>If you come back in another timeframe (weekly instead of daily), you see the same dates and the vertical fit goes back to automatic.</p>
+
+      <h2 id="themes">Themes</h2>
+      <p>The palette button at the top right switches between three themes:</p>
+      <ul>
+        <li><strong>Doji</strong>, the default: warm ink and violet.</li>
+        <li><strong>Midnight</strong>, the earlier dark look: black with a navy chart.</li>
+        <li><strong>Light</strong>.</li>
+      </ul>
+      <p>The theme is saved with the rest of your settings. Settings saved with the old dark theme open in Midnight.</p>
+
+      <h2 id="full-width">Full width</h2>
+      <p>The panel button, the last one at the top right (or <span class="combo"><kbd>Alt</kbd> + <kbd>W</kbd></span>), folds away the right column (watchlist, position, company profile, news and notes) and the chart takes its place. It stays that way after a reload, and the same button brings the column back.</p>
+
+      <h2 id="browser-tab">The browser tab</h2>
+      <p>The tab shows the ticker, its last price, an arrow and the day’s change in percent, the same figures as in the watchlist.</p>
+
+      <h2 id="replay">Replay mode</h2>
+      <p>Click “Replay” in the top bar, then click a candle: the chart hides everything after it, as if it were that day.</p>
+      <p>The replay bar at the bottom lets you:</p>
+      <ul>
+        <li>step forward one candle (or with the <kbd>→</kbd> arrow);</li>
+        <li>play at 1×, 3× or 10×;</li>
+        <li>choose another starting point (“Pick start”);</li>
+        <li>leave (“Exit” or <kbd>Esc</kbd>).</li>
+      </ul>
+      <h3>What you see during a replay</h3>
+      <ul>
+        <li>It moves in whole candles of the timeframe on screen: days, weeks or months.</li>
+        <li>Indicators, the volume profile and support and resistance only see the candles up to that day. Earnings and dividends that hadn’t happened yet are hidden too, and so is the live price. The watchlist keeps its real prices.</li>
+        <li>Nothing is saved: leaving, switching stocks or reloading brings you back to the present. Your drawings stay as they are.</li>
+      </ul>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Guide pages">
+    <a href="/en/guide/indicators" rel="next"><span>Next</span> <strong>Indicators</strong></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nothing doji shows is investment advice.</p>
+      <p>Data comes from Yahoo Finance and can fail or arrive late (15 minutes for European exchanges).</p>
+      <p>doji is an independent project, not affiliated with TradingView or Yahoo.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/en/getting-started">Getting started</a>
+      <a href="/en/privacy">Privacy policy</a>
+      <a href="https://github.com/dojicharts/doji">Code on GitHub</a>
+      <a href="/en/guide">Full guide</a>
+      <a class="lang" href="/guia/grafico" hreflang="es" lang="es" data-lang-switch>Español</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

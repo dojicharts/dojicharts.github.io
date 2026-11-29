@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardar en Google Drive – Guía de doji</title>
+<meta name="description" content="Guardar la configuración de doji en tu Google Drive: iniciar sesión, cuándo se sincroniza, dos ordenadores y cerrar sesión.">
+<link rel="canonical" href="https://dojicharts.github.io/guia/google-drive">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/google-drive">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/google-drive">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/google-drive">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="Guardar en Google Drive – Guía de doji">
+<meta property="og:description" content="Una copia de tu configuración en tu propio Google Drive, para no perderla y para tenerla en cualquier ordenador.">
+<meta property="og:url" content="https://dojicharts.github.io/guia/google-drive">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El logotipo de doji junto a un gráfico de velas en la aplicación">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Principal">
+    <a href="/primeros-pasos">Primeros pasos</a>
+    <a href="/guia" aria-current="true">Guía</a>
+    <a href="/privacidad">Privacidad</a>
+    <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+  </nav>
+  <a class="lang" href="/en/guide/google-drive" hreflang="en" lang="en" data-lang-switch>English</a>
+</header>
+
+<main id="contenido" class="wrap">
+  <div class="page-head">
+    <p class="crumb"><a href="/guia">Guía de doji</a></p>
+    <h1>Guardar en Google Drive</h1>
+    <p class="lead">Una copia de tu configuración en tu propio Google Drive, para no perderla y para tenerla en cualquier ordenador.</p>
+  </div>
+
+  <div class="guide">
+    <nav class="toc" aria-label="En esta página">
+      <ul>
+        <li><a href="#entrar">Iniciar sesión</a></li>
+        <li><a href="#copia">Dónde queda la copia</a></li>
+        <li><a href="#sincronizar">Cuándo se sincroniza</a></li>
+        <li><a href="#primera-vez">La primera vez</a></li>
+        <li><a href="#dos-ordenadores">Dos ordenadores</a></li>
+        <li><a href="#sin-conexion">Sin conexión</a></li>
+        <li><a href="#salir">Cerrar sesión</a></li>
+        <li><a href="#caducada">Sesión caducada</a></li>
+      </ul>
+    </nav>
+
+    <div class="prose">
+      <p>Es opcional: sin iniciar sesión, doji funciona como siempre y no manda nada a Google. Si entras con tu cuenta, doji guarda una copia de tu configuración en tu propio Google Drive, para que no se pierda y te siga a cualquier ordenador donde abras doji.</p>
+      <p>No hay ningún servidor nuestro: doji habla con tu Drive desde tu ordenador. doji ya trae su <a href="/guia/desarrollo#google">cliente de Google</a>, así que no hay que configurar nada.</p>
+
+      <h2 id="entrar">Iniciar sesión</h2>
+      <p>En «Settings» › «Google Drive», pulsa «Sign in with Google».</p>
+      <ul>
+        <li>La página de Google se abre en otra pestaña; si el navegador la bloquea, usa «Open the Google page».</li>
+        <li>El enlace vale diez minutos. Si cerraste la página sin terminar, «Start again» abre otra.</li>
+        <li>Google te pide permiso solo para los archivos que crea doji: no ve el resto de tu Drive.</li>
+        <li>Al terminar, cierra esa pestaña y vuelve a doji.</li>
+      </ul>
+
+      <h2 id="copia">Dónde queda la copia</h2>
+      <p>En el archivo <code>state.json</code> de una carpeta <code>doji</code> en «Mi unidad». Lleva lo mismo que <code>data/state.json</code>: listas, dibujos, alertas, notas y posiciones.</p>
+      <p>No se suben las claves de Telegram ni de Twelve Data, ni <code>data/cache/</code>, ni tu sesión de Google.</p>
+
+      <h2 id="sincronizar">Cuándo se sincroniza</h2>
+      <p>doji mira lo que hay en Drive y trae la copia si es más nueva:</p>
+      <ul>
+        <li>al arrancar;</li>
+        <li>al iniciar sesión;</li>
+        <li>cada cinco minutos;</li>
+        <li>cada minuto mientras tengas doji a la vista;</li>
+        <li>al pulsar «Sync now».</li>
+      </ul>
+      <p>También mira antes de guardar un cambio, si hace más de un minuto que no mira Drive (por ejemplo, al despertar el ordenador), para no subir una configuración atrasada. Ese guardado espera a Drive cinco segundos como mucho; si Drive no responde a tiempo, durante el minuto siguiente los cambios se guardan sin esperar.</p>
+      <p>Cada cambio (hecho en la app, por tu IA o por una alerta que salta) se sube unos segundos después. «Settings» dice con qué cuenta has entrado y cuándo fue la última sincronización.</p>
+
+      <h2 id="primera-vez">La primera vez</h2>
+      <ul>
+        <li>Si este ordenador aún no tiene configuración, usa la de Drive sin preguntar.</li>
+        <li>Si las dos existen y son distintas, doji pregunta con cuál quedarse («Keep this computer’s» o «Use Google Drive’s») y enseña las listas, los símbolos, los dibujos y la fecha de cada una. Hasta que contestes no sube ni cambia nada.</li>
+        <li>La copia que no elijas se guarda antes en <code>data/state.json.bak-…</code>.</li>
+      </ul>
+      <h3>Si algo cambia mientras decides</h3>
+      <p>Si cuando contestas doji ya ha visto que la copia de Drive o la de este ordenador cambiaron, la respuesta no se aplica y vuelve a preguntar con los datos nuevos. Si aún no lo ha visto:</p>
+      <ul>
+        <li>«Keep this computer’s» mira Drive antes de subir, así que también vuelve a preguntar;</li>
+        <li>«Use Google Drive’s», en cambio, usa la copia que enseñaba y la más nueva llega en la siguiente comprobación, salvo que antes hagas aquí otro cambio sin que haya pasado un minuto desde que doji miró Drive por última vez: entonces gana ese cambio.</li>
+      </ul>
+
+      <h2 id="dos-ordenadores">Dos ordenadores</h2>
+      <p>Gana el último cambio.</p>
+      <h3>Cuando gana la copia de Drive</h3>
+      <p>Cuando la copia de Drive sustituye a la de este ordenador, doji guarda antes la de aquí en <code>data/state.json.bak-…</code> y la barra de arriba avisa («Your settings were replaced by the copy in Google Drive.»). El aviso sale también al abrir doji en el navegador, si el cambio llegó mientras no lo mirabas y doji ha seguido en marcha desde entonces.</p>
+      <p>Si un cambio no se puede guardar porque Drive tenía una copia más nueva, la pestaña se recarga con la de Drive y el aviso dice además que ese último cambio no se guardó («Replaced by Google Drive. Last change not saved.»).</p>
+      <p>Si una alerta salta justo cuando llega una copia de Drive en la que ya no está armada (o, si se repite, en la que ya saltó ese día), no se avisa.</p>
+      <h3>Cuando gana la de este ordenador</h3>
+      <p>La copia anterior queda en Drive, en el historial de versiones del archivo («Gestionar versiones»), que Drive conserva por un tiempo limitado (en general, 30 días o 100 versiones).</p>
+
+      <h2 id="sin-conexion">Sin conexión</h2>
+      <p>Todo sigue funcionando y se guarda en tu ordenador. «Settings» lo dice y doji lo vuelve a intentar: a los 30 segundos y luego cada vez más espaciado, hasta cada cinco minutos.</p>
+
+      <h2 id="salir">Cerrar sesión</h2>
+      <p>«Sign out» borra <code>data/google.json</code> y pide a Google que retire el permiso.</p>
+      <ul>
+        <li>El archivo se queda en tu Drive; si no lo quieres, bórralo desde Drive.</li>
+        <li>Cuando Google retira el permiso, doji lo pierde en toda tu cuenta: tus otros ordenadores dirán que la sesión ha caducado y habrá que volver a entrar en ellos. Conservan su configuración y, al entrar con la misma cuenta, siguen sin preguntar nada.</li>
+        <li>Si en ese momento no hay conexión o Google no responde, la sesión se borra igualmente de este ordenador, pero el permiso sigue concedido y doji no lo avisa. Para comprobarlo o quitarlo, entra en las <a href="https://myaccount.google.com/connections">conexiones de tu cuenta de Google</a>.</li>
+      </ul>
+
+      <h2 id="caducada">Sesión caducada</h2>
+      <p>Si Google deja de aceptar la sesión (por ejemplo, porque has cerrado sesión en otro ordenador o has quitado el permiso en tu cuenta de Google), «Settings» lo dice. Entra otra vez con «Sign in with Google».</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Páginas de la guía">
+    <a href="/guia/configuracion" rel="prev"><span>Anterior</span> <strong>Configuración</strong></a>
+    <a href="/guia/ia" rel="next"><span>Siguiente</span> <strong>Conectar tu IA (MCP)</strong></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nada de lo que muestra doji es una recomendación de inversión.</p>
+      <p>Los datos vienen de Yahoo Finance y pueden fallar o llegar con retraso (15 minutos en las bolsas europeas).</p>
+      <p>doji es un proyecto independiente, sin relación con TradingView ni con Yahoo.</p>
+    </div>
+    <nav class="footer-links" aria-label="Pie de página">
+      <a href="/primeros-pasos">Primeros pasos</a>
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+      <a href="/guia">Guía completa</a>
+      <a class="lang" href="/en/guide/google-drive" hreflang="en" lang="en" data-lang-switch>English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

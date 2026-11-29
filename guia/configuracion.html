@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuración – Guía de doji</title>
+<meta name="description" content="Configuración de doji: exportar e importar, fuente de datos de reserva, la carpeta data y el uso en varias pestañas.">
+<link rel="canonical" href="https://dojicharts.github.io/guia/configuracion">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/configuracion">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/settings">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/configuracion">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="Configuración – Guía de doji">
+<meta property="og:description" content="Exportar tu configuración, usar una fuente de reserva y saber dónde guarda doji tus datos.">
+<meta property="og:url" content="https://dojicharts.github.io/guia/configuracion">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El logotipo de doji junto a un gráfico de velas en la aplicación">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Principal">
+    <a href="/primeros-pasos">Primeros pasos</a>
+    <a href="/guia" aria-current="true">Guía</a>
+    <a href="/privacidad">Privacidad</a>
+    <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+  </nav>
+  <a class="lang" href="/en/guide/settings" hreflang="en" lang="en" data-lang-switch>English</a>
+</header>
+
+<main id="contenido" class="wrap">
+  <div class="page-head">
+    <p class="crumb"><a href="/guia">Guía de doji</a></p>
+    <h1>Configuración</h1>
+    <p class="lead">Exportar tu configuración, usar una fuente de reserva y saber dónde guarda doji tus datos.</p>
+  </div>
+
+  <div class="guide">
+    <nav class="toc" aria-label="En esta página">
+      <ul>
+        <li><a href="#exportar">Exportar e importar</a></li>
+        <li><a href="#reserva">Fuente de reserva</a></li>
+        <li><a href="#carpeta">Dónde se guarda todo</a></li>
+        <li><a href="#pestanas">Varias pestañas</a></li>
+      </ul>
+    </nav>
+
+    <div class="prose">
+      <h2 id="exportar">Exportar e importar</h2>
+      <p>El menú «Settings» exporta todo (listas, líneas, indicadores, tema y ajustes del gráfico) a un archivo <code>doji-config-AAAA-MM-DD.json</code> y lo vuelve a importar.</p>
+      <p class="notice">Importar reemplaza la configuración actual entera, por eso pide confirmación.</p>
+
+      <h2 id="reserva">Fuente de reserva</h2>
+      <p>En «Settings», «Backup data» guarda una clave gratuita de Twelve Data (<a href="https://twelvedata.com">twelvedata.com</a>). Si Yahoo falla tres veces seguidas al pedir un histórico, doji pide a Twelve Data el histórico diario y el gráfico lo avisa («Data from Twelve Data: Yahoo is not answering»); en cuanto Yahoo responde, vuelve a él.</p>
+      <p>Lo que da Twelve Data se guarda 15 minutos aparte y nunca se mezcla con la caché de Yahoo.</p>
+      <h3>Qué cubre</h3>
+      <ul>
+        <li>En esta primera versión cubre acciones y ETF de EE.&nbsp;UU., criptomonedas y divisas. Las acciones de otras bolsas, los índices y los futuros siguen solo con Yahoo.</li>
+        <li>Los precios en vivo, el buscador, los resultados y la ficha siguen dependiendo de Yahoo.</li>
+        <li>Los históricos de Twelve Data no traen splits ni dividendos.</li>
+      </ul>
+      <h3>La clave</h3>
+      <p>Se guarda en <code>data/backup.json</code>, en tu ordenador, y no sale en la configuración que exportas. Stooq, la opción sin clave, ahora pide verificar un navegador y no se usa.</p>
+
+      <h2 id="carpeta">Dónde se guarda todo</h2>
+      <p>En la carpeta <code>data/</code> del proyecto, que no se versiona:</p>
+      <dl class="defs">
+        <div>
+          <dt><code>data/state.json</code></dt>
+          <dd>
+            <p>Listas de seguimiento, líneas, tema e indicadores. Es el archivo que conviene copiar si quieres una copia de seguridad.</p>
+            <p>«Export settings» te da esa misma copia desde la app, y sirve para llevar tu configuración a otro ordenador sin <a href="/guia/google-drive">guardarla en Google Drive</a>. Se puede importar tanto un archivo exportado como una copia de <code>state.json</code>.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><code>data/state.json.bak-AAAA-MM-DD</code></dt>
+          <dd>
+            <p>Copia automática del estado tal como estaba antes del primer cambio de cada día. Se conservan las siete últimas.</p>
+            <p>Cada vez que la copia de Google Drive sustituye a la de este ordenador se guarda otra; si ese día ya hay una, su nombre lleva además la hora (<code>…-HHMMSS</code>). Si al entrar en Google Drive eliges quedarte con la copia de este ordenador, la de Drive se guarda aquí también con la hora. De estas, con la hora, se conservan las diez últimas, aparte de las diarias.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><code>data/google.json</code></dt>
+          <dd>Tu sesión de Google, si guardas la configuración en Drive. Solo se envía a Google y nunca se sube. «Sign out» lo borra.</dd>
+        </div>
+        <div>
+          <dt><code>data/state.json.corrupt-…</code></dt>
+          <dd>
+            <p>Si alguna vez el archivo no se puede leer como JSON, se guarda aparte con este nombre y la app arranca con valores por defecto.</p>
+            <p>Si guardas la configuración en Drive, doji no sube esos valores: trae la copia de Drive, o pregunta con cuál quedarte si antes de poder mirar Drive ya habías guardado algún cambio.</p>
+            <p>Hace lo mismo con un archivo JSON en el que doji no encuentra ninguna lista de seguimiento, como <code class="nowrap">{}</code> o <code>{"watchlists": []}</code>.</p>
+          </dd>
+        </div>
+        <div>
+          <dt><code>data/cache/</code></dt>
+          <dd>Histórico descargado de cada acción y logos de las empresas. Se puede borrar sin perder nada.</dd>
+        </div>
+      </dl>
+      <p>Para usar otra carpeta, arranca doji así:</p>
+      <pre class="wraps"><code>DOJI_DATA_DIR=/otra/carpeta npm start</code></pre>
+
+      <h2 id="pestanas">Varias pestañas</h2>
+      <p>Puedes tener la app abierta en varias pestañas: cada una guarda sobre la versión que cargó, y si otra pestaña cambió algo antes, se recarga con lo último en lugar de pisarlo. El cambio que no llegó a guardarse en esa pestaña se pierde y se avisa.</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Páginas de la guía">
+    <a href="/guia/paneles" rel="prev"><span>Anterior</span> <strong>Paneles y calendario</strong></a>
+    <a href="/guia/google-drive" rel="next"><span>Siguiente</span> <strong>Guardar en Google Drive</strong></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nada de lo que muestra doji es una recomendación de inversión.</p>
+      <p>Los datos vienen de Yahoo Finance y pueden fallar o llegar con retraso (15 minutos en las bolsas europeas).</p>
+      <p>doji es un proyecto independiente, sin relación con TradingView ni con Yahoo.</p>
+    </div>
+    <nav class="footer-links" aria-label="Pie de página">
+      <a href="/primeros-pasos">Primeros pasos</a>
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+      <a href="/guia">Guía completa</a>
+      <a class="lang" href="/en/guide/settings" hreflang="en" lang="en" data-lang-switch>English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

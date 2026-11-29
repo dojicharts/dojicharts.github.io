@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alertas – Guía de doji</title>
+<meta name="description" content="Alertas de doji sobre líneas, posiciones e indicadores: cómo ponerlas, quién las vigila, Telegram, repetición e historial.">
+<link rel="canonical" href="https://dojicharts.github.io/guia/alertas">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/alertas">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/alerts">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/alertas">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="Alertas – Guía de doji">
+<meta property="og:description" content="Avisos cuando el precio cruza una línea o se cumple una condición de un indicador.">
+<meta property="og:url" content="https://dojicharts.github.io/guia/alertas">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El logotipo de doji junto a un gráfico de velas en la aplicación">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Principal">
+    <a href="/primeros-pasos">Primeros pasos</a>
+    <a href="/guia" aria-current="true">Guía</a>
+    <a href="/privacidad">Privacidad</a>
+    <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+  </nav>
+  <a class="lang" href="/en/guide/alerts" hreflang="en" lang="en" data-lang-switch>English</a>
+</header>
+
+<main id="contenido" class="wrap">
+  <div class="page-head">
+    <p class="crumb"><a href="/guia">Guía de doji</a></p>
+    <h1>Alertas</h1>
+    <p class="lead">Avisos cuando el precio cruza una línea o se cumple una condición de un indicador.</p>
+  </div>
+
+  <div class="guide">
+    <nav class="toc" aria-label="En esta página">
+      <ul>
+        <li><a href="#poner">Poner una alerta</a></li>
+        <li><a href="#vigilancia">Quién las vigila</a></li>
+        <li><a href="#telegram">Telegram</a></li>
+        <li><a href="#repetir">Una vez, cada vez o con fecha</a></li>
+        <li><a href="#historial">Historial</a></li>
+        <li><a href="#indicadores">Alertas sobre indicadores</a></li>
+      </ul>
+    </nav>
+
+    <div class="prose">
+      <h2 id="poner">Poner una alerta</h2>
+      <p>Con una línea de tendencia, una línea horizontal o una posición seleccionada, la campana de su barra arma una alerta; la línea queda marcada con un círculo.</p>
+      <p>Cuando el precio la cruza, la alerta se desarma y doji avisa:</p>
+      <ul>
+        <li>en pantalla y con una notificación del Mac, si hay una pestaña abierta (la primera vez el navegador pide permiso);</li>
+        <li>por <a href="#telegram">Telegram</a>, si has enlazado un bot.</li>
+      </ul>
+      <h3>Qué precios cuentan</h3>
+      <ul>
+        <li>Cuentan también los precios de pre y post mercado.</li>
+        <li>Una línea de tendencia que no se extiende a la derecha deja de avisar pasada su última fecha.</li>
+        <li>El nivel de una línea de tendencia se calcula contando días laborables entre sus extremos. En semanas con festivos puede quedar ligeramente por encima o por debajo de lo que se ve dibujado.</li>
+      </ul>
+
+      <h2 id="vigilancia">Quién las vigila</h2>
+      <p>Las vigila el servidor de doji, no el navegador: saltan aunque no tengas ninguna pestaña abierta, mientras <code class="nowrap">npm start</code> siga en marcha y el ordenador, encendido.</p>
+      <p class="notice">Con el Mac dormido o apagado no hay alertas.</p>
+      <p>El servidor sigue los precios en vivo de las acciones con alertas armadas y además las comprueba cada 30 segundos con la última cotización.</p>
+
+      <h2 id="telegram">Telegram</h2>
+      <p>Se configura en «Settings» › «Telegram alerts»:</p>
+      <ol>
+        <li>Crea un bot con @BotFather en Telegram, pega su clave y pulsa «Connect».</li>
+        <li>Escribe cualquier cosa a tu bot y pulsa «Link chat».</li>
+        <li>Pulsa «Send test message» para comprobar que llegan.</li>
+      </ol>
+      <p>La clave se guarda en <code>data/telegram.json</code>, en tu ordenador, y no va en la configuración que exportas.</p>
+
+      <h2 id="repetir">Una vez, cada vez o con fecha</h2>
+      <p>Con la alerta armada, junto a la campana salen dos campos. En el primero eliges cuántas veces salta:</p>
+      <ul>
+        <li><strong>«Once»</strong> (por defecto) la desarma al saltar.</li>
+        <li><strong>«Every cross»</strong> la deja armada y avisa cada vez que el precio cruce, como mucho una vez al día, para que no salte sin parar si el precio baila sobre el nivel.</li>
+      </ul>
+      <p>El segundo, <strong>«Alert until»</strong>, pone su último día (vacío, sin fin): pasado ese día, el servidor la desarma sin avisar.</p>
+
+      <h2 id="historial">Historial</h2>
+      <p>La campana de la barra superior enseña, bajo las alertas de indicadores, las últimas 100 que han saltado (de líneas y de indicadores): fecha y hora, acción, qué cruzó y a qué precio.</p>
+      <p>Un clic abre su gráfico y «Clear» vacía el historial. Se guarda en <code>data/</code>, con el resto de la configuración.</p>
+
+      <h2 id="indicadores">Alertas sobre indicadores</h2>
+      <p>La campana de la barra superior abre las alertas de la acción en pantalla que no van atadas a una línea:</p>
+      <dl class="defs">
+        <div>
+          <dt>«RSI 14 crosses»</dt>
+          <dd>El RSI cruza un valor (30 por defecto).</dd>
+        </div>
+        <div>
+          <dt>«Price crosses average»</dt>
+          <dd>El precio cruza una de tus medias móviles.</dd>
+        </div>
+        <div>
+          <dt>«Day move beyond %»</dt>
+          <dd>El cambio del día pasa de un porcentaje (3 por defecto), hacia arriba o hacia abajo.</dd>
+        </div>
+      </dl>
+      <p>La campana cuenta las armadas; cada una se arma o se desarma con su casilla y se quita con la «×».</p>
+      <p>Las vigila el servidor, como las de las líneas: con el precio del momento sobre la vela diaria que se está formando. Avisan en pantalla y por Telegram, y se desarman al saltar.</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Páginas de la guía">
+    <a href="/guia/dibujos" rel="prev"><span>Anterior</span> <strong>Dibujos</strong></a>
+    <a href="/guia/listas" rel="next"><span>Siguiente</span> <strong>Listas</strong></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nada de lo que muestra doji es una recomendación de inversión.</p>
+      <p>Los datos vienen de Yahoo Finance y pueden fallar o llegar con retraso (15 minutos en las bolsas europeas).</p>
+      <p>doji es un proyecto independiente, sin relación con TradingView ni con Yahoo.</p>
+    </div>
+    <nav class="footer-links" aria-label="Pie de página">
+      <a href="/primeros-pasos">Primeros pasos</a>
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+      <a href="/guia">Guía completa</a>
+      <a class="lang" href="/en/guide/alerts" hreflang="en" lang="en" data-lang-switch>English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

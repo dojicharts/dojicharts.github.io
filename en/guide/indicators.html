@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indicators – doji guide</title>
+<meta name="description" content="Indicators in doji: moving averages, RSI, MACD, support and resistance, candlestick patterns, volume profile, earnings and dividends.">
+<link rel="canonical" href="https://dojicharts.github.io/en/guide/indicators">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/indicadores">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/indicators">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/indicadores">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="Indicators – doji guide">
+<meta property="og:description" content="What you can add to the chart from the “Indicators” menu.">
+<meta property="og:url" content="https://dojicharts.github.io/en/guide/indicators">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The doji logo next to a candlestick chart in the app">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header wrap">
+  <a class="brand" href="/en/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/en/getting-started">Getting started</a>
+    <a href="/en/guide" aria-current="true">Guide</a>
+    <a href="/en/privacy">Privacy</a>
+    <a href="https://github.com/dojicharts/doji">Code on GitHub</a>
+  </nav>
+  <a class="lang" href="/guia/indicadores" hreflang="es" lang="es" data-lang-switch>Español</a>
+</header>
+
+<main id="content" class="wrap">
+  <div class="page-head">
+    <p class="crumb"><a href="/en/guide">doji guide</a></p>
+    <h1>Indicators</h1>
+    <p class="lead">What you can add to the chart from the “Indicators” menu.</p>
+  </div>
+
+  <div class="guide">
+    <nav class="toc" aria-label="On this page">
+      <ul>
+        <li><a href="#basics">Volume, RSI, Bollinger and MACD</a></li>
+        <li><a href="#averages">Moving averages</a></li>
+        <li><a href="#levels">Support and resistance</a></li>
+        <li><a href="#patterns">Candlestick patterns</a></li>
+        <li><a href="#divergences">RSI divergences</a></li>
+        <li><a href="#gaps">Open gaps</a></li>
+        <li><a href="#volume-profile">Volume profile</a></li>
+        <li><a href="#earnings">Earnings</a></li>
+        <li><a href="#dividends">Dividends</a></li>
+        <li><a href="#marks">Hiding the marks</a></li>
+      </ul>
+    </nav>
+
+    <div class="prose">
+      <h2 id="basics">Volume, RSI, Bollinger and MACD</h2>
+      <p>Volume, RSI, Bollinger Bands and MACD are turned on and off in the “Indicators” menu, each with its own settings.</p>
+      <ul>
+        <li>Volume can have its own moving average.</li>
+        <li>MACD gets its own pane, below the RSI.</li>
+      </ul>
+
+      <h2 id="averages">Moving averages</h2>
+      <p>In the same menu, “Add moving average” adds one; you can have up to six. They are calculated from the close.</p>
+      <p>For each one you choose:</p>
+      <ul>
+        <li>simple or exponential, with the “SMA”/“EMA” button;</li>
+        <li>its length;</li>
+        <li>its color and width: the color circle opens the palette (16 colors, or any other with the picker) and the width.</li>
+      </ul>
+      <p>“×” removes it.</p>
+
+      <h2 id="levels">Support and resistance</h2>
+      <p>In the “Indicators” menu, “Support &amp; resistance” draws on the chart the levels where the price has bounced most often: thin, faint, dashed white lines (dark in the Light theme). “Per side” sets how many there are above and below the price (3 by default).</p>
+      <p>They are calculated from the stock’s whole daily history each time you open it, so they are always up to date and nothing is saved.</p>
+      <h3>How they are found</h3>
+      <ul>
+        <li>doji starts from the turning points of weekly candles (the highest or lowest point of 5 weeks on each side) and groups the ones that are close together.</li>
+        <li>It counts the weeks in which the price entered the zone and was rejected by the close, and gives more weight to zones with more touches, zones that have been both support and resistance, zones with more volume and recent ones.</li>
+        <li>It only shows levels within 30% of the price, spaced apart from each other, plus the all-time high if it is within 15%.</li>
+        <li>With less than two years of history it uses daily candles.</li>
+      </ul>
+      <h3>Keeping a level</h3>
+      <p>Click a level to pin it: it becomes a horizontal line of your own, with the same look, that you can now move, edit, and give an alert or text.</p>
+      <p>The <a href="/en/guide/ai">AI connected through MCP</a> sees the levels too: <code>get_chart</code> includes them, and <code>scan_watchlist</code> gives the distance to the nearest support and resistance.</p>
+
+      <h2 id="patterns">Candlestick patterns</h2>
+      <p>In “Indicators”, “Candle patterns” (off by default) marks five patterns on the candles, and you choose which ones just below. Since they show up very often, each one needs context: a move of at least 3% between the candle five bars back and the previous one.</p>
+      <ul>
+        <li><strong>“Hammer”</strong> (green arrow below): after a fall, a body of at most a third of the range, a lower shadow at least twice the body and an upper shadow no larger than the body.</li>
+        <li><strong>Shooting star</strong> (“Star”, red arrow above): the same upside down, after a rise.</li>
+        <li><strong>Bullish engulfing</strong> (“Engulfing”, green arrow below): after a fall, a rising candle whose body fully covers the body of the previous one, which was falling.</li>
+        <li><strong>Bearish engulfing</strong> (red arrow above): the same the other way around, after a rise.</li>
+        <li><strong>Doji</strong> (gray circle above): after a rise or a fall, a body of at most 5% of the range. If the candle already is one of the other patterns, it counts as that one.</li>
+      </ul>
+
+      <h2 id="divergences">RSI divergences</h2>
+      <p>In “Indicators”, “RSI divergences” (off by default) marks two kinds of divergence:</p>
+      <ul>
+        <li><strong>Bullish:</strong> a green line joins two lows in a row on the price when the second one is lower and the RSI is higher.</li>
+        <li><strong>Bearish:</strong> a red line joins two highs in a row when the second one is higher and the RSI is lower.</li>
+      </ul>
+      <p>The line is drawn on the price, and on the RSI if its pane is showing.</p>
+      <p>It uses the same turning points as support and resistance (the low or high of five candles on each side), so a divergence appears five candles after its second turning point. Only points less than 80 candles apart are joined.</p>
+
+      <h2 id="gaps">Open gaps</h2>
+      <p>In “Indicators”, “Open gaps” (off by default) shades every gap the price hasn’t filled yet, from its candle to the right:</p>
+      <ul>
+        <li><strong>green</strong> if the price jumped up (the candle’s low stayed above the previous candle’s high);</li>
+        <li><strong>red</strong> if it jumped down.</li>
+      </ul>
+      <p>When the price enters a gap, the zone shrinks to where it reached, and it disappears once the price crosses it completely.</p>
+      <p>“Minimum %” sets the smallest gap, relative to the price (1% by default).</p>
+      <p>The indicator is meant for daily candles; gaps are rare on weekly or monthly ones.</p>
+
+      <h2 id="volume-profile">Volume profile</h2>
+      <p>In the same menu, “Volume profile” shows on the right of the chart how much was traded at each price over the stretch on screen, and recalculates as you move or zoom the chart.</p>
+      <ul>
+        <li>Each row separates the volume of rising and falling candles.</li>
+        <li>The rows that add up to 70% of the volume (the value area) look stronger.</li>
+        <li>A line marks the price with the most volume (the point of control, POC).</li>
+        <li>“Rows” sets how many rows the volume is split into (24 by default).</li>
+      </ul>
+      <p>It is calculated from daily, weekly or monthly candles, so it is an approximation.</p>
+
+      <h2 id="earnings">Earnings</h2>
+      <p>An “E” mark at the bottom of the chart shows the last four earnings reports (filled) and the next one (hollow). The legend gives the date of the next one (with “~” if Yahoo only estimates it) and the expected earnings per share (“EPS est.”).</p>
+      <ul>
+        <li>The “E” of a past report is green if earnings per share beat the estimate and red if they didn’t; gray if Yahoo gives no estimate.</li>
+        <li>Hover over that candle and the legend shows the actual figure, the estimate and the surprise (“EPS 2.02 vs 1.89 est. (+6.88%)”). Yahoo only gives these figures for the last four reports.</li>
+        <li>The dates come from Yahoo and are kept for 12 hours. ETFs and currencies have none.</li>
+      </ul>
+
+      <h2 id="dividends">Dividends</h2>
+      <p>A “D” mark, in the same strip as “E”, shows the day the stock started trading without the dividend (the ex-dividend date). If it falls on the same candle as an earnings report, it sits on top.</p>
+      <p>Hover over that candle and the legend shows the amount per share (for example, “Dividend 0.26”); on weekly or monthly candles, the amount for that week or month.</p>
+      <p>Dividends come from Yahoo with the price history and are already adjusted for splits.</p>
+      <p>The AI connected through MCP sees in <code>get_chart</code> the last four dividends and the trailing twelve-month yield on the price.</p>
+
+      <h2 id="marks">Hiding the marks</h2>
+      <p>In the “Indicators” menu, under “Marks”, “Earnings marks” and “Dividend marks” show or hide each kind of mark; both are on by default. Turning earnings marks off also removes the next date from the legend.</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Guide pages">
+    <a href="/en/guide/chart" rel="prev"><span>Previous</span> <strong>Chart</strong></a>
+    <a href="/en/guide/drawings" rel="next"><span>Next</span> <strong>Drawings</strong></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nothing doji shows is investment advice.</p>
+      <p>Data comes from Yahoo Finance and can fail or arrive late (15 minutes for European exchanges).</p>
+      <p>doji is an independent project, not affiliated with TradingView or Yahoo.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/en/getting-started">Getting started</a>
+      <a href="/en/privacy">Privacy policy</a>
+      <a href="https://github.com/dojicharts/doji">Code on GitHub</a>
+      <a href="/en/guide">Full guide</a>
+      <a class="lang" href="/guia/indicadores" hreflang="es" lang="es" data-lang-switch>Español</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
