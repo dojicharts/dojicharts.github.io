@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The doji guide</title>
+<meta name="description" content="The full doji guide: chart, indicators, drawings, alerts, watchlists, calendar, Google Drive, your AI app, shortcuts and data.">
+<link rel="canonical" href="https://dojicharts.github.io/en/guide">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="The doji guide">
+<meta property="og:description" content="Everything doji does, feature by feature. Names in quotes are the ones you’ll see on screen.">
+<meta property="og:url" content="https://dojicharts.github.io/en/guide">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The doji logo next to a candlestick chart in the app">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header wrap">
+  <a class="brand" href="/en/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/en/getting-started">Getting started</a>
+    <a href="/en/guide" aria-current="page">Guide</a>
+    <a href="/en/privacy">Privacy</a>
+    <a href="https://github.com/dojicharts/doji">Code on GitHub</a>
+  </nav>
+  <a class="lang" href="/guia" hreflang="es" lang="es" data-lang-switch>Español</a>
+</header>
+
+<main id="content" class="wrap">
+  <div class="page-head">
+    <h1>The doji guide</h1>
+    <p class="lead">Everything doji does, feature by feature. Names in quotes are the ones you’ll see on screen.</p>
+    <p>You need Node 26 or newer; to install and start doji, follow <a href="/en/getting-started">Getting started</a>.</p>
+  </div>
+
+  <dl class="features">
+    <div class="feature">
+      <dt><a href="/en/guide/chart">Chart</a></dt>
+      <dd>
+        <p>Find a symbol, choose how the chart looks, move around it and replay the past.</p>
+        <ul class="topics">
+          <li><a href="/en/guide/chart#search">Finding a symbol</a></li>
+          <li><a href="/en/guide/chart#ticker">Market ticker</a></li>
+          <li><a href="/en/guide/chart#timeframe">Timeframe</a></li>
+          <li><a href="/en/guide/chart#two-charts">Two charts side by side</a></li>
+          <li><a href="/en/guide/chart#type">Type, scale and cursor</a></li>
+          <li><a href="/en/guide/chart#euros">Prices in euros</a></li>
+          <li><a href="/en/guide/chart#moving">Moving the chart</a></li>
+          <li><a href="/en/guide/chart#ranges">Ranges and dates</a></li>
+          <li><a href="/en/guide/chart#view">Each stock’s view</a></li>
+          <li><a href="/en/guide/chart#themes">Themes</a></li>
+          <li><a href="/en/guide/chart#full-width">Full width</a></li>
+          <li><a href="/en/guide/chart#browser-tab">The browser tab</a></li>
+          <li><a href="/en/guide/chart#replay">Replay mode</a></li>
+        </ul>
+      </dd>
+    </div>
+    <div class="feature">
+      <dt><a href="/en/guide/indicators">Indicators</a></dt>
+      <dd>
+        <p>What you can add to the chart from the “Indicators” menu.</p>
+        <ul class="topics">
+          <li><a href="/en/guide/indicators#basics">Volume, RSI, Bollinger and MACD</a></li>
+          <li><a href="/en/guide/indicators#averages">Moving averages</a></li>
+          <li><a href="/en/guide/indicators#levels">Support and resistance</a></li>
+          <li><a href="/en/guide/indicators#patterns">Candlestick patterns</a></li>
+          <li><a href="/en/guide/indicators#divergences">RSI divergences</a></li>
+          <li><a href="/en/guide/indicators#gaps">Open gaps</a></li>
+          <li><a href="/en/guide/indicators#volume-profile">Volume profile</a></li>
+          <li><a href="/en/guide/indicators#earnings">Earnings</a></li>
+          <li><a href="/en/guide/indicators#dividends">Dividends</a></li>
+          <li><a href="/en/guide/indicators#marks">Hiding the marks</a></li>
+        </ul>
+      </dd>
+    </div>
+    <div class="feature">
+      <dt><a href="/en/guide/drawings">Drawings</a></dt>
+      <dd>
+        <p>Lines, shapes, text and positions on the chart, and how to handle them.</p>
+        <ul class="topics">
+          <li><a href="/en/guide/drawings#trend-line">Trend lines</a></li>
+          <li><a href="/en/guide/drawings#tools">Other drawing tools</a></li>
+          <li><a href="/en/guide/drawings#hide">Hide, lock and list</a></li>
+          <li><a href="/en/guide/drawings#position">The position tool</a></li>
+          <li><a href="/en/guide/drawings#measure">The ruler</a></li>
+          <li><a href="/en/guide/drawings#undo">Undo</a></li>
+        </ul>
+      </dd>
+    </div>
+    <div class="feature">
+      <dt><a href="/en/guide/alerts">Alerts</a></dt>
+      <dd>
+        <p>Get told when the price crosses a line or an indicator condition is met.</p>
+        <ul class="topics">
+          <li><a href="/en/guide/alerts#set">Setting an alert</a></li>
+          <li><a href="/en/guide/alerts#watching">Who watches them</a></li>
+          <li><a href="/en/guide/alerts#telegram">Telegram</a></li>
+          <li><a href="/en/guide/alerts#repeat">Once, every time or until a date</a></li>
+          <li><a href="/en/guide/alerts#history">History</a></li>
+          <li><a href="/en/guide/alerts#indicators">Indicator alerts</a></li>
+        </ul>
+      </dd>
+    </div>
+    <div class="feature">
+      <dt><a href="/en/guide/watchlists">Watchlists</a></dt>
+      <dd>
+        <p>Organize your symbols into lists and choose what to see about each one.</p>
+        <ul class="topics">
+          <li><a href="/en/guide/watchlists#lists">Lists and symbols</a></li>
+          <li><a href="/en/guide/watchlists#sections">Sections</a></li>
+          <li><a href="/en/guide/watchlists#icon">A list’s icon</a></li>
+          <li><a href="/en/guide/watchlists#sorting">Sorting</a></li>
+          <li><a href="/en/guide/watchlists#flags">Flags</a></li>
+          <li><a href="/en/guide/watchlists#columns">Extra columns</a></li>
+          <li><a href="/en/guide/watchlists#filters">Saved filters</a></li>
+          <li><a href="/en/guide/watchlists#width">Watchlist width</a></li>
+          <li><a href="/en/guide/watchlists#extended-hours">Extended hours</a></li>
+          <li><a href="/en/guide/watchlists#import">Import and export</a></li>
+          <li><a href="/en/guide/watchlists#positions">Your positions</a></li>
+        </ul>
+      </dd>
+    </div>
+    <div class="feature">
+      <dt><a href="/en/guide/panels">Panels and calendar</a></dt>
+      <dd>
+        <p>Notes, company profiles, news and the earnings calendar.</p>
+        <ul class="topics">
+          <li><a href="/en/guide/panels#notes">Notes</a></li>
+          <li><a href="/en/guide/panels#company">Company profile</a></li>
+          <li><a href="/en/guide/panels#news">News</a></li>
+          <li><a href="/en/guide/panels#calendar">Earnings calendar</a></li>
+        </ul>
+      </dd>
+    </div>
+    <div class="feature">
+      <dt><a href="/en/guide/settings">Settings</a></dt>
+      <dd>
+        <p>Export your settings, add a backup data source and see where doji keeps your data.</p>
+        <ul class="topics">
+          <li><a href="/en/guide/settings#export">Export and import</a></li>
+          <li><a href="/en/guide/settings#backup-data">Backup data source</a></li>
+          <li><a href="/en/guide/settings#data-folder">Where everything is saved</a></li>
+          <li><a href="/en/guide/settings#tabs">Several tabs</a></li>
+        </ul>
+      </dd>
+    </div>
+    <div class="feature">
+      <dt><a href="/en/guide/google-drive">Saving to Google Drive</a></dt>
+      <dd>
+        <p>A copy of your settings in your own Google Drive, so you don’t lose them and can use them on any computer.</p>
+        <ul class="topics">
+          <li><a href="/en/guide/google-drive#sign-in">Signing in</a></li>
+          <li><a href="/en/guide/google-drive#copy">Where the copy lives</a></li>
+          <li><a href="/en/guide/google-drive#sync">When it syncs</a></li>
+          <li><a href="/en/guide/google-drive#first-time">The first time</a></li>
+          <li><a href="/en/guide/google-drive#two-computers">Two computers</a></li>
+          <li><a href="/en/guide/google-drive#offline">Offline</a></li>
+          <li><a href="/en/guide/google-drive#sign-out">Signing out</a></li>
+          <li><a href="/en/guide/google-drive#expired">Expired session</a></li>
+        </ul>
+      </dd>
+    </div>
+    <div class="feature">
+      <dt><a href="/en/guide/ai">Connect your AI (MCP)</a></dt>
+      <dd>
+        <p>Let your AI app read your charts and work on them.</p>
+        <ul class="topics">
+          <li><a href="/en/guide/ai#tools">Tools</a></li>
+          <li><a href="/en/guide/ai#limits">What it can and can’t do</a></li>
+          <li><a href="/en/guide/ai#connect">Connecting your app</a></li>
+        </ul>
+      </dd>
+    </div>
+    <div class="feature">
+      <dt><a href="/en/guide/shortcuts">Keyboard shortcuts</a></dt>
+      <dd>
+        <p>The keys doji uses.</p>
+        <ul class="topics">
+          <li><a href="/en/guide/shortcuts#chart">Search and chart</a></li>
+          <li><a href="/en/guide/shortcuts#drawings">Drawings</a></li>
+          <li><a href="/en/guide/shortcuts#watchlist">Watchlist</a></li>
+        </ul>
+      </dd>
+    </div>
+    <div class="feature">
+      <dt><a href="/en/guide/data">Data</a></dt>
+      <dd>
+        <p>Where prices come from, how they update and the known limits.</p>
+        <ul class="topics">
+          <li><a href="/en/guide/data#source">Where it comes from</a></li>
+          <li><a href="/en/guide/data#live">Live prices</a></li>
+          <li><a href="/en/guide/data#logos">Logos</a></li>
+          <li><a href="/en/guide/data#history">History and speed</a></li>
+          <li><a href="/en/guide/data#limits">Known limits</a></li>
+        </ul>
+      </dd>
+    </div>
+    <div class="feature">
+      <dt><a href="/en/guide/development">For publishers and developers</a></dt>
+      <dd>
+        <p>You only need this if you publish your own copy of doji or work on its code.</p>
+        <ul class="topics">
+          <li><a href="/en/guide/development#google">Your own Google client</a></li>
+          <li><a href="/en/guide/development#providers">Data providers</a></li>
+          <li><a href="/en/guide/development#smoke-test">End-to-end test in Chrome</a></li>
+        </ul>
+      </dd>
+    </div>
+  </dl>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nothing doji shows is investment advice.</p>
+      <p>Data comes from Yahoo Finance and can fail or arrive late (15 minutes for European exchanges).</p>
+      <p>doji is an independent project, not affiliated with TradingView or Yahoo.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/en/getting-started">Getting started</a>
+      <a href="/en/privacy">Privacy policy</a>
+      <a href="https://github.com/dojicharts/doji">Code on GitHub</a>
+      <a href="/en/guide">Full guide</a>
+      <a class="lang" href="/guia" hreflang="es" lang="es" data-lang-switch>Español</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

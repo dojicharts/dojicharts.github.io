@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para publicar o programar doji – Guía de doji</title>
+<meta name="description" content="Publicar o programar doji: crear un cliente de Google propio, los proveedores de datos y la prueba completa en Chrome.">
+<link rel="canonical" href="https://dojicharts.github.io/guia/desarrollo">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/desarrollo">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/development">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/desarrollo">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="Para publicar o programar doji – Guía de doji">
+<meta property="og:description" content="Solo hace falta si publicas tu propia copia de doji o si trabajas en su código.">
+<meta property="og:url" content="https://dojicharts.github.io/guia/desarrollo">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El logotipo de doji junto a un gráfico de velas en la aplicación">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Principal">
+    <a href="/primeros-pasos">Primeros pasos</a>
+    <a href="/guia" aria-current="true">Guía</a>
+    <a href="/privacidad">Privacidad</a>
+    <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+  </nav>
+  <a class="lang" href="/en/guide/development" hreflang="en" lang="en" data-lang-switch>English</a>
+</header>
+
+<main id="contenido" class="wrap">
+  <div class="page-head">
+    <p class="crumb"><a href="/guia">Guía de doji</a></p>
+    <h1>Para publicar o programar doji</h1>
+    <p class="lead">Solo hace falta si publicas tu propia copia de doji o si trabajas en su código.</p>
+  </div>
+
+  <div class="guide">
+    <nav class="toc" aria-label="En esta página">
+      <ul>
+        <li><a href="#google">Cliente de Google propio</a></li>
+        <li><a href="#proveedores">Proveedores de datos</a></li>
+        <li><a href="#prueba">Prueba completa en Chrome</a></li>
+      </ul>
+    </nav>
+
+    <div class="prose">
+      <h2 id="google">Cliente de Google propio</h2>
+      <p>doji ya trae el suyo (proyecto <code>doji-516116</code>), así que esto solo hace falta si publicas tu propia copia de doji y quieres usar tu propio cliente. Quien la use no tiene que hacer nada: cada persona entra con su cuenta y sus datos van a su Drive.</p>
+      <ol>
+        <li>En <a href="https://console.cloud.google.com">console.cloud.google.com</a>, crea un proyecto (por ejemplo, <code>doji</code>).</li>
+        <li>«APIs y servicios» › «Biblioteca» › «Google Drive API» › «Habilitar».</li>
+        <li>En «Google Auth Platform» (la pantalla de consentimiento de OAuth):
+          <ul>
+            <li>Tipo de usuario «Externo», nombre de la aplicación <code>doji</code> y los correos de asistencia y de contacto.</li>
+            <li>En «Acceso a los datos», añade solo <code>https://www.googleapis.com/auth/drive.file</code>.</li>
+            <li>En «Público», «Publicar aplicación», para dejarla «En producción». Es importante: en modo de prueba las sesiones caducan a los 7 días y solo pueden entrar los usuarios de prueba que añadas (hasta 100). <code>drive.file</code> no es un permiso sensible, así que no hay que pasar su verificación; Google solo pide verificar la marca si pones un logo.</li>
+          </ul>
+        </li>
+        <li>«Clientes» › «Crear cliente» › tipo «App de escritorio». Copia el ID y el secreto del cliente.</li>
+        <li>Pégalos en <code>GOOGLE_CLIENT_ID</code> y <code>GOOGLE_CLIENT_SECRET</code>, en <code>server/googleClient.ts</code>, o arranca doji con las variables <code>DOJI_GOOGLE_CLIENT_ID</code> y <code>DOJI_GOOGLE_CLIENT_SECRET</code>. Google no trata como secreto el de una app de escritorio, así que puede ir en el código.</li>
+      </ol>
+      <h3>Probar sin Google</h3>
+      <p><code>DOJI_GOOGLE_API=http://127.0.0.1:&lt;puerto&gt;</code> hace que doji hable con un Google falso en ese puerto (con cualquier ID y secreto).</p>
+
+      <h2 id="proveedores">Proveedores de datos</h2>
+      <p>Todo lo que habla con Yahoo está en <code>server/provider/</code>:</p>
+      <ul>
+        <li><code>yahoo.ts</code>: históricos, precios y búsqueda;</li>
+        <li><code>yahooStream.ts</code>: el canal en vivo;</li>
+        <li><code>pricing.ts</code>: el formato de sus mensajes.</li>
+      </ul>
+      <p>Cambiar de fuente es reescribir esos archivos. Las fuentes de logos están en <code>server/logoSources.ts</code>.</p>
+
+      <h2 id="prueba">Prueba completa en Chrome</h2>
+      <p><code class="nowrap">npm run smoke</code> recorre la app entera en Chrome y guarda una captura de cada paso.</p>
+      <p class="notice">Dibuja y borra líneas y cambia el tema y la lista: ejecútala contra una carpeta de datos de prueba (<code>DOJI_DATA_DIR</code>), no contra la tuya.</p>
+      <p>Arranca la app que vayas a probar con estas variables:</p>
+      <ul>
+        <li><code>DOJI_TEST_HOOKS=1</code>, que activa <code>PUT /api/test/prices</code> (da precios inventados al vigilante de alertas) y <code>PUT /api/test/yahoo</code> (simula que Yahoo no responde);</li>
+        <li><code>DOJI_TELEGRAM_API=http://127.0.0.1:4799</code> y <code>DOJI_TWELVE_API=http://127.0.0.1:4799</code>: la prueba levanta ahí un Telegram y un Twelve Data falsos.</li>
+      </ul>
+      <pre class="wraps"><code>DOJI_TEST_HOOKS=1 DOJI_TELEGRAM_API=<wbr>http://127.0.0.1:4799 DOJI_TWELVE_API=http://127.0.0.1:4799 DOJI_DATA_DIR=/tmp/doji-prueba PORT=4781 npm start</code></pre>
+      <p>Con la app en marcha, lanza la prueba en otra Terminal:</p>
+      <pre class="wraps"><code>npm run smoke -- http://127.0.0.1:4781 /tmp/capturas</code></pre>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Páginas de la guía">
+    <a href="/guia/datos" rel="prev"><span>Anterior</span> <strong>Datos</strong></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nada de lo que muestra doji es una recomendación de inversión.</p>
+      <p>Los datos vienen de Yahoo Finance y pueden fallar o llegar con retraso (15 minutos en las bolsas europeas).</p>
+      <p>doji es un proyecto independiente, sin relación con TradingView ni con Yahoo.</p>
+    </div>
+    <nav class="footer-links" aria-label="Pie de página">
+      <a href="/primeros-pasos">Primeros pasos</a>
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+      <a href="/guia">Guía completa</a>
+      <a class="lang" href="/en/guide/development" hreflang="en" lang="en" data-lang-switch>English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

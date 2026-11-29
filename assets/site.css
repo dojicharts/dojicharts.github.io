@@ -171,14 +171,16 @@ code {
   overflow-wrap: anywhere;
 }
 
-/* A short command stays on one line, so it is not read as two. */
-code.nowrap {
+/* A short command or a key combination stays on one line, so it is not read as two. */
+code.nowrap,
+.combo {
   white-space: nowrap;
 }
 
 /* In em: only when the text is large for the screen, where one line would not fit. */
 @media (max-width: 19.9em) {
-  code.nowrap {
+  code.nowrap,
+  .combo {
     white-space: normal;
   }
 }
@@ -306,7 +308,7 @@ kbd {
   text-decoration: underline;
 }
 
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current] {
   box-shadow: inset 0 -2px 0 var(--action);
 }
 
@@ -326,7 +328,7 @@ kbd {
   border-color: var(--action);
 }
 
-@media (max-width: 620px) {
+@media (max-width: 720px) {
   .site-header {
     grid-template-columns: 1fr auto;
     grid-template-areas:
@@ -685,7 +687,7 @@ kbd {
   }
 }
 
-/* Reading pages: getting started and privacy */
+/* Reading pages: getting started, privacy and the guide */
 
 .page-head {
   padding-top: clamp(32px, 6vw, 72px);
@@ -878,6 +880,175 @@ kbd {
 .updated {
   margin-top: 16px;
   color: var(--muted);
+}
+
+/* Guide */
+
+.crumb {
+  margin-bottom: 12px;
+  font-size: var(--small);
+  font-weight: 600;
+}
+
+.toc ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.toc ul a {
+  display: block;
+}
+
+.toc ul a::before {
+  content: none;
+}
+
+.prose [id] {
+  scroll-margin-top: 16px;
+}
+
+.prose > h2:first-child {
+  margin-top: 0;
+}
+
+.prose h3 {
+  margin-top: 32px;
+  font-size: 1.125rem;
+}
+
+.prose li > * + * {
+  margin-top: 8px;
+}
+
+.prose li > pre {
+  margin-top: 10px;
+}
+
+/* Names and what they mean: AI tools, data files and shortcuts. */
+.defs > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 4px 24px;
+  border-top: 1px solid var(--rule);
+  padding-block: 12px;
+}
+
+.defs > div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.defs dt {
+  font-weight: 700;
+}
+
+.defs dd > * + * {
+  margin-top: 8px;
+}
+
+@media (max-width: 620px) {
+  .defs > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.page-head .lead + p {
+  margin-top: 16px;
+}
+
+.page-head + .features {
+  margin-top: 0;
+}
+
+.feature dt a {
+  color: inherit;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+  font-size: var(--small);
+}
+
+.topics a {
+  display: inline-block;
+  padding-block: 2px;
+}
+
+.more {
+  border-top: 1px solid var(--rule);
+  padding-top: 26px;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 64px;
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+}
+
+.pager a {
+  display: grid;
+  gap: 2px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pager a:hover strong {
+  text-decoration: underline;
+}
+
+.pager span {
+  color: var(--muted);
+  font-size: var(--small);
+  font-weight: 500;
+}
+
+.pager [rel="next"] {
+  margin-left: auto;
+  text-align: right;
+}
+
+@media (max-width: 620px) {
+  .pager {
+    flex-direction: column;
+  }
+
+  .pager [rel="next"] {
+    margin-left: 0;
+    text-align: left;
+  }
+}
+
+/* A long list of topics scrolls by itself beside the text, and takes two columns on small screens.
+   The padding keeps the focus ring of its links inside the scrolling box. */
+@media (min-width: 861px) {
+  .toc {
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    margin: -6px;
+    padding: 6px;
+  }
+}
+
+@media (max-width: 860px) {
+  .toc ul {
+    display: block;
+    columns: 2 9rem;
+    column-gap: 20px;
+  }
+
+  .toc ul li {
+    break-inside: avoid;
+  }
 }
 
 /* 404 */

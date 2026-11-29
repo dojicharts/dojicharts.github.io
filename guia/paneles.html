@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paneles y calendario – Guía de doji</title>
+<meta name="description" content="Los paneles de doji: notas por acción, ficha de la empresa, últimas noticias y calendario de resultados de tus listas.">
+<link rel="canonical" href="https://dojicharts.github.io/guia/paneles">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/paneles">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/panels">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/paneles">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="Paneles y calendario – Guía de doji">
+<meta property="og:description" content="Notas, ficha de la empresa, noticias y calendario de resultados.">
+<meta property="og:url" content="https://dojicharts.github.io/guia/paneles">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El logotipo de doji junto a un gráfico de velas en la aplicación">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Principal">
+    <a href="/primeros-pasos">Primeros pasos</a>
+    <a href="/guia" aria-current="true">Guía</a>
+    <a href="/privacidad">Privacidad</a>
+    <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+  </nav>
+  <a class="lang" href="/en/guide/panels" hreflang="en" lang="en" data-lang-switch>English</a>
+</header>
+
+<main id="contenido" class="wrap">
+  <div class="page-head">
+    <p class="crumb"><a href="/guia">Guía de doji</a></p>
+    <h1>Paneles y calendario</h1>
+    <p class="lead">Notas, ficha de la empresa, noticias y calendario de resultados.</p>
+  </div>
+
+  <div class="guide">
+    <nav class="toc" aria-label="En esta página">
+      <ul>
+        <li><a href="#notas">Notas</a></li>
+        <li><a href="#ficha">Ficha de la empresa</a></li>
+        <li><a href="#noticias">Noticias</a></li>
+        <li><a href="#calendario">Calendario de resultados</a></li>
+      </ul>
+    </nav>
+
+    <div class="prose">
+      <h2 id="notas">Notas</h2>
+      <p>El panel «Notes», debajo de la lista, guarda un texto por acción (tesis, precio de entrada, plan). Un punto azul avisa de que la acción tiene nota aunque el panel esté plegado.</p>
+
+      <h2 id="ficha">Ficha de la empresa</h2>
+      <p>El panel «Company», entre la posición y las notas, enseña de la acción en pantalla:</p>
+      <ul>
+        <li>la capitalización (o el patrimonio, en los fondos);</li>
+        <li>el PER y el PER esperado;</li>
+        <li>la rentabilidad por dividendo;</li>
+        <li>el rango de 52 semanas;</li>
+        <li>el sector y la industria (o la categoría del fondo);</li>
+        <li>la próxima fecha de resultados;</li>
+        <li>la beta, los empleados y el país;</li>
+        <li>una descripción corta y su web.</li>
+      </ul>
+      <p>Lo que Yahoo no da no sale; las divisas e índices casi no tienen ficha.</p>
+      <p>La ficha solo se pide al abrir el panel y se guarda un día en <code>data/cache/profiles.json</code>. Usa la misma sesión de Yahoo que las fechas de resultados.</p>
+
+      <h2 id="noticias">Noticias</h2>
+      <p>El panel «News», encima de las notas, lista los últimos titulares de la acción en pantalla, del más nuevo al más viejo, con el medio y hace cuánto salieron. Un clic abre la noticia en otra pestaña.</p>
+      <p>Solo titulares y enlace: doji no copia el texto. Vienen del buscador de Yahoo, solo se piden al abrir el panel y se guardan 15 minutos en memoria.</p>
+
+      <h2 id="calendario">Calendario de resultados</h2>
+      <p>El botón del calendario, arriba a la derecha, abre una semana de lunes a viernes con las empresas de tus listas que presentan resultados cada día. Los fines de semana solo salen si alguien presenta.</p>
+      <ul>
+        <li>El sol (☀&#xFE0E;) significa antes de la apertura.</li>
+        <li>La luna (☾&#xFE0E;), tras el cierre.</li>
+        <li>«~» marca una fecha que Yahoo solo estima.</li>
+        <li>Las fechas ya pasadas se ven más tenues.</li>
+      </ul>
+      <p>Las flechas cambian de semana, «This week» vuelve a la actual y «Show» filtra por lista. Un clic en una empresa abre su gráfico.</p>
+      <h3>Aviso en la lista</h3>
+      <p>Abajo, «Warn in the watchlist when earnings are less than a week away» pone una marca «E 3d» en las filas de la lista activa cuyas empresas presentan en 7 días o menos («E» si es hoy). Está apagado por defecto.</p>
+      <h3>Las fechas</h3>
+      <p>Se guardan en <code>data/cache/earnings.json</code> y se refrescan cada 12 horas. La primera vez tardan uno o dos minutos en llegar todas; mientras, el calendario dice cuántas faltan.</p>
+      <p>La <a href="/guia/ia">IA conectada por MCP</a> tiene <code>get_earnings_calendar</code>: qué presenta entre dos fechas, en todas las listas o en una.</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Páginas de la guía">
+    <a href="/guia/listas" rel="prev"><span>Anterior</span> <strong>Listas</strong></a>
+    <a href="/guia/configuracion" rel="next"><span>Siguiente</span> <strong>Configuración</strong></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nada de lo que muestra doji es una recomendación de inversión.</p>
+      <p>Los datos vienen de Yahoo Finance y pueden fallar o llegar con retraso (15 minutos en las bolsas europeas).</p>
+      <p>doji es un proyecto independiente, sin relación con TradingView ni con Yahoo.</p>
+    </div>
+    <nav class="footer-links" aria-label="Pie de página">
+      <a href="/primeros-pasos">Primeros pasos</a>
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+      <a href="/guia">Guía completa</a>
+      <a class="lang" href="/en/guide/panels" hreflang="en" lang="en" data-lang-switch>English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

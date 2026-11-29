@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datos – Guía de doji</title>
+<meta name="description" content="Los datos de doji: Yahoo Finance, precios en vivo, logos, histórico y límites conocidos.">
+<link rel="canonical" href="https://dojicharts.github.io/guia/datos">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/datos">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/data">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/datos">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="Datos – Guía de doji">
+<meta property="og:description" content="De dónde salen los precios, cómo se actualizan y qué límites conocidos hay.">
+<meta property="og:url" content="https://dojicharts.github.io/guia/datos">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El logotipo de doji junto a un gráfico de velas en la aplicación">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Principal">
+    <a href="/primeros-pasos">Primeros pasos</a>
+    <a href="/guia" aria-current="true">Guía</a>
+    <a href="/privacidad">Privacidad</a>
+    <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+  </nav>
+  <a class="lang" href="/en/guide/data" hreflang="en" lang="en" data-lang-switch>English</a>
+</header>
+
+<main id="contenido" class="wrap">
+  <div class="page-head">
+    <p class="crumb"><a href="/guia">Guía de doji</a></p>
+    <h1>Datos</h1>
+    <p class="lead">De dónde salen los precios, cómo se actualizan y qué límites conocidos hay.</p>
+  </div>
+
+  <div class="guide">
+    <nav class="toc" aria-label="En esta página">
+      <ul>
+        <li><a href="#fuente">De dónde salen</a></li>
+        <li><a href="#en-vivo">Precios en vivo</a></li>
+        <li><a href="#logos">Logos</a></li>
+        <li><a href="#historico">Histórico y rapidez</a></li>
+        <li><a href="#limites">Límites conocidos</a></li>
+      </ul>
+    </nav>
+
+    <div class="prose">
+      <h2 id="fuente">De dónde salen</h2>
+      <p>Los precios salen de los endpoints públicos de Yahoo Finance. No es una API oficial: puede cambiar o dejar de responder sin aviso, y los precios llegan con retraso.</p>
+      <p>Si Yahoo no responde, se muestra el último histórico guardado con un aviso de su fecha. También puedes configurar una <a href="/guia/configuracion#reserva">fuente de reserva</a>.</p>
+
+      <h2 id="en-vivo">Precios en vivo</h2>
+      <p>Con la pestaña visible, el servidor abre una única conexión con el canal de precios de Yahoo (un WebSocket) y reenvía cada cambio al navegador. La lista, el título de la pestaña, las alertas y la última vela (también en semanal y mensual, con sus indicadores) siguen al precio más o menos una vez por segundo.</p>
+      <p>Un punto junto al nombre de la lista indica el estado: verde, están llegando precios en vivo; gris, se está usando la consulta de respaldo.</p>
+      <h3>Retraso</h3>
+      <p>En las acciones de EE.&nbsp;UU. y en divisas el retraso ronda 1–2 segundos. Las bolsas europeas llegan por el mismo canal, pero con los 15 minutos de retraso con que Yahoo las publica.</p>
+      <h3>La consulta de respaldo</h3>
+      <p>Sigue funcionando junto al canal:</p>
+      <ul>
+        <li>cada 15 segundos para los símbolos que no han recibido ningún precio en vivo en el último medio minuto (mercado cerrado, índices y futuros que Yahoo no emite, canal caído);</li>
+        <li>y cada minuto para todos.</li>
+      </ul>
+      <p>Si el canal deja de funcionar, doji se comporta como antes de tenerlo. Sin el canal, el precio y la vela del día se refrescan cada 15 segundos con la pestaña visible.</p>
+      <h3>Cómo se ven los cambios</h3>
+      <ul>
+        <li>El precio nunca retrocede: uno solo sustituye a otro si su operación es posterior, venga del canal, de la consulta o del histórico.</li>
+        <li>Cuando el precio de una fila cambia, la cifra se pone un instante en verde (sube) o en rojo (baja), y los dígitos que han cambiado siguen coloreados un par de segundos más.</li>
+        <li>La vela del día conserva el máximo y el mínimo por los que ha pasado el precio en vivo aunque el histórico todavía no los traiga.</li>
+        <li>En pre y post mercado, la columna «Ext» se mueve con el canal solo después de que la consulta confirme en qué sesión está el símbolo.</li>
+      </ul>
+      <h3>La conexión</h3>
+      <p>La conexión con Yahoo se cierra 10 segundos después de que la última pestaña deje de mirar, y si se cae se reintenta con esperas crecientes (de 1 segundo a 1 minuto). En pestañas ocultas no se usa, salvo que haya alertas armadas.</p>
+
+      <h2 id="logos">Logos</h2>
+      <p>Los logos se piden primero a Finnhub (fichas cuadradas con el color de la marca; solo se aceptan las grandes), después a Yahoo y, si ninguno lo tiene, a <code>financialmodelingprep.com</code>. A los servicios que no son Yahoo solo se les envía el ticker.</p>
+      <p>Se guardan en disco y no se vuelven a pedir en un mes, salvo que cambie la lista de fuentes.</p>
+      <p>La app mira los píxeles de cada logo para pintarlo bien: una ficha de color llena el círculo, un logo suelto va sobre blanco con margen y un logo blanco va sobre un círculo oscuro. Sin logo se muestra la inicial.</p>
+
+      <h2 id="historico">Histórico y rapidez</h2>
+      <p>El histórico completo de cada acción se vuelve a descargar cada 12 horas; entre medias solo se piden los últimos días.</p>
+      <p>Cambiar de acción dentro de la lista es inmediato: al abrir la app se precargan en segundo plano los históricos de la lista activa (hasta 24 acciones), con la copia que el servidor ya tenga y sin consultar a Yahoo. Al cambiar se pinta esa copia y los datos frescos la sustituyen un instante después.</p>
+      <p>Una acción que nunca se ha abierto y no está en la lista sí tiene que descargarse.</p>
+
+      <h2 id="limites">Límites conocidos</h2>
+      <h3>Fechas y festivos</h3>
+      <ul>
+        <li>Los festivos solo se conocen para la bolsa de EE.&nbsp;UU., y solo se aplican cuando el histórico de la acción demuestra que los respeta (al menos tres festivos sin vela en el último año). En otros mercados, y con cierres imprevistos, una línea con un extremo en el futuro se desplaza una vela por cada festivo que pasa.</li>
+        <li>En instrumentos que cotizan en fin de semana, el tramo posterior a la última vela se cuenta en días laborables.</li>
+      </ul>
+      <h3>El navegador y el servidor</h3>
+      <ul>
+        <li>El arrastre de filas de la lista está probado en Chrome; en Firefox no se ha comprobado.</li>
+        <li>Cada pestaña con precios en vivo mantiene una conexión abierta con el servidor, y los navegadores admiten unas seis por sitio: con más de cinco pestañas de doji visibles a la vez (o con alertas armadas), las siguientes se quedan esperando.</li>
+        <li>El servidor solo escucha en <code>127.0.0.1</code> y rechaza las peticiones a <code>/api</code> que haga otra web desde el navegador.</li>
+      </ul>
+      <h3>Varios ordenadores y Google Drive</h3>
+      <ul>
+        <li>Con doji en marcha en dos ordenadores a la vez, los dos vigilan las mismas alertas y cada aviso llega dos veces a Telegram.</li>
+        <li>En Google Drive, doji solo ve lo que él crea: una carpeta <code>doji</code> hecha a mano no la usa y crea la suya.</li>
+        <li>No se admiten copias de más de 5&nbsp;MB en Google Drive.</li>
+        <li>Usa la misma versión de doji en todos tus ordenadores: al subir la configuración, una versión antigua pierde lo que no conoce.</li>
+        <li>En Google Drive gana el último cambio sobre la configuración entera, sin mezclar campo a campo: de los cambios hechos en dos ordenadores en el mismo minuto, sin conexión, o mientras Google tarda más de unos segundos en responder o falla (y hasta un minuto después), solo queda el más reciente. El otro se queda en una copia <code>bak</code> de su ordenador y, si llegó a subirse, en las versiones de Drive.</li>
+        <li>Después de cerrar sesión y volver a entrar, puede que Google no deje a doji ver la carpeta anterior; entonces crea una nueva.</li>
+      </ul>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Páginas de la guía">
+    <a href="/guia/atajos" rel="prev"><span>Anterior</span> <strong>Atajos</strong></a>
+    <a href="/guia/desarrollo" rel="next"><span>Siguiente</span> <strong>Para publicar o programar doji</strong></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nada de lo que muestra doji es una recomendación de inversión.</p>
+      <p>Los datos vienen de Yahoo Finance y pueden fallar o llegar con retraso (15 minutos en las bolsas europeas).</p>
+      <p>doji es un proyecto independiente, sin relación con TradingView ni con Yahoo.</p>
+    </div>
+    <nav class="footer-links" aria-label="Pie de página">
+      <a href="/primeros-pasos">Primeros pasos</a>
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+      <a href="/guia">Guía completa</a>
+      <a class="lang" href="/en/guide/data" hreflang="en" lang="en" data-lang-switch>English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -2,44 +2,226 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dojicharts.github.io/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/"/>
   </url>
   <url>
     <loc>https://dojicharts.github.io/en/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/"/>
   </url>
   <url>
     <loc>https://dojicharts.github.io/primeros-pasos</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/primeros-pasos"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/getting-started"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/primeros-pasos"/>
   </url>
   <url>
     <loc>https://dojicharts.github.io/en/getting-started</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/primeros-pasos"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/getting-started"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/primeros-pasos"/>
   </url>
   <url>
     <loc>https://dojicharts.github.io/privacidad</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/privacidad"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/privacidad"/>
   </url>
   <url>
     <loc>https://dojicharts.github.io/en/privacy</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/privacidad"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/privacidad"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/guia</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/en/guide</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/guia/grafico</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/grafico"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/chart"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/grafico"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/en/guide/chart</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/grafico"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/chart"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/grafico"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/guia/indicadores</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/indicadores"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/indicators"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/indicadores"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/en/guide/indicators</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/indicadores"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/indicators"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/indicadores"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/guia/dibujos</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/dibujos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/drawings"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/dibujos"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/en/guide/drawings</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/dibujos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/drawings"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/dibujos"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/guia/alertas</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/alertas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/alerts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/alertas"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/en/guide/alerts</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/alertas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/alerts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/alertas"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/guia/listas</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/listas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/watchlists"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/listas"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/en/guide/watchlists</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/listas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/watchlists"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/listas"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/guia/paneles</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/paneles"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/panels"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/paneles"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/en/guide/panels</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/paneles"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/panels"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/paneles"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/guia/configuracion</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/configuracion"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/settings"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/configuracion"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/en/guide/settings</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/configuracion"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/settings"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/configuracion"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/guia/google-drive</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/google-drive"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/google-drive"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/google-drive"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/en/guide/google-drive</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/google-drive"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/google-drive"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/google-drive"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/guia/ia</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/ia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/ia"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/en/guide/ai</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/ia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/ia"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/guia/atajos</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/atajos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/shortcuts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/atajos"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/en/guide/shortcuts</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/atajos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/shortcuts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/atajos"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/guia/datos</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/datos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/data"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/datos"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/en/guide/data</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/datos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/data"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/datos"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/guia/desarrollo</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/desarrollo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/desarrollo"/>
+  </url>
+  <url>
+    <loc>https://dojicharts.github.io/en/guide/development</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/desarrollo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/desarrollo"/>
   </url>
 </urlset>

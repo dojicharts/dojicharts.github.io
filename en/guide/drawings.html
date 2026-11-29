@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawings – doji guide</title>
+<meta name="description" content="Drawing in doji: trend and horizontal lines, channels, rectangles, zones, text, positions, the ruler and undo.">
+<link rel="canonical" href="https://dojicharts.github.io/en/guide/drawings">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/dibujos">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/drawings">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/dibujos">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="Drawings – doji guide">
+<meta property="og:description" content="Lines, shapes, text and positions on the chart, and how to handle them.">
+<meta property="og:url" content="https://dojicharts.github.io/en/guide/drawings">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The doji logo next to a candlestick chart in the app">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header wrap">
+  <a class="brand" href="/en/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/en/getting-started">Getting started</a>
+    <a href="/en/guide" aria-current="true">Guide</a>
+    <a href="/en/privacy">Privacy</a>
+    <a href="https://github.com/dojicharts/doji">Code on GitHub</a>
+  </nav>
+  <a class="lang" href="/guia/dibujos" hreflang="es" lang="es" data-lang-switch>Español</a>
+</header>
+
+<main id="content" class="wrap">
+  <div class="page-head">
+    <p class="crumb"><a href="/en/guide">doji guide</a></p>
+    <h1>Drawings</h1>
+    <p class="lead">Lines, shapes, text and positions on the chart, and how to handle them.</p>
+  </div>
+
+  <div class="guide">
+    <nav class="toc" aria-label="On this page">
+      <ul>
+        <li><a href="#trend-line">Trend lines</a></li>
+        <li><a href="#tools">Other drawing tools</a></li>
+        <li><a href="#hide">Hide, lock and list</a></li>
+        <li><a href="#position">The position tool</a></li>
+        <li><a href="#measure">The ruler</a></li>
+        <li><a href="#undo">Undo</a></li>
+      </ul>
+    </nav>
+
+    <div class="prose">
+      <h2 id="trend-line">Trend lines</h2>
+      <p>Pick the tool (“Trend line”) in the left toolbar and click two points, on the price or on the RSI.</p>
+      <p>Click a line to select it; drag one of its ends or its body to move it.</p>
+      <h3>Color, style and text</h3>
+      <p>With a line selected, a toolbar lets you change its color (white included), extend it to the right (“Extend right”) or delete it.</p>
+      <ul>
+        <li>Its “Line style” button opens a panel with the width, the style (solid, dashed or dotted) and the opacity.</li>
+        <li>On a horizontal line, the label button (“Price on the axis”) shows or hides its price on the axis.</li>
+        <li>In the same toolbar, “Text” adds text to the line (for example “R1” or “weekly support”); it is saved when you press <kbd>Enter</kbd> or leave the field. On a horizontal line it goes on the right, above the line; on a trend line, above its midpoint.</li>
+        <li>doji remembers the last look you gave each kind of drawing: leave a horizontal line white, dashed and at 50%, and your next horizontal line looks the same.</li>
+      </ul>
+      <h3>Deleting and canceling</h3>
+      <p><kbd>Delete</kbd> removes the selected line; <kbd>Esc</kbd> cancels a half-drawn line or puts the tool down.</p>
+      <h3>Beyond the last candle</h3>
+      <p>A line can end beyond the last candle. That stretch is counted in trading days: no weekends and, for US stocks, none of their exchange’s holidays.</p>
+
+      <h2 id="tools">Other drawing tools</h2>
+      <p>The same left toolbar has more drawing tools. They are selected, moved, colored and deleted just like a trend line.</p>
+      <p>The toolbar groups them: lines (trend, horizontal, horizontal ray and vertical), shapes (channel, rectangle and horizontal zone), text and positions. Each group shows the tool you used last or the one that is selected; the small corner of its button opens a menu with the others.</p>
+      <dl class="defs">
+        <div>
+          <dt>“Horizontal line”</dt>
+          <dd>One click places a level across the whole chart, with its price on the axis. Drag it up and down from any point.</dd>
+        </div>
+        <div>
+          <dt>“Horizontal ray”</dt>
+          <dd>One click places a level that starts on that day and runs to the right. Drag it in price and in date; it can have an alert (from its day on) and text.</dd>
+        </div>
+        <div>
+          <dt>“Vertical line”</dt>
+          <dd>One click marks a day from top to bottom; drag it to another day.</dd>
+        </div>
+        <div>
+          <dt>“Horizontal zone”</dt>
+          <dd>Two clicks on two prices mark the band between them, from side to side: for example, a support as a zone rather than a line. Drag each edge by its middle point, and the whole zone from either edge. It can have text.</dd>
+        </div>
+        <div>
+          <dt>“Text”</dt>
+          <dd>One click places a note at that day and price, with the word “Text” ready to be changed in the field of its toolbar. Drag it from any point of the note.</dd>
+        </div>
+        <div>
+          <dt>“Arrow”</dt>
+          <dd>In the “Line style” panel of a trend line, “Arrow” puts an arrowhead on its second end.</dd>
+        </div>
+        <div>
+          <dt>“Parallel channel”</dt>
+          <dd>Three clicks: the first two draw the base line and the third sets the width. The middle point of the second line changes the width; either line moves the whole channel.</dd>
+        </div>
+        <div>
+          <dt>“Rectangle”</dt>
+          <dd>Two clicks on opposite corners. Each corner resizes it and the sides move it.</dd>
+        </div>
+      </dl>
+      <p>Channels and rectangles can only be grabbed by their edges: a click inside moves the chart, not the drawing.</p>
+
+      <h2 id="hide">Hide, lock and list</h2>
+      <p>At the bottom of the left toolbar are three buttons:</p>
+      <ul>
+        <li><strong>The eye</strong> (“Hide all drawings”) hides or shows every drawing without deleting it; alerts stay on.</li>
+        <li><strong>The lock</strong> (“Lock drawings”) pins them so you can’t move or select them by accident; you can still draw new ones.</li>
+        <li><strong>“Drawings list”</strong> opens the list of the stock’s drawings: type, level and text, with an eye to hide or show each one and an “×” to delete it.</li>
+      </ul>
+      <p>The <a href="/en/guide/ai">AI connected through MCP</a> sees in <code>get_chart</code> which ones are hidden.</p>
+
+      <h2 id="position">The position tool</h2>
+      <p>“Long position” and “Short position” are in the left toolbar. One click places the entry; the stop appears below it (above, for a short) and the target twice as far away. The tool paints the profit zone green and the loss zone red, with the price and percentage of each and the reward-to-risk ratio (R:R).</p>
+      <ul>
+        <li>Drag it by its handles: the target and the stop (each always on its own side of the entry), the entry (the levels stay put) and the right edge (how long it lasts). Drag inside the box to move it all.</li>
+        <li>With the position selected, “Account” and “Risk %” work out how many shares to buy to risk that percentage of the account if the stop is hit.</li>
+        <li>The bell sets an <a href="/en/guide/alerts">alert</a> that tells you when the price touches the target or the stop, from the entry day on.</li>
+      </ul>
+
+      <h2 id="measure">The ruler</h2>
+      <p>“Measure”, in the left toolbar (or <span class="combo"><kbd>Alt</kbd> + <kbd>M</kbd></span>). One click marks the start and another the end, or drag. It shows the change in price and in percent, the number of candles and the calendar days.</p>
+      <p>It isn’t saved: it disappears with the next click or with <kbd>Esc</kbd>.</p>
+
+      <h2 id="undo">Undo</h2>
+      <p><span class="combo"><kbd>Cmd</kbd> + <kbd>Z</kbd></span> (or <span class="combo"><kbd>Ctrl</kbd> + <kbd>Z</kbd></span>) undoes the last change to the drawings of the stock on screen; add <kbd>Shift</kbd> to redo it. A whole drag counts as a single change.</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Guide pages">
+    <a href="/en/guide/indicators" rel="prev"><span>Previous</span> <strong>Indicators</strong></a>
+    <a href="/en/guide/alerts" rel="next"><span>Next</span> <strong>Alerts</strong></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nothing doji shows is investment advice.</p>
+      <p>Data comes from Yahoo Finance and can fail or arrive late (15 minutes for European exchanges).</p>
+      <p>doji is an independent project, not affiliated with TradingView or Yahoo.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/en/getting-started">Getting started</a>
+      <a href="/en/privacy">Privacy policy</a>
+      <a href="https://github.com/dojicharts/doji">Code on GitHub</a>
+      <a href="/en/guide">Full guide</a>
+      <a class="lang" href="/guia/dibujos" hreflang="es" lang="es" data-lang-switch>Español</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

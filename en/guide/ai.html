@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect your AI (MCP) – doji guide</title>
+<meta name="description" content="The doji MCP server: the tools it gives your AI, what it can and can’t do, and how to connect it.">
+<link rel="canonical" href="https://dojicharts.github.io/en/guide/ai">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/ia">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/ai">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/ia">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="Connect your AI (MCP) – doji guide">
+<meta property="og:description" content="Let your AI app read your charts and work on them.">
+<meta property="og:url" content="https://dojicharts.github.io/en/guide/ai">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The doji logo next to a candlestick chart in the app">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header wrap">
+  <a class="brand" href="/en/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/en/getting-started">Getting started</a>
+    <a href="/en/guide" aria-current="true">Guide</a>
+    <a href="/en/privacy">Privacy</a>
+    <a href="https://github.com/dojicharts/doji">Code on GitHub</a>
+  </nav>
+  <a class="lang" href="/guia/ia" hreflang="es" lang="es" data-lang-switch>Español</a>
+</header>
+
+<main id="content" class="wrap">
+  <div class="page-head">
+    <p class="crumb"><a href="/en/guide">doji guide</a></p>
+    <h1>Connect your AI (MCP)</h1>
+    <p class="lead">Let your AI app read your charts and work on them.</p>
+  </div>
+
+  <div class="guide">
+    <nav class="toc" aria-label="On this page">
+      <ul>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#limits">What it can and can’t do</a></li>
+        <li><a href="#connect">Connecting your app</a></li>
+      </ul>
+    </nav>
+
+    <div class="prose">
+      <p>doji includes an <a href="https://modelcontextprotocol.io">MCP</a> server, so that the AI app you use (Claude, ChatGPT, Gemini, Copilot…) can read your charts and work on them, on your own subscription. doji doesn’t call any AI and needs no keys.</p>
+
+      <h2 id="tools">Tools</h2>
+      <p>This is what doji offers your app:</p>
+      <dl class="defs">
+        <div>
+          <dt><code>get_watchlists</code></dt>
+          <dd>Your watchlists, with their sections, which one is active and what is on screen.</dd>
+        </div>
+        <div>
+          <dt><code>scan_watchlist</code></dt>
+          <dd>Goes through a whole watchlist: price, change, RSI, distance to the 50 and 200 SMAs, 52-week range and distance to its high, MACD, volume, alerts, notes and distance to the nearest levels.</dd>
+        </div>
+        <div>
+          <dt><code>get_chart</code></dt>
+          <dd>A summary of a chart, with indicators calculated by doji, recent highs and lows, the latest candles, your drawings and your note.</dd>
+        </div>
+        <div>
+          <dt><code>get_earnings_calendar</code></dt>
+          <dd>Who reports earnings between two dates, across all your lists or in one, with the time (before the open or after the close) when known.</dd>
+        </div>
+        <div>
+          <dt><code>get_news</code></dt>
+          <dd>The latest headlines about a stock, with the outlet, the time and the link.</dd>
+        </div>
+        <div>
+          <dt><code>get_company_profile</code></dt>
+          <dd>The profile of a company or fund: market cap (or net assets), P/E, dividend yield, beta, 52-week range, sector or category, country, employees, website and description.</dd>
+        </div>
+        <div>
+          <dt><code>get_earnings</code></dt>
+          <dd>A stock’s latest earnings dates and the next one (also included in <code>get_chart</code>).</dd>
+        </div>
+        <div>
+          <dt><code>add_horizontal_line</code></dt>
+          <dd>Draws a horizontal line, with an alert if asked.</dd>
+        </div>
+        <div>
+          <dt><code>add_trend_line</code></dt>
+          <dd>Draws a trend line between two points (day and price), extended to the right if asked, with an optional alert and text.</dd>
+        </div>
+        <div>
+          <dt><code>set_alert</code></dt>
+          <dd>Turns the alert of an existing line on or off.</dd>
+        </div>
+        <div>
+          <dt><code>update_drawing</code></dt>
+          <dd>Moves or changes a drawing: the price of a horizontal line, the points of a trend line, channel or rectangle, whether it is extended, its color, width, style, opacity or text.</dd>
+        </div>
+        <div>
+          <dt><code>delete_drawing</code></dt>
+          <dd>Deletes a drawing, but only ones made by an AI (<code>get_chart</code> marks them with <code>madeByAi</code>), never yours. It is marked as destructive; whether you are asked to confirm before it is used depends on the AI app and its permissions.</dd>
+        </div>
+        <div>
+          <dt><code>write_note</code></dt>
+          <dd>Writes in a stock’s note.</dd>
+        </div>
+        <div>
+          <dt><code>create_watchlist</code></dt>
+          <dd>Creates a watchlist, with symbols if given, without changing the one on screen.</dd>
+        </div>
+        <div>
+          <dt><code>add_to_watchlist</code></dt>
+          <dd>Adds symbols to a list, at the end or inside one of its sections.</dd>
+        </div>
+        <div>
+          <dt><code>add_section</code></dt>
+          <dd>Adds a section to a list.</dd>
+        </div>
+        <div>
+          <dt><code>remove_from_watchlist</code></dt>
+          <dd>Removes symbols from a list; their drawings, alerts and notes stay.</dd>
+        </div>
+        <div>
+          <dt><code>rename_watchlist</code></dt>
+          <dd>Renames a list.</dd>
+        </div>
+        <div>
+          <dt><code>set_watchlist_icon</code></dt>
+          <dd>Sets or removes a list’s emoji (<code>create_watchlist</code> accepts one too).</dd>
+        </div>
+      </dl>
+
+      <h2 id="limits">What it can and can’t do</h2>
+      <ul>
+        <li>The AI can’t delete whole lists or your drawings; it only deletes drawings it made itself.</li>
+        <li>It can remove symbols from a list (<code>remove_from_watchlist</code>), and <code>write_note</code> in <code>replace</code> mode replaces the whole note. AI apps usually ask you to confirm before using tools marked as destructive.</li>
+        <li>What it adds shows up in doji within a few seconds, without reloading.</li>
+        <li>Alerts fire as long as the doji server is running, even with no tab open.</li>
+      </ul>
+
+      <h2 id="connect">Connecting your app</h2>
+      <p>To use it, doji must be running (<code class="nowrap">npm start</code>). Then register this command in your AI app, replacing <code>&lt;doji&gt;</code> with the full path of the folder (<a href="/en/getting-started#ai">Getting started</a> explains how to find it):</p>
+      <pre class="wraps"><code>&lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/mcp/index.ts</code></pre>
+
+      <h3>Claude Code</h3>
+      <pre class="wraps"><code>claude mcp add --scope user doji -- &lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/mcp/index.ts</code></pre>
+
+      <h3>Claude Desktop</h3>
+      <p>In the <code>claude_desktop_config.json</code> file:</p>
+      <pre class="wraps"><code>{ "mcpServers": { "doji": { "command": "&lt;doji&gt;/node_modules/.bin/tsx", "args": ["&lt;doji&gt;/mcp/index.ts"] } } }</code></pre>
+
+      <h3>Codex and the ChatGPT desktop app</h3>
+      <p>In the <code>~/.codex/config.toml</code> file:</p>
+      <pre tabindex="0"><code>[mcp_servers.doji]
+command = "&lt;doji&gt;/node_modules/.bin/tsx"
+args = ["&lt;doji&gt;/mcp/index.ts"]</code></pre>
+
+      <h3>GitHub Copilot CLI</h3>
+      <pre class="wraps"><code>copilot mcp add doji -- &lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/mcp/index.ts</code></pre>
+
+      <h3>Other apps</h3>
+      <p>Any app that supports local (stdio) MCP servers works, with the same command and argument.</p>
+
+      <h3>Another port</h3>
+      <p>If doji runs on another port, add the environment variable <code>DOJI_URL=http://127.0.0.1:&lt;port&gt;</code>.</p>
+
+      <p class="notice">ChatGPT in the browser can’t connect: it only reaches servers that are open to the internet, and doji only listens on your computer.</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Guide pages">
+    <a href="/en/guide/google-drive" rel="prev"><span>Previous</span> <strong>Saving to Google Drive</strong></a>
+    <a href="/en/guide/shortcuts" rel="next"><span>Next</span> <strong>Keyboard shortcuts</strong></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nothing doji shows is investment advice.</p>
+      <p>Data comes from Yahoo Finance and can fail or arrive late (15 minutes for European exchanges).</p>
+      <p>doji is an independent project, not affiliated with TradingView or Yahoo.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/en/getting-started">Getting started</a>
+      <a href="/en/privacy">Privacy policy</a>
+      <a href="https://github.com/dojicharts/doji">Code on GitHub</a>
+      <a href="/en/guide">Full guide</a>
+      <a class="lang" href="/guia/ia" hreflang="es" lang="es" data-lang-switch>Español</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

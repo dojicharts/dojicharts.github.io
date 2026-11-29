@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gráfico – Guía de doji</title>
+<meta name="description" content="El gráfico de doji: buscador, cinta de mercados, periodos, dos gráficos, precios en euros, rangos, temas y modo repetición.">
+<link rel="canonical" href="https://dojicharts.github.io/guia/grafico">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/grafico">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/chart">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/grafico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="Gráfico – Guía de doji">
+<meta property="og:description" content="Buscar un valor, elegir cómo se ve el gráfico, moverte por él y repasar el pasado.">
+<meta property="og:url" content="https://dojicharts.github.io/guia/grafico">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El logotipo de doji junto a un gráfico de velas en la aplicación">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Principal">
+    <a href="/primeros-pasos">Primeros pasos</a>
+    <a href="/guia" aria-current="true">Guía</a>
+    <a href="/privacidad">Privacidad</a>
+    <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+  </nav>
+  <a class="lang" href="/en/guide/chart" hreflang="en" lang="en" data-lang-switch>English</a>
+</header>
+
+<main id="contenido" class="wrap">
+  <div class="page-head">
+    <p class="crumb"><a href="/guia">Guía de doji</a></p>
+    <h1>Gráfico</h1>
+    <p class="lead">Buscar un valor, elegir cómo se ve el gráfico, moverte por él y repasar el pasado.</p>
+  </div>
+
+  <div class="guide">
+    <nav class="toc" aria-label="En esta página">
+      <ul>
+        <li><a href="#buscar">Buscar un valor</a></li>
+        <li><a href="#cinta">Cinta de mercados</a></li>
+        <li><a href="#periodo">Periodo</a></li>
+        <li><a href="#dos-graficos">Dos gráficos a la vez</a></li>
+        <li><a href="#tipo">Tipo, escala y cursor</a></li>
+        <li><a href="#euros">Precios en euros</a></li>
+        <li><a href="#mover">Mover el gráfico</a></li>
+        <li><a href="#rangos">Rangos y fechas</a></li>
+        <li><a href="#vista">La vista de cada acción</a></li>
+        <li><a href="#temas">Temas</a></li>
+        <li><a href="#todo-el-ancho">A todo el ancho</a></li>
+        <li><a href="#pestana">Pestaña del navegador</a></li>
+        <li><a href="#repeticion">Modo repetición</a></li>
+      </ul>
+    </nav>
+
+    <div class="prose">
+      <h2 id="buscar">Buscar un valor</h2>
+      <p>El botón del símbolo, arriba a la izquierda, abre el buscador: escribe un ticker o el nombre de una empresa. <kbd>Enter</kbd> elige el primer resultado, aunque lo pulses antes de que termine la búsqueda.</p>
+      <p>También puedes escribir sin más. Con el gráfico delante (sin estar escribiendo en otro campo), pulsar una letra o un número abre el buscador con ese carácter ya puesto; sigue escribiendo y <kbd>Enter</kbd> abre el primer resultado. No pasa con un cuadro abierto ni con <kbd>Alt</kbd>, <kbd>Cmd</kbd> o <kbd>Ctrl</kbd>, que siguen siendo de los otros atajos.</p>
+      <h3>Divisas</h3>
+      <p>El buscador encuentra pares de divisas (por ejemplo <code>EURUSD</code> o <code>USDJPY</code>), que se muestran como en TradingView: sin el <code>=X</code> de Yahoo, con las banderas de las dos monedas y cuatro decimales (tres en los pares con yenes).</p>
+      <h3>Criptomonedas, índices y futuros</h3>
+      <ul>
+        <li><strong>Criptomonedas</strong>, por ejemplo <code class="nowrap">BTC-USD</code>, que se ven con la bolsa «Crypto». Cotizan todos los días, así que su eje de fechas cuenta también los fines de semana, igual que las líneas de tendencia y sus alertas. Los precios muy pequeños se ven con 6 u 8 decimales.</li>
+        <li><strong>Índices</strong>, como <code>^GSPC</code>. No tienen volumen y casi ninguno tiene logo.</li>
+        <li><strong>Futuros</strong>, como <code>ES=F</code> o <code>CL=F</code>.</li>
+      </ul>
+
+      <h2 id="cinta">Cinta de mercados</h2>
+      <p>Bajo la barra superior hay una tira fina con el S&amp;P 500, el Nasdaq, el VIX, el EUR/USD, el oro y el bitcoin: el último precio y el cambio del día en porcentaje, en vivo como la lista. Un clic abre su gráfico, y el que está en pantalla se ve resaltado.</p>
+      <p>El lápiz de la derecha edita la cinta:</p>
+      <ul>
+        <li>la «×» quita un símbolo;</li>
+        <li>«Add to ticker» abre el buscador para añadir otro (hasta 12);</li>
+        <li>«Hide ticker» la oculta entera. Se vuelve a enseñar en «Settings», con «Market ticker».</li>
+      </ul>
+      <p>La cinta se guarda con el resto de la configuración.</p>
+
+      <h2 id="periodo">Periodo</h2>
+      <p>«D» es diario, «W» semanal y «M» mensual.</p>
+
+      <h2 id="dos-graficos">Dos gráficos a la vez</h2>
+      <p>El botón que hay junto a los periodos abre un segundo gráfico de la misma acción al lado del primero, con su propio periodo (el selector «D»/«W»/«M» de su esquina).</p>
+      <p>Los dos comparten dibujos, indicadores y herramienta: una línea trazada sobre el precio en uno aparece en el otro. Los dibujos hechos sobre el RSI solo se ven en el periodo en que se dibujaron, porque el RSI cambia con el periodo.</p>
+
+      <h2 id="tipo">Tipo, escala y cursor</h2>
+      <p>En el menú «Chart» eliges:</p>
+      <ul>
+        <li><strong>El tipo de gráfico:</strong> velas («Candles»), barras («Bars»), línea («Line»), área («Area») o línea base («Baseline»).</li>
+        <li><strong>La escala de precios:</strong> normal («Normal»), logarítmica («Logarithmic»), porcentaje («Percent») o indexada a 100 («Indexed to 100»); también puede ir invertida («Invert scale»).</li>
+        <li><strong>El cursor:</strong> libre («Free») o imán, al cierre («Magnet to close») o a la apertura, el máximo, el mínimo y el cierre («Magnet to OHLC»).</li>
+      </ul>
+      <p>El icono de la cámara guarda una imagen del gráfico.</p>
+
+      <h2 id="euros">Precios en euros</h2>
+      <p>En el menú «Chart», «Currency» cambia entre la moneda de la acción («Symbol currency») y euros («Euros»).</p>
+      <p>Cada vela se convierte con el cambio de su propio día (el par <code>EURUSD=X</code>, <code>EURGBP=X</code>… de Yahoo, desde 2003). Las acciones en peniques o céntimos se pasan antes a libras o rands. Los indicadores, el perfil de volumen, los niveles y los dividendos se calculan sobre los precios ya convertidos, y la leyenda dice «in EUR». La lista y la pestaña del navegador siguen en la moneda de cada acción.</p>
+      <h3>Qué cambia al verlo en euros</h3>
+      <ul>
+        <li>Los dibujos se ven solo en la moneda en que se hicieron: una línea en 100 dólares no es un nivel fijo en euros.</li>
+        <li>Los dibujos hechos en euros no llevan alerta, porque el servidor vigila los precios en la moneda de la acción.</li>
+        <li>La línea de tu <a href="/guia/listas#posiciones">posición</a> no sale en euros.</li>
+        <li>Las velas anteriores a los datos del cambio (2003 para el dólar) no se ven en euros. Una acción que ya cotiza en euros se ve igual.</li>
+      </ul>
+      <h3>El tipo de cambio</h3>
+      <p>El cambio se vuelve a pedir cada minuto, así que un gráfico abierto mucho rato en euros usa el del momento. Si no llega, el gráfico sigue en la moneda de la acción y la barra de arriba lo avisa hasta que llega.</p>
+      <p>Cada moneda recuerda su propia vista; al cambiar de moneda, la escala de precios vuelve a encajarse sola.</p>
+
+      <h2 id="mover">Mover el gráfico</h2>
+      <p>Arrastra para desplazar el gráfico en el tiempo; el precio se encaja solo a la pantalla.</p>
+      <p>Si empiezas el arrastre hacia arriba o hacia abajo, el gráfico se mueve también en vertical y deja de encajarse: desde ese momento se arrastra libre en cualquier dirección.</p>
+      <p>Para volver a encajarlo, pulsa «Auto», en la esquina inferior derecha, o haz doble clic en el eje de precios. Al cambiar de acción se encaja solo.</p>
+
+      <h2 id="rangos">Rangos y fechas</h2>
+      <p>Bajo el gráfico, «1M», «3M», «6M», «YTD» (desde el 1 de enero), «1Y», «5Y» y «All» enseñan ese tramo hasta hoy, con el margen de siempre a la derecha, y vuelven a encajar el precio.</p>
+      <p>Para ir a una fecha, usa el campo de la derecha («Go to date»): al pulsar <kbd>Enter</kbd> centra el gráfico en ese día, sin cambiar el zoom.</p>
+      <p>El tramo que queda en pantalla se recuerda igual que uno puesto a mano.</p>
+
+      <h2 id="vista">La vista de cada acción</h2>
+      <p>Al volver a una acción, el gráfico enseña el mismo tramo de fechas y, si lo habías movido en vertical, la misma altura. Se guarda en el navegador, así que también sobrevive a recargar la página; el segundo gráfico tiene su propia memoria.</p>
+      <p>Si vuelves en otro periodo (semanal en vez de diario), se enseñan las mismas fechas y el ajuste vertical vuelve a automático.</p>
+
+      <h2 id="temas">Temas</h2>
+      <p>El botón de la paleta, arriba a la derecha, elige entre tres temas:</p>
+      <ul>
+        <li><strong>Doji</strong>, el tema por defecto: tinta cálida y violeta.</li>
+        <li><strong>Midnight</strong>, el aspecto oscuro anterior: negro con el gráfico azul marino.</li>
+        <li><strong>Light</strong>.</li>
+      </ul>
+      <p>El tema se guarda con el resto de la configuración. Las configuraciones guardadas con el antiguo tema oscuro abren en Midnight.</p>
+
+      <h2 id="todo-el-ancho">A todo el ancho</h2>
+      <p>El botón del panel, el último de arriba a la derecha (o <span class="combo"><kbd>Alt</kbd> + <kbd>W</kbd></span>), pliega la columna de la derecha (lista, posición, ficha, noticias y notas) y el gráfico ocupa su sitio. Se recuerda al recargar, y la columna vuelve con el mismo botón.</p>
+
+      <h2 id="pestana">Pestaña del navegador</h2>
+      <p>La pestaña muestra el ticker, su último precio, una flecha y el cambio del día en porcentaje, los mismos de la lista.</p>
+
+      <h2 id="repeticion">Modo repetición</h2>
+      <p>Pulsa «Replay», en la barra superior, y haz clic en una vela: el gráfico oculta todo lo posterior, como si fuera ese día.</p>
+      <p>La barra de repetición, abajo, sirve para:</p>
+      <ul>
+        <li>avanzar una vela (o con la flecha <kbd>→</kbd>);</li>
+        <li>reproducir sola a 1×, 3× o 10×;</li>
+        <li>elegir otro punto de inicio («Pick start»);</li>
+        <li>salir («Exit» o <kbd>Esc</kbd>).</li>
+      </ul>
+      <h3>Qué se ve durante la repetición</h3>
+      <ul>
+        <li>Se avanzan velas enteras del periodo que tengas en pantalla: días, semanas o meses.</li>
+        <li>Los indicadores, el perfil de volumen y los soportes y resistencias solo ven las velas hasta ese día. Tampoco se ven los resultados ni los dividendos que aún no habían llegado, ni el precio en vivo. La lista sigue con sus precios reales.</li>
+        <li>No guarda nada: al salir, al cambiar de acción o al recargar vuelves al presente. Tus dibujos se quedan como están.</li>
+      </ul>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Páginas de la guía">
+    <a href="/guia/indicadores" rel="next"><span>Siguiente</span> <strong>Indicadores</strong></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nada de lo que muestra doji es una recomendación de inversión.</p>
+      <p>Los datos vienen de Yahoo Finance y pueden fallar o llegar con retraso (15 minutos en las bolsas europeas).</p>
+      <p>doji es un proyecto independiente, sin relación con TradingView ni con Yahoo.</p>
+    </div>
+    <nav class="footer-links" aria-label="Pie de página">
+      <a href="/primeros-pasos">Primeros pasos</a>
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+      <a href="/guia">Guía completa</a>
+      <a class="lang" href="/en/guide/chart" hreflang="en" lang="en" data-lang-switch>English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

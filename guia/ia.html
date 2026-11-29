@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conectar tu IA (MCP) – Guía de doji</title>
+<meta name="description" content="El servidor MCP de doji: las herramientas que ofrece a tu IA, qué puede y qué no puede hacer y cómo conectarla.">
+<link rel="canonical" href="https://dojicharts.github.io/guia/ia">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/ia">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/ai">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/ia">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="Conectar tu IA (MCP) – Guía de doji">
+<meta property="og:description" content="Deja que tu aplicación de IA lea tus gráficos y trabaje sobre ellos.">
+<meta property="og:url" content="https://dojicharts.github.io/guia/ia">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El logotipo de doji junto a un gráfico de velas en la aplicación">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Principal">
+    <a href="/primeros-pasos">Primeros pasos</a>
+    <a href="/guia" aria-current="true">Guía</a>
+    <a href="/privacidad">Privacidad</a>
+    <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+  </nav>
+  <a class="lang" href="/en/guide/ai" hreflang="en" lang="en" data-lang-switch>English</a>
+</header>
+
+<main id="contenido" class="wrap">
+  <div class="page-head">
+    <p class="crumb"><a href="/guia">Guía de doji</a></p>
+    <h1>Conectar tu IA (MCP)</h1>
+    <p class="lead">Deja que tu aplicación de IA lea tus gráficos y trabaje sobre ellos.</p>
+  </div>
+
+  <div class="guide">
+    <nav class="toc" aria-label="En esta página">
+      <ul>
+        <li><a href="#herramientas">Herramientas</a></li>
+        <li><a href="#limites">Qué puede y qué no</a></li>
+        <li><a href="#conectar">Conectar tu aplicación</a></li>
+      </ul>
+    </nav>
+
+    <div class="prose">
+      <p>doji trae un servidor <a href="https://modelcontextprotocol.io">MCP</a> para que la aplicación de IA que uses (Claude, ChatGPT, Gemini, Copilot…) lea tus gráficos y trabaje sobre ellos con tu propia suscripción. doji no llama a ninguna IA ni necesita claves.</p>
+
+      <h2 id="herramientas">Herramientas</h2>
+      <p>Esto es lo que doji ofrece a tu aplicación:</p>
+      <dl class="defs">
+        <div>
+          <dt><code>get_watchlists</code></dt>
+          <dd>Tus listas, con sus secciones, cuál está activa y qué hay en pantalla.</dd>
+        </div>
+        <div>
+          <dt><code>scan_watchlist</code></dt>
+          <dd>Revisa una lista entera: precio, cambio, RSI, distancia a las SMA 50 y 200, rango de 52 semanas y distancia a su máximo, MACD, volumen, alertas, notas y distancia a los niveles más cercanos.</dd>
+        </div>
+        <div>
+          <dt><code>get_chart</code></dt>
+          <dd>Resumen de un gráfico con indicadores calculados por doji, máximos y mínimos recientes, últimas velas, tus dibujos y tu nota.</dd>
+        </div>
+        <div>
+          <dt><code>get_earnings_calendar</code></dt>
+          <dd>Quién presenta resultados entre dos fechas, en todas tus listas o en una, con la hora (antes de abrir o tras el cierre) si se sabe.</dd>
+        </div>
+        <div>
+          <dt><code>get_news</code></dt>
+          <dd>Los últimos titulares de una acción, con su medio, la hora y el enlace.</dd>
+        </div>
+        <div>
+          <dt><code>get_company_profile</code></dt>
+          <dd>La ficha de una empresa o fondo: capitalización (o patrimonio), PER, rentabilidad por dividendo, beta, rango de 52 semanas, sector o categoría, país, empleados, web y descripción.</dd>
+        </div>
+        <div>
+          <dt><code>get_earnings</code></dt>
+          <dd>Las últimas fechas de resultados de una acción y la próxima (también van dentro de <code>get_chart</code>).</dd>
+        </div>
+        <div>
+          <dt><code>add_horizontal_line</code></dt>
+          <dd>Dibuja una línea horizontal, con alerta si se pide.</dd>
+        </div>
+        <div>
+          <dt><code>add_trend_line</code></dt>
+          <dd>Dibuja una línea de tendencia entre dos puntos (día y precio), extendida a la derecha si se pide, con alerta y texto opcionales.</dd>
+        </div>
+        <div>
+          <dt><code>set_alert</code></dt>
+          <dd>Arma o desarma la alerta de una línea existente.</dd>
+        </div>
+        <div>
+          <dt><code>update_drawing</code></dt>
+          <dd>Mueve o cambia un dibujo: el precio de una horizontal, los puntos de una tendencia, canal o rectángulo, si se extiende, su color, grosor, trazo, opacidad o texto.</dd>
+        </div>
+        <div>
+          <dt><code>delete_drawing</code></dt>
+          <dd>Borra un dibujo, pero solo los que hizo una IA (<code>get_chart</code> los marca con <code>madeByAi</code>); los tuyos no. Va marcada como destructiva; que pida confirmación antes de usarla depende de la aplicación de IA y de sus permisos.</dd>
+        </div>
+        <div>
+          <dt><code>write_note</code></dt>
+          <dd>Escribe en la nota de una acción.</dd>
+        </div>
+        <div>
+          <dt><code>create_watchlist</code></dt>
+          <dd>Crea una lista, con sus símbolos si se le dan, sin cambiar la que tienes en pantalla.</dd>
+        </div>
+        <div>
+          <dt><code>add_to_watchlist</code></dt>
+          <dd>Añade símbolos a una lista, al final o dentro de una de sus secciones.</dd>
+        </div>
+        <div>
+          <dt><code>add_section</code></dt>
+          <dd>Añade una sección a una lista.</dd>
+        </div>
+        <div>
+          <dt><code>remove_from_watchlist</code></dt>
+          <dd>Quita símbolos de una lista; sus dibujos, alertas y notas se quedan.</dd>
+        </div>
+        <div>
+          <dt><code>rename_watchlist</code></dt>
+          <dd>Cambia el nombre de una lista.</dd>
+        </div>
+        <div>
+          <dt><code>set_watchlist_icon</code></dt>
+          <dd>Pone o quita el emoji de una lista (<code>create_watchlist</code> también acepta uno).</dd>
+        </div>
+      </dl>
+
+      <h2 id="limites">Qué puede y qué no</h2>
+      <ul>
+        <li>La IA no puede borrar listas enteras ni tus dibujos; solo borra los dibujos que hizo ella.</li>
+        <li>Sí puede quitar símbolos de una lista (<code>remove_from_watchlist</code>), y <code>write_note</code> en modo <code>replace</code> sustituye la nota entera. Las aplicaciones de IA suelen pedir confirmación antes de usar herramientas marcadas como destructivas.</li>
+        <li>Lo que añade aparece en doji en unos segundos, sin recargar.</li>
+        <li>Las alertas saltan mientras el servidor de doji esté en marcha, aunque no haya ninguna pestaña abierta.</li>
+      </ul>
+
+      <h2 id="conectar">Conectar tu aplicación</h2>
+      <p>Para usarlo, doji tiene que estar en marcha (<code class="nowrap">npm start</code>). Después se registra en tu aplicación de IA este comando, cambiando <code>&lt;doji&gt;</code> por la ruta completa de la carpeta (en los <a href="/primeros-pasos#ia">primeros pasos</a> se explica cómo averiguarla):</p>
+      <pre class="wraps"><code>&lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/mcp/index.ts</code></pre>
+
+      <h3>Claude Code</h3>
+      <pre class="wraps"><code>claude mcp add --scope user doji -- &lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/mcp/index.ts</code></pre>
+
+      <h3>Claude Desktop</h3>
+      <p>En el archivo <code>claude_desktop_config.json</code>:</p>
+      <pre class="wraps"><code>{ "mcpServers": { "doji": { "command": "&lt;doji&gt;/node_modules/.bin/tsx", "args": ["&lt;doji&gt;/mcp/index.ts"] } } }</code></pre>
+
+      <h3>Codex y la aplicación de escritorio de ChatGPT</h3>
+      <p>En el archivo <code>~/.codex/config.toml</code>:</p>
+      <pre tabindex="0"><code>[mcp_servers.doji]
+command = "&lt;doji&gt;/node_modules/.bin/tsx"
+args = ["&lt;doji&gt;/mcp/index.ts"]</code></pre>
+
+      <h3>GitHub Copilot CLI</h3>
+      <pre class="wraps"><code>copilot mcp add doji -- &lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/mcp/index.ts</code></pre>
+
+      <h3>Otras aplicaciones</h3>
+      <p>Sirve cualquiera que admita servidores MCP locales (stdio), con ese mismo comando y ese argumento.</p>
+
+      <h3>Otro puerto</h3>
+      <p>Si doji corre en otro puerto, añade la variable de entorno <code>DOJI_URL=http://127.0.0.1:&lt;puerto&gt;</code>.</p>
+
+      <p class="notice">ChatGPT en el navegador no puede conectarse: solo llega a servidores accesibles desde internet, y doji solo escucha en tu ordenador.</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Páginas de la guía">
+    <a href="/guia/google-drive" rel="prev"><span>Anterior</span> <strong>Guardar en Google Drive</strong></a>
+    <a href="/guia/atajos" rel="next"><span>Siguiente</span> <strong>Atajos</strong></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nada de lo que muestra doji es una recomendación de inversión.</p>
+      <p>Los datos vienen de Yahoo Finance y pueden fallar o llegar con retraso (15 minutos en las bolsas europeas).</p>
+      <p>doji es un proyecto independiente, sin relación con TradingView ni con Yahoo.</p>
+    </div>
+    <nav class="footer-links" aria-label="Pie de página">
+      <a href="/primeros-pasos">Primeros pasos</a>
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="https://github.com/dojicharts/doji">Código en GitHub</a>
+      <a href="/guia">Guía completa</a>
+      <a class="lang" href="/en/guide/ai" hreflang="en" lang="en" data-lang-switch>English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

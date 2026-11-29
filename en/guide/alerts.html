@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerts – doji guide</title>
+<meta name="description" content="Alerts in doji on lines, positions and indicators: how to set them, who watches them, Telegram, repeating and history.">
+<link rel="canonical" href="https://dojicharts.github.io/en/guide/alerts">
+<link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/alertas">
+<link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/alerts">
+<link rel="alternate" hreflang="x-default" href="https://dojicharts.github.io/guia/alertas">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="doji">
+<meta property="og:title" content="Alerts – doji guide">
+<meta property="og:description" content="Get told when the price crosses a line or an indicator condition is met.">
+<meta property="og:url" content="https://dojicharts.github.io/en/guide/alerts">
+<meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The doji logo next to a candlestick chart in the app">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151412">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header wrap">
+  <a class="brand" href="/en/"><img src="/favicon.svg" alt="" width="34" height="34">doji</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/en/getting-started">Getting started</a>
+    <a href="/en/guide" aria-current="true">Guide</a>
+    <a href="/en/privacy">Privacy</a>
+    <a href="https://github.com/dojicharts/doji">Code on GitHub</a>
+  </nav>
+  <a class="lang" href="/guia/alertas" hreflang="es" lang="es" data-lang-switch>Español</a>
+</header>
+
+<main id="content" class="wrap">
+  <div class="page-head">
+    <p class="crumb"><a href="/en/guide">doji guide</a></p>
+    <h1>Alerts</h1>
+    <p class="lead">Get told when the price crosses a line or an indicator condition is met.</p>
+  </div>
+
+  <div class="guide">
+    <nav class="toc" aria-label="On this page">
+      <ul>
+        <li><a href="#set">Setting an alert</a></li>
+        <li><a href="#watching">Who watches them</a></li>
+        <li><a href="#telegram">Telegram</a></li>
+        <li><a href="#repeat">Once, every time or until a date</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#indicators">Indicator alerts</a></li>
+      </ul>
+    </nav>
+
+    <div class="prose">
+      <h2 id="set">Setting an alert</h2>
+      <p>With a trend line, a horizontal line or a position selected, the bell in its toolbar sets an alert; the line is marked with a circle.</p>
+      <p>When the price crosses it, the alert turns off and doji tells you:</p>
+      <ul>
+        <li>on screen and with a Mac notification, if a tab is open (the first time, your browser asks for permission);</li>
+        <li>on <a href="#telegram">Telegram</a>, if you have linked a bot.</li>
+      </ul>
+      <h3>Which prices count</h3>
+      <ul>
+        <li>Pre-market and after-hours prices count too.</li>
+        <li>A trend line that isn’t extended to the right stops alerting after its last date.</li>
+        <li>The level of a trend line is worked out by counting weekdays between its ends. In weeks with holidays it can sit slightly above or below the line you see drawn.</li>
+      </ul>
+
+      <h2 id="watching">Who watches them</h2>
+      <p>The doji server watches them, not the browser: they fire even with no tab open, as long as <code class="nowrap">npm start</code> keeps running and the computer is on.</p>
+      <p class="notice">While your Mac is asleep or off, there are no alerts.</p>
+      <p>The server follows the live prices of stocks with alerts set, and also checks them against the latest quote every 30 seconds.</p>
+
+      <h2 id="telegram">Telegram</h2>
+      <p>Set it up in “Settings” › “Telegram alerts”:</p>
+      <ol>
+        <li>Create a bot with @BotFather in Telegram, paste its token and click “Connect”.</li>
+        <li>Send your bot any message, then click “Link chat”.</li>
+        <li>Click “Send test message” to check that messages arrive.</li>
+      </ol>
+      <p>The token is saved in <code>data/telegram.json</code>, on your computer, and isn’t part of the settings you export.</p>
+
+      <h2 id="repeat">Once, every time or until a date</h2>
+      <p>With an alert set, two fields appear next to the bell. The first sets how often it fires:</p>
+      <ul>
+        <li><strong>“Once”</strong> (the default) turns it off when it fires.</li>
+        <li><strong>“Every cross”</strong> keeps it on and alerts you each time the price crosses, at most once a day, so it doesn’t fire over and over while the price dances around the level.</li>
+      </ul>
+      <p>The second, <strong>“Alert until”</strong>, sets its last day (empty means no end): after that day, the server turns it off without telling you.</p>
+
+      <h2 id="history">History</h2>
+      <p>The bell in the top bar lists, below the indicator alerts, the last 100 alerts that fired (from lines and from indicators): date and time, stock, what was crossed and at what price.</p>
+      <p>Click one to open its chart; “Clear” empties the history. It is saved in <code>data/</code> with the rest of your settings.</p>
+
+      <h2 id="indicators">Indicator alerts</h2>
+      <p>The bell in the top bar opens the alerts of the stock on screen that aren’t tied to a line:</p>
+      <dl class="defs">
+        <div>
+          <dt>“RSI 14 crosses”</dt>
+          <dd>The RSI crosses a value (30 by default).</dd>
+        </div>
+        <div>
+          <dt>“Price crosses average”</dt>
+          <dd>The price crosses one of your moving averages.</dd>
+        </div>
+        <div>
+          <dt>“Day move beyond %”</dt>
+          <dd>The day’s change goes past a percentage (3 by default), up or down.</dd>
+        </div>
+      </dl>
+      <p>The bell counts the ones that are on; check or uncheck each one’s box to turn it on or off, and remove it with “×”.</p>
+      <p>The server watches them, like line alerts, using the current price on the daily candle that is still forming. They alert you on screen and on Telegram, and turn off when they fire.</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Guide pages">
+    <a href="/en/guide/drawings" rel="prev"><span>Previous</span> <strong>Drawings</strong></a>
+    <a href="/en/guide/watchlists" rel="next"><span>Next</span> <strong>Watchlists</strong></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legal">
+      <p>Nothing doji shows is investment advice.</p>
+      <p>Data comes from Yahoo Finance and can fail or arrive late (15 minutes for European exchanges).</p>
+      <p>doji is an independent project, not affiliated with TradingView or Yahoo.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/en/getting-started">Getting started</a>
+      <a href="/en/privacy">Privacy policy</a>
+      <a href="https://github.com/dojicharts/doji">Code on GitHub</a>
+      <a href="/en/guide">Full guide</a>
+      <a class="lang" href="/guia/alertas" hreflang="es" lang="es" data-lang-switch>Español</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
