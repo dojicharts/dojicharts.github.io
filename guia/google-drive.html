@@ -57,6 +57,8 @@
         <li><a href="#sincronizar">Cuándo se sincroniza</a></li>
         <li><a href="#primera-vez">La primera vez</a></li>
         <li><a href="#dos-ordenadores">Dos ordenadores</a></li>
+        <li><a href="#preguntar">Cuándo pregunta en vez de mezclar</a></li>
+        <li><a href="#versiones">Versiones distintas</a></li>
         <li><a href="#sin-conexion">Sin conexión</a></li>
         <li><a href="#salir">Cerrar sesión</a></li>
         <li><a href="#caducada">Sesión caducada</a></li>
@@ -77,11 +79,11 @@
       </ul>
 
       <h2 id="copia">Dónde queda la copia</h2>
-      <p>En el archivo <code>state.json</code> de una carpeta <code>doji</code> en «Mi unidad». Lleva lo mismo que <code>data/state.json</code>: listas, dibujos, alertas, notas y posiciones.</p>
-      <p>No se suben las claves de Telegram ni de Twelve Data, ni <code>data/cache/</code>, ni tu sesión de Google.</p>
+      <p>En el archivo <code>state.json</code> de una carpeta <code>doji</code> en «Mi unidad». Lleva lo mismo que <code>data/state.json</code>: listas, dibujos, alertas, notas y posiciones, y apunta qué versión de doji la ha escrito.</p>
+      <p>No se suben las claves de Telegram ni las de las fuentes de reserva, ni <code>data/cache/</code>, ni tu sesión de Google.</p>
 
       <h2 id="sincronizar">Cuándo se sincroniza</h2>
-      <p>doji mira lo que hay en Drive y trae la copia si es más nueva:</p>
+      <p>doji mira lo que hay en Drive y trae lo que haya cambiado:</p>
       <ul>
         <li>al arrancar;</li>
         <li>al iniciar sesión;</li>
@@ -95,7 +97,8 @@
       <h2 id="primera-vez">La primera vez</h2>
       <ul>
         <li>Si este ordenador aún no tiene configuración, usa la de Drive sin preguntar.</li>
-        <li>Si las dos existen y son distintas, doji pregunta con cuál quedarse («Keep this computer’s» o «Use Google Drive’s») y enseña las listas, los símbolos, los dibujos y la fecha de cada una. Hasta que contestes no sube ni cambia nada.</li>
+        <li>Si tampoco hay ninguna en Drive, no sube nada: los valores de fábrica no sustituyen a la configuración de nadie. La primera se sube con tu primer cambio; si para entonces otro ordenador ya ha subido la suya, doji pregunta.</li>
+        <li>Si las dos existen y son distintas, doji pregunta con cuál quedarse («Keep this computer’s» o «Use Google Drive’s») y enseña las listas, los símbolos, los dibujos y la fecha de cada una. La pregunta está en «Settings», y mientras espera la barra de arriba lo avisa («Google Drive differs. Choose in Settings.»). Hasta que contestes no sube ni cambia nada.</li>
         <li>La copia que no elijas se guarda antes en <code>data/state.json.bak-…</code>.</li>
       </ul>
       <h3>Si algo cambia mientras decides</h3>
@@ -106,19 +109,37 @@
       </ul>
 
       <h2 id="dos-ordenadores">Dos ordenadores</h2>
-      <p>Gana el último cambio.</p>
-      <h3>Cuando gana la copia de Drive</h3>
-      <p>Cuando la copia de Drive sustituye a la de este ordenador, doji guarda antes la de aquí en <code>data/state.json.bak-…</code> y la barra de arriba avisa («Your settings were replaced by the copy in Google Drive.»). El aviso sale también al abrir doji en el navegador, si el cambio llegó mientras no lo mirabas y doji ha seguido en marcha desde entonces.</p>
-      <p>Si un cambio no se puede guardar porque Drive tenía una copia más nueva, la pestaña se recarga con la de Drive y el aviso dice además que ese último cambio no se guardó («Replaced by Google Drive. Last change not saved.»).</p>
-      <p>Si una alerta salta justo cuando llega una copia de Drive en la que ya no está armada (o, si se repite, en la que ya saltó ese día), no se avisa.</p>
-      <h3>Cuando gana la de este ordenador</h3>
-      <p>La copia anterior queda en Drive, en el historial de versiones del archivo («Gestionar versiones»), que Drive conserva por un tiempo limitado (en general, 30 días o 100 versiones).</p>
+      <p>doji mezcla campo a campo lo que ha cambiado en cada sitio desde la última vez que se pusieron al día. Si en uno escribes una nota y en otro pones una bandera, acaban los dos con las dos cosas, aunque uno estuviera sin conexión. Se mezclan por separado cada lista y sus símbolos, cada dibujo, alerta, nota, bandera, posición, filtro, media y ajuste.</p>
+      <ul>
+        <li>Solo cuando los dos cambian lo mismo hay que elegir, y gana la copia que se cambió más tarde, solo en eso. Dónde está un dibujo (sus puntos y niveles) cuenta como una sola cosa, y su alerta como otra, para no juntar medio cambio de cada lado; lo mismo vale para el orden de una lista.</li>
+        <li>Si en un ordenador borras algo y en el otro lo cambias, se queda: así no se pierde nada, aunque puedes tener que borrarlo otra vez.</li>
+        <li>Si una alerta salta, o la quitas, en un ordenador mientras en otro mueves su línea, la línea queda donde la moviste y con la alerta puesta.</li>
+        <li>Una alerta que los dos ordenadores han visto saltar (con menos de dos minutos de diferencia) queda una sola vez en el historial.</li>
+      </ul>
+      <h3>Las copias de seguridad</h3>
+      <p>Antes de que la mezcla, o la copia de Drive, cambie la configuración de este ordenador, doji guarda la de aquí en <code>data/state.json.bak-…</code>; ahí está lo que no haya ganado. Lo que no ganó y ya estaba en Drive sigue en el historial de versiones del archivo («Gestionar versiones»), que Drive conserva por un tiempo limitado (en general, 30 días o 100 versiones).</p>
+      <h3>Los avisos</h3>
+      <p>La barra de arriba avisa de lo que ha pasado: «Your settings were replaced by the copy in Google Drive.» si este ordenador no tenía nada que añadir, o «Your settings were merged with the changes in Google Drive.» si se han juntado cambios de los dos. El aviso sale también al abrir doji en el navegador, si ocurrió mientras no lo mirabas, aunque doji se haya reiniciado.</p>
+      <p>Si un cambio no se puede guardar porque antes ha llegado lo de Drive, la pestaña se recarga y el aviso dice además que ese último cambio no se guardó («Replaced by Google Drive. Last change not saved.» o «Merged with Google Drive. Last change not saved.»).</p>
+      <p>Si una alerta salta justo cuando llega un cambio de Drive en el que ya no está armada (o, si se repite, en el que ya saltó ese día), no se avisa.</p>
+
+      <h2 id="preguntar">Cuándo pregunta en vez de mezclar</h2>
+      <p>doji pregunta en vez de mezclar:</p>
+      <ul>
+        <li>si no sabe de qué copia vienen los dos cambios (por ejemplo, la primera vez tras actualizar doji con cambios en los dos sitios, si se ha perdido <code>data/google-synced.json</code>, o si la copia de Drive se hizo sin ver la de este ordenador, como un archivo borrado y creado de nuevo por otro que nunca lo tuvo, o dos ordenadores que han subido varias veces sin verse, y a veces cuando en medio ha escrito un doji anterior a la mezcla);</li>
+        <li>si en Drive hay una copia que se puede leer, pero en ella o en <code>data/state.json</code> hay alguna parte que no;</li>
+        <li>o si la mezcla pasaría de lo que doji guarda (20 listas, 30 filtros, 6 medias o 12 símbolos en la cinta) o te dejaría sin ninguna lista.</li>
+      </ul>
+      <p>La pregunta y sus botones son los de la primera vez.</p>
+
+      <h2 id="versiones">Versiones distintas</h2>
+      <p>Si otro de tus ordenadores escribe la copia de Drive con un doji más nuevo o más antiguo, «Settings» lo dice durante 14 días, o hasta que este tenga la misma versión («Another of your computers has a newer doji…» o «…an older doji…»). Los campos que este doji no conoce se conservan al leer, guardar, mezclar y subir.</p>
 
       <h2 id="sin-conexion">Sin conexión</h2>
       <p>Todo sigue funcionando y se guarda en tu ordenador. «Settings» lo dice y doji lo vuelve a intentar: a los 30 segundos y luego cada vez más espaciado, hasta cada cinco minutos.</p>
 
       <h2 id="salir">Cerrar sesión</h2>
-      <p>«Sign out» borra <code>data/google.json</code> y pide a Google que retire el permiso.</p>
+      <p>«Sign out» borra <code>data/google.json</code> y <code>data/google-synced.json</code> y pide a Google que retire el permiso.</p>
       <ul>
         <li>El archivo se queda en tu Drive; si no lo quieres, bórralo desde Drive.</li>
         <li>Cuando Google retira el permiso, doji lo pierde en toda tu cuenta: tus otros ordenadores dirán que la sesión ha caducado y habrá que volver a entrar en ellos. Conservan su configuración y, al entrar con la misma cuenta, siguen sin preguntar nada.</li>

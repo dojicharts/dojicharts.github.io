@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Settings – doji guide</title>
-<meta name="description" content="Settings in doji: export and import, the backup data source, the data folder and using several tabs.">
+<meta name="description" content="Settings in doji: export and import, the backup data sources, the data folder and using several tabs.">
 <link rel="canonical" href="https://dojicharts.github.io/en/guide/settings">
 <link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/configuracion">
 <link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/settings">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="doji">
 <meta property="og:title" content="Settings – doji guide">
-<meta property="og:description" content="Export your settings, add a backup data source and see where doji keeps your data.">
+<meta property="og:description" content="Export your settings, add backup data sources and see where doji keeps your data.">
 <meta property="og:url" content="https://dojicharts.github.io/en/guide/settings">
 <meta property="og:image" content="https://dojicharts.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -46,14 +46,14 @@
   <div class="page-head">
     <p class="crumb"><a href="/en/guide">doji guide</a></p>
     <h1>Settings</h1>
-    <p class="lead">Export your settings, add a backup data source and see where doji keeps your data.</p>
+    <p class="lead">Export your settings, add backup data sources and see where doji keeps your data.</p>
   </div>
 
   <div class="guide">
     <nav class="toc" aria-label="On this page">
       <ul>
         <li><a href="#export">Export and import</a></li>
-        <li><a href="#backup-data">Backup data source</a></li>
+        <li><a href="#backup-data">Backup data sources</a></li>
         <li><a href="#data-folder">Where everything is saved</a></li>
         <li><a href="#tabs">Several tabs</a></li>
       </ul>
@@ -64,17 +64,56 @@
       <p>The “Settings” menu exports everything (watchlists, lines, indicators, theme and chart settings) to a <code>doji-config-YYYY-MM-DD.json</code> file, and imports it again.</p>
       <p class="notice">Importing replaces all your current settings, which is why it asks you to confirm.</p>
 
-      <h2 id="backup-data">Backup data source</h2>
-      <p>In “Settings”, “Backup data” saves a free Twelve Data key (<a href="https://twelvedata.com">twelvedata.com</a>). If Yahoo fails three times in a row when asked for a price history, doji asks Twelve Data for the daily history and the chart says so (“Data from Twelve Data: Yahoo is not answering”); as soon as Yahoo answers, doji goes back to it.</p>
-      <p>What Twelve Data returns is kept separately for 15 minutes and never mixed with Yahoo’s cache.</p>
-      <h3>What it covers</h3>
+      <h2 id="backup-data">Backup data sources</h2>
+      <p>If Yahoo stops answering, doji can ask other sources for prices with a free key of your own. In “Settings”, “Backup data”, there is a slot for each one; they are independent, so you can add one, two or all three. Without any, doji works as always.</p>
+      <dl class="defs">
+        <div>
+          <dt>Twelve Data (<a href="https://twelvedata.com">twelvedata.com</a>)</dt>
+          <dd>
+            <p>When Yahoo fails: the full daily history of US stocks and ETFs, crypto and currencies.</p>
+            <p>Limit doji keeps to: 8 requests per minute and 800 per day.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Alpha Vantage (<a href="https://www.alphavantage.co">alphavantage.co</a>)</dt>
+          <dd>
+            <p>When Yahoo fails: only the recent daily history (100 trading days for US stocks and currencies, and about a year for crypto); it doesn’t cover stocks with a share class (<code>BRK-B</code>).</p>
+            <p>Limit doji keeps to: 25 requests every 24 hours, and no more than one every 1.2 seconds.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Finnhub (<a href="https://finnhub.io">finnhub.io</a>)</dt>
+          <dd>
+            <p>When Yahoo fails: only the latest price and the day’s change for US stocks; it gives no histories and doesn’t trigger alerts.</p>
+            <p>Limit doji keeps to: 50 requests per minute and 20 per second.</p>
+          </dd>
+        </div>
+      </dl>
+      <h3>Price history (the chart)</h3>
+      <p>If Yahoo fails three times in a row when asked for a price history, doji asks Twelve Data for it and, if it can’t provide it (no key, it doesn’t cover the symbol, no requests left or it fails), Alpha Vantage. The chart says where the data comes from (for example, “Data from Twelve Data: Yahoo is not answering”). As soon as Yahoo answers, doji goes back to it.</p>
+      <p>What a backup source returns is kept separately, in memory (Twelve Data for 15 minutes and Alpha Vantage for 6 hours), and never mixed with Yahoo’s cache on disk.</p>
+      <h3>Alpha Vantage’s recent history</h3>
+      <p>It is joined, only in what you see, to the history doji had saved, so you don’t lose the earlier data. Its prices aren’t adjusted for splits, so doji only looks at the last saved days: if they don’t match there (because of a recent split, or because the source closes the day at a different time, as can happen with currencies and crypto) or there is a gap, it keeps showing the saved history with the notice of its date. A split after the last saved day shows up as a jump until Yahoo is back. With nothing saved, only those days are shown (crypto gives more).</p>
+      <h3>Latest prices (watchlists, market ticker and your AI)</h3>
+      <p>If Yahoo fails three times in a row when asked for them, doji asks Finnhub for those of US stocks. For other symbols, the list and the ticker keep showing the last Yahoo price they had; a page opened during the failure and your AI are left without their price.</p>
+      <p>It asks for at most 15 at a time, starting with the ones that have waited longest, and each one at most once a minute: with a long list, some prices take longer than others to arrive. If it can’t refresh a price, it gives it for five minutes at most.</p>
+      <p>On the chart it only moves the last candle, if it is from that day. It doesn’t give volume or pre- and post-market prices. As soon as Yahoo answers, its price replaces Finnhub’s.</p>
+      <h3>Alerts while Yahoo is down</h3>
+      <p>Finnhub’s prices are shown, but they don’t trigger alerts: doji checks alerts only against Yahoo’s prices, so a line can look crossed without a notice. If the live channel still works, they fire through it. If not, whatever is crossed in the meantime is notified when Yahoo comes back, if the price is still on the other side.</p>
+      <p>An alert you set, move or re-arm while doji is showing Finnhub’s price for that stock counts from the next new Yahoo price, which only serves as a reference. Daily-move alerts fire on return if the day’s move already exceeds what was asked.</p>
+      <h3>What still depends on Yahoo</h3>
+      <p>These still depend only on Yahoo:</p>
       <ul>
-        <li>In this first version it covers US stocks and ETFs, crypto and currencies. Stocks on other exchanges, indices and futures stay on Yahoo only.</li>
-        <li>Live prices, search, earnings and company profiles still depend on Yahoo.</li>
-        <li>Twelve Data’s histories include no splits or dividends.</li>
+        <li>Other exchanges, indices and futures.</li>
+        <li>The live channel.</li>
+        <li>Search.</li>
+        <li>The watchlist columns.</li>
+        <li>Earnings, company profiles and news.</li>
+        <li>Splits and dividends: the backup histories include none, and doji uses those of the saved history, when there is one.</li>
       </ul>
-      <h3>The key</h3>
-      <p>It is saved in <code>data/backup.json</code>, on your computer, and isn’t part of the settings you export. Stooq, the option without a key, now requires browser verification and isn’t used.</p>
+      <h3>The keys</h3>
+      <p>doji counts requests so as not to go over the free plan, but that count starts from zero when doji restarts, and if the same key is used by another program or computer, the source may refuse sooner. Each source sets the conditions of its own free plan (what its data may be used for, for example).</p>
+      <p>The keys are saved in <code>data/backup.json</code>, on your computer: they aren’t part of the settings you export and aren’t uploaded to Google Drive. Stooq, the option without a key, now requires browser verification and isn’t used.</p>
 
       <h2 id="data-folder">Where everything is saved</h2>
       <p>In the project’s <code>data/</code> folder, which is not under version control:</p>
@@ -84,18 +123,28 @@
           <dd>
             <p>Watchlists, lines, theme and indicators. This is the file to copy if you want a backup.</p>
             <p>“Export settings” gives you that same copy from the app, and lets you take your settings to another computer without <a href="/en/guide/google-drive">saving them to Google Drive</a>. You can import either an exported file or a copy of <code>state.json</code>.</p>
+            <p>If you edit <code>data/state.json</code> by hand and some part of it can’t be read (a drawing without a price, a flag of a color that doesn’t exist, a value doji doesn’t understand inside a drawing, a list or an average, or a setting deleted entirely), doji saves the file as it was in a <code>bak</code> copy with the time and rewrites it with what it can read, on the next change or the next time it checks Google Drive.</p>
+            <p>With Drive, it doesn’t upload that trimmed version if there is a readable copy there: if it differs, it asks which one to keep. If there isn’t one, it uploads what it can read without asking; the rest stays in the <code>bak</code> copy with the time.</p>
           </dd>
         </div>
         <div>
           <dt><code>data/state.json.bak-YYYY-MM-DD</code></dt>
           <dd>
             <p>An automatic copy of your data as it was before the first change of each day. The last seven are kept.</p>
-            <p>Another one is saved every time the Google Drive copy replaces the one on this computer; if there already is one that day, its name also carries the time (<code>…-HHMMSS</code>). If, when signing in to Google Drive, you choose to keep this computer’s copy, the Drive one is saved here too, with the time. Of these timed copies the last ten are kept, besides the daily ones.</p>
+            <p>Another one is saved every time Google Drive changes the one on this computer (it replaces it or is merged with it); if there already is one that day, its name also carries the time (<code>…-HHMMSS</code>). Also saved with the time: the Drive copy, if you choose to keep this computer’s or if it had something doji couldn’t read, and <code>state.json</code> as it was before being rewritten when some part of it couldn’t be read. Of these timed copies the last ten are kept, besides the daily ones.</p>
           </dd>
         </div>
         <div>
           <dt><code>data/google.json</code></dt>
           <dd>Your Google session, if you save your settings to Drive. It is only sent to Google and never uploaded. “Sign out” deletes it.</dd>
+        </div>
+        <div>
+          <dt><code>data/google-synced.json</code></dt>
+          <dd>The last two Drive copies this computer caught up with. With them it knows what changed in each place and can merge it. It is never uploaded and “Sign out” deletes it. If it is lost, doji takes the Drive copy only if nothing has changed here and that copy already includes the last thing synced; otherwise, it asks.</dd>
+        </div>
+        <div>
+          <dt><code>data/backup.json</code></dt>
+          <dd>The keys of the <a href="#backup-data">backup data sources</a>. Each one is only sent to its own source; it isn’t part of “Export settings” and isn’t uploaded to Google Drive. When you remove the last key, it is deleted.</dd>
         </div>
         <div>
           <dt><code>data/state.json.corrupt-…</code></dt>
