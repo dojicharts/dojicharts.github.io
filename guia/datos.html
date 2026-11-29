@@ -106,7 +106,7 @@
       <h3>El navegador y el servidor</h3>
       <ul>
         <li>El arrastre de filas de la lista está probado en Chrome; en Firefox no se ha comprobado.</li>
-        <li>Cada pestaña con precios en vivo mantiene una conexión abierta con el servidor, y los navegadores admiten unas seis por sitio: con más de cinco pestañas de doji visibles a la vez (o con alertas armadas), las siguientes se quedan esperando.</li>
+        <li>Cada pestaña de doji abierta, visible o no, mantiene una conexión con el servidor (precios en vivo y alertas), y los navegadores admiten unas seis por sitio: con más de cinco pestañas abiertas a la vez, todas se quedan esperando hasta que se cierre alguna.</li>
         <li>El servidor solo escucha en <code>127.0.0.1</code> y rechaza las peticiones a <code>/api</code> que haga otra web desde el navegador.</li>
       </ul>
       <h3>Varios ordenadores y Google Drive</h3>

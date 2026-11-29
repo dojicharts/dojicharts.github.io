@@ -106,7 +106,7 @@
       <h3>Browser and server</h3>
       <ul>
         <li>Dragging watchlist rows has been tested in Chrome; it hasn’t been checked in Firefox.</li>
-        <li>Each tab with live prices keeps a connection to the server open, and browsers allow about six per site: with more than five doji tabs visible at once (or with alerts set), the rest are left waiting.</li>
+        <li>Each open doji tab, visible or not, keeps a connection to the server (live prices and alerts), and browsers allow about six per site: with more than five tabs open at once, all of them are left waiting until one is closed.</li>
         <li>The server only listens on <code>127.0.0.1</code> and rejects requests to <code>/api</code> that another website makes from the browser.</li>
       </ul>
       <h3>Several computers and Google Drive</h3>
