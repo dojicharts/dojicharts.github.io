@@ -35,7 +35,7 @@ Además: `es/index.html` (`/es/` lleva a `/`), `404.html`, `sitemap.xml`, `robot
 
 ## La guía
 
-Sale de [`docs/guia.md` de doji en el commit `b8d4fc2`](https://github.com/dojicharts/doji/blob/b8d4fc2ebbc3d9940dec51ee49818725e013fddf/docs/guia.md) (`b8d4fc2ebbc3d9940dec51ee49818725e013fddf`): los mismos datos, escritos en cada idioma, sin añadir ninguno.
+Sale de [`docs/guia.md` de doji en el commit `d6be915`](https://github.com/dojicharts/doji/blob/d6be9155131d1408063dd68a89871a44933821c3/docs/guia.md) (`d6be9155131d1408063dd68a89871a44933821c3`): los mismos datos, escritos en cada idioma, sin añadir ninguno.
 
 | Apartado de `docs/guia.md` | Español | Inglés |
 |---|---|---|
@@ -55,7 +55,7 @@ Sale de [`docs/guia.md` de doji en el commit `b8d4fc2`](https://github.com/dojic
 Para ponerla al día, en un clon de doji mira qué ha cambiado:
 
 ```bash
-git diff b8d4fc2ebbc3d9940dec51ee49818725e013fddf..main -- docs/guia.md
+git diff d6be9155131d1408063dd68a89871a44933821c3..main -- docs/guia.md
 ```
 
 Lleva cada cambio a su página en los dos idiomas, con los nombres de los botones tal como salen en pantalla (en doji, en inglés). Si añades, quitas o renombras un apartado (un `<h2>` con su `id`), cambia también la lista «En esta página» y el índice (`guia.html` y `en/guide.html`). Después pon aquí el commit nuevo y actualiza el `lastmod` de las páginas cambiadas.
