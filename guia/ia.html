@@ -70,11 +70,11 @@
         </div>
         <div>
           <dt><code>scan_watchlist</code></dt>
-          <dd>Revisa una lista entera: precio, cambio, RSI, distancia a las SMA 50 y 200, rango de 52 semanas y distancia a su máximo, MACD, volumen, alertas, notas y distancia a los niveles más cercanos.</dd>
+          <dd>Revisa una lista entera: precio, cambio, RSI, distancia a las SMA 50 y 200, rango de 52 semanas y distancia a su máximo, MACD, volumen, alertas, notas y distancia a los niveles más cercanos; si las velas de una acción vienen de una fuente de reserva, dice cuál.</dd>
         </div>
         <div>
           <dt><code>get_chart</code></dt>
-          <dd>Resumen de un gráfico con indicadores calculados por doji, máximos y mínimos recientes, últimas velas, tus dibujos y tu nota.</dd>
+          <dd>Resumen de un gráfico con indicadores calculados por doji, máximos y mínimos recientes, últimas velas, tus dibujos y tu nota, y de dónde sale cada dato.</dd>
         </div>
         <div>
           <dt><code>get_earnings_calendar</code></dt>
@@ -152,23 +152,24 @@
 
       <h2 id="conectar">Conectar tu aplicación</h2>
       <p>Para usarlo, doji tiene que estar en marcha (<code class="nowrap">npm start</code>). Después se registra en tu aplicación de IA este comando, cambiando <code>&lt;doji&gt;</code> por la ruta completa de la carpeta (en los <a href="/primeros-pasos#ia">primeros pasos</a> se explica cómo averiguarla):</p>
-      <pre class="wraps"><code>&lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/mcp/index.ts</code></pre>
+      <pre class="wraps"><code>&lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/apps/mcp/index.ts</code></pre>
+      <p>Si ya lo registraste con <code>&lt;doji&gt;/mcp/index.ts</code>, sigue funcionando.</p>
 
       <h3>Claude Code</h3>
-      <pre class="wraps"><code>claude mcp add --scope user doji -- &lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/mcp/index.ts</code></pre>
+      <pre class="wraps"><code>claude mcp add --scope user doji -- &lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/apps/mcp/index.ts</code></pre>
 
       <h3>Claude Desktop</h3>
       <p>En el archivo <code>claude_desktop_config.json</code>:</p>
-      <pre class="wraps"><code>{ "mcpServers": { "doji": { "command": "&lt;doji&gt;/node_modules/.bin/tsx", "args": ["&lt;doji&gt;/mcp/index.ts"] } } }</code></pre>
+      <pre class="wraps"><code>{ "mcpServers": { "doji": { "command": "&lt;doji&gt;/node_modules/.bin/tsx", "args": ["&lt;doji&gt;/apps/mcp/index.ts"] } } }</code></pre>
 
       <h3>Codex y la aplicación de escritorio de ChatGPT</h3>
       <p>En el archivo <code>~/.codex/config.toml</code>:</p>
       <pre tabindex="0"><code>[mcp_servers.doji]
 command = "&lt;doji&gt;/node_modules/.bin/tsx"
-args = ["&lt;doji&gt;/mcp/index.ts"]</code></pre>
+args = ["&lt;doji&gt;/apps/mcp/index.ts"]</code></pre>
 
       <h3>GitHub Copilot CLI</h3>
-      <pre class="wraps"><code>copilot mcp add doji -- &lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/mcp/index.ts</code></pre>
+      <pre class="wraps"><code>copilot mcp add doji -- &lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/apps/mcp/index.ts</code></pre>
 
       <h3>Otras aplicaciones</h3>
       <p>Sirve cualquiera que admita servidores MCP locales (stdio), con ese mismo comando y ese argumento.</p>
