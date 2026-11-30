@@ -181,20 +181,20 @@ pwd</code></pre>
         <p>Estos ejemplos usan rutas de Mac y Linux.</p>
 
         <h3>Claude Code</h3>
-        <pre class="wraps"><code>claude mcp add --scope user doji -- &lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/mcp/index.ts</code></pre>
+        <pre class="wraps"><code>claude mcp add --scope user doji -- &lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/apps/mcp/index.ts</code></pre>
 
         <h3>Claude Desktop</h3>
         <p>En el archivo <code>claude_desktop_config.json</code>:</p>
-        <pre class="wraps"><code>{ "mcpServers": { "doji": { "command": "&lt;doji&gt;/node_modules/.bin/tsx", "args": ["&lt;doji&gt;/mcp/index.ts"] } } }</code></pre>
+        <pre class="wraps"><code>{ "mcpServers": { "doji": { "command": "&lt;doji&gt;/node_modules/.bin/tsx", "args": ["&lt;doji&gt;/apps/mcp/index.ts"] } } }</code></pre>
 
         <h3>Codex y la aplicación de escritorio de ChatGPT</h3>
         <p>En el archivo <code>~/.codex/config.toml</code>:</p>
         <pre tabindex="0"><code>[mcp_servers.doji]
 command = "&lt;doji&gt;/node_modules/.bin/tsx"
-args = ["&lt;doji&gt;/mcp/index.ts"]</code></pre>
+args = ["&lt;doji&gt;/apps/mcp/index.ts"]</code></pre>
 
         <h3>GitHub Copilot CLI</h3>
-        <pre class="wraps"><code>copilot mcp add doji -- &lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/mcp/index.ts</code></pre>
+        <pre class="wraps"><code>copilot mcp add doji -- &lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/apps/mcp/index.ts</code></pre>
 
         <h3>Otras aplicaciones</h3>
         <p>Sirve cualquiera que admita servidores MCP locales (stdio), con ese mismo comando y ese argumento. Si tu doji usa otro puerto, añade la variable de entorno <code>DOJI_URL=http://127.0.0.1:&lt;puerto&gt;</code>. ChatGPT en el navegador no puede conectarse, porque solo llega a servidores accesibles desde internet.</p>
