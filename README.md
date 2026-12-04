@@ -129,6 +129,17 @@ for name in ["doji-dark", "doji-light", "doji-dark-narrow", "doji-light-narrow"]
 
 Si cambia el tamaño, cambia `width` y `height` en las dos portadas. Mira cada captura antes de subirla: gráfico dibujado, lista completa y ningún aviso de error.
 
+## Capturas del aviso de Mac
+
+Las de «La app de Mac» en «Primeros pasos» son de un Mac real, nunca dibujadas. Para repetirlas:
+
+- Descarga el `.dmg` de la última versión con el navegador (así macOS lo pone en cuarentena), ábrelo y haz doble clic en doji desde su ventana, sin copiarlo a Aplicaciones.
+- Captura el aviso sin sombra, con <kbd>Cmd</kbd> + <kbd>Mayús</kbd> + <kbd>4</kbd>, <kbd>Espacio</kbd> y <kbd>Opción</kbd> + clic, y pulsa «Aceptar».
+- En «Privacidad y seguridad» › «Seguridad», captura la ventana sin sombra (<kbd>Opción</kbd> + clic) y recorta la barra lateral, que tiene tu nombre.
+- Pásalas a WebP (necesita `cwebp`: `brew install webp`) con `cwebp -q 86 -m 6 aviso.png -o assets/shots/mac-not-opened.webp` y `cwebp -q 86 -m 6 -crop X Y ANCHO ALTO ajustes.png -o assets/shots/mac-open-anyway.webp`. En las dos páginas, `width` y `height` son los píxeles ÷ 2 (pantalla Retina).
+- No pulses «Abrir igualmente» si no quieres abrir doji, y borra el `.dmg` al terminar.
+- Las actuales son de macOS 26, en inglés.
+
 ## Imagen para compartir e iconos
 
 `assets/og.png` (1200×630) sale de `tools/og-image.html` y de la captura oscura. Con la web servida en local:

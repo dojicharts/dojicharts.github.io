@@ -68,6 +68,7 @@
 
         <div class="system" id="mac" data-system-steps="mac">
           <h3>Mac <span class="yours" data-yours hidden>Your system</span></h3>
+          <p>There is also a <a href="#mac-app">Mac app</a>, with no Node or Terminal. To install doji from the code:</p>
           <ol>
             <li>Open the Terminal: press <kbd>Cmd</kbd> + <kbd>Space</kbd>, type “Terminal” and press <kbd>Enter</kbd>.</li>
             <li>Install Node 26 or newer from <a href="https://nodejs.org/en/download">the Node download page</a>. To check it, type <code class="nowrap">node --version</code>: the answer must be <code>v26</code> or a higher number.</li>
@@ -121,6 +122,24 @@ npm start</code></pre>
           </li>
         </ul>
         <p>Your data is kept in the <code>data</code> folder inside the <code>doji</code> folder. For a backup, use “Settings” › “Export settings”.</p>
+
+        <h3 id="mac-app">The Mac app</h3>
+        <p>It works on a Mac with Apple silicon or Intel. Download the <code>.dmg</code> file from <a href="https://github.com/dojicharts/doji/releases/latest">the latest doji release</a>, open it and drag doji to “Applications”. The app doesn’t do everything yet: <a href="https://github.com/dojicharts/doji/blob/main/apps/native/README.md#lo-que-aún-no-hace">what it still lacks</a> (in Spanish).</p>
+        <p>doji doesn’t pay for Apple’s signing, so the first time macOS won’t open it and says “‘doji’ Not Opened”: Apple could not verify that it is free of malware.</p>
+        <figure class="capture">
+          <img src="/assets/shots/mac-not-opened.webp" width="260" height="234" loading="lazy" alt="macOS alert: “doji” Not Opened. Apple could not verify “doji” is free of malware that may harm your Mac or compromise your privacy. Buttons: Done and Move to Bin.">
+          <figcaption>Screenshots from macOS 26.</figcaption>
+        </figure>
+        <ol>
+          <li>Click “Done”, not “Move to Bin” (“Move to Trash” in some regions).</li>
+          <li>Open the Apple menu › “System Settings” › “Privacy &amp; Security” and scroll down to “Security”.</li>
+          <li>Next to “‘doji’ was blocked to protect your Mac”, click “Open Anyway”. The button is there for about an hour after you try to open doji; if you don’t see it, try opening doji again.</li>
+          <li>Enter your login password, then click “OK”.</li>
+        </ol>
+        <figure class="capture framed">
+          <img src="/assets/shots/mac-open-anyway.webp" width="482" height="186" loading="lazy" alt="System Settings, Privacy &amp; Security, Security section: “doji” was blocked to protect your Mac, with the Open Anyway button.">
+        </figure>
+        <p>Only the first time: after that, doji opens with a double click. <a href="https://support.apple.com/guide/mac-help/mh40617/mac">Apple’s help</a> explains it.</p>
         <p>Something not working? Tell us in <a href="https://github.com/dojicharts/doji/issues">the GitHub issues</a>.</p>
       </section>
 

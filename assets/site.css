@@ -842,6 +842,18 @@ kbd {
   margin-top: 10px;
 }
 
+.capture figcaption {
+  margin-top: 8px;
+  font-size: var(--small);
+  color: var(--muted);
+}
+
+.capture.framed img {
+  outline: 1px solid var(--rule);
+  outline-offset: -1px;
+  border-radius: 10px;
+}
+
 .after {
   margin-top: var(--section);
   max-width: 72ch;
