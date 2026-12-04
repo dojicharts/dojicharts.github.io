@@ -78,15 +78,13 @@ npx --yes serve@14 -l 4000 .
 
 Abre <http://localhost:4000>. Como GitHub Pages, sirve `privacidad.html` en `/privacidad`.
 
-## Cuando haya instaladores
+## Descargas
 
-Pon en `assets/site.js` la dirección del archivo de cada sistema:
+`INSTALLERS` en `assets/site.js` apunta los tres sistemas a <https://github.com/dojicharts/doji/releases/latest>, que lleva a la última versión sin contar las preliminares.
 
-```js
-const INSTALLERS = { mac: null, windows: null, linux: null }
-```
+El nombre de los archivos de doji lleva la versión (`doji_0.1.0_universal.dmg`, `doji_0.1.0_x64-setup.exe`, `doji_0.1.0_amd64.AppImage`, `doji_0.1.0_amd64.deb`, `doji-0.1.0-1.x86_64.rpm`), así que `releases/latest/download/<nombre>` no sirve. Si doji los publicara algún día con un nombre fijo, la dirección del archivo podría ir ahí.
 
-Por ejemplo, `https://github.com/dojicharts/doji/releases/latest/download/<nombre del archivo>` (el nombre tiene que ser el mismo en cada versión). Con eso, en ese sistema el botón de la portada pasa a «Descargar para…», lleva al archivo y se ocultan los textos de «por ahora se instala desde el código» (en teléfonos y sistemas no reconocidos, cuando estén los tres). No hace falta tocar el HTML. «Primeros pasos» sí habrá que reescribirlo.
+En el sistema detectado, el botón de la portada pasa a «Descargar para…» y se ocultan los textos de «por ahora se instala desde el código»; en teléfonos y sistemas no reconocidos también, porque los tres sistemas tienen instalador. Poner `null` en un sistema lo devuelve a «Primeros pasos», y sin JavaScript los enlaces del HTML van ahí también.
 
 ## Repetir las capturas
 

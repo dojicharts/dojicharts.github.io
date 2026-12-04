@@ -1,8 +1,7 @@
 // doji website: remembers the chosen language and points the download block at the visitor's system.
 (() => {
-  // When doji publishes installers (phase 4), put each system's asset URL here, e.g.
-  // 'https://github.com/dojicharts/doji/releases/latest/download/<asset name>'
-  const INSTALLERS = { mac: null, windows: null, linux: null }
+  const LATEST = 'https://github.com/dojicharts/doji/releases/latest'
+  const INSTALLERS = { mac: LATEST, windows: LATEST, linux: LATEST }
 
   const detectSystem = () => {
     const sources = [navigator.userAgentData?.platform, navigator.platform, navigator.userAgent].filter(Boolean)
