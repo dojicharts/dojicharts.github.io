@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conectar tu IA (MCP) – Guía de doji</title>
-<meta name="description" content="El servidor MCP de doji: las herramientas que ofrece a tu IA, qué puede y qué no puede hacer y cómo conectarla.">
+<meta name="description" content="El servidor MCP de doji: las herramientas que ofrece a tu IA, qué puede y qué no puede hacer y cómo conectarla a la app de escritorio o al doji del repositorio.">
 <link rel="canonical" href="https://dojicharts.github.io/guia/ia">
 <link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/ia">
 <link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/ai">
@@ -54,12 +54,13 @@
       <ul>
         <li><a href="#herramientas">Herramientas</a></li>
         <li><a href="#limites">Qué puede y qué no</a></li>
-        <li><a href="#conectar">Conectar tu aplicación</a></li>
+        <li><a href="#app-escritorio">Con la app de escritorio</a></li>
+        <li><a href="#repositorio">Con el doji del repositorio</a></li>
       </ul>
     </nav>
 
     <div class="prose">
-      <p>doji trae un servidor <a href="https://modelcontextprotocol.io">MCP</a> para que la aplicación de IA que uses (Claude, ChatGPT, Gemini, Copilot…) lea tus gráficos y trabaje sobre ellos con tu propia suscripción. doji no llama a ninguna IA ni necesita claves.</p>
+      <p>doji trae un servidor <a href="https://modelcontextprotocol.io">MCP</a>, en la app de escritorio y en el doji del repositorio, para que la aplicación de IA que uses (Claude, ChatGPT, Gemini, Copilot…) lea tus gráficos y trabaje sobre ellos con tu propia suscripción. doji no llama a ninguna IA ni necesita claves.</p>
 
       <h2 id="herramientas">Herramientas</h2>
       <p>Esto es lo que doji ofrece a tu aplicación:</p>
@@ -147,11 +148,35 @@
         <li>La IA no puede borrar listas enteras ni tus dibujos; solo borra los dibujos que hizo ella.</li>
         <li>Sí puede quitar símbolos de una lista (<code>remove_from_watchlist</code>), y <code>write_note</code> en modo <code>replace</code> sustituye la nota entera. Las aplicaciones de IA suelen pedir confirmación antes de usar herramientas marcadas como destructivas.</li>
         <li>Lo que añade aparece en doji en unos segundos, sin recargar.</li>
-        <li>Las alertas saltan mientras el servidor de doji esté en marcha, aunque no haya ninguna pestaña abierta.</li>
+        <li>Las alertas saltan mientras doji esté en marcha, aunque no haya ninguna pestaña o ventana abierta.</li>
       </ul>
 
-      <h2 id="conectar">Conectar tu aplicación</h2>
-      <p>Para usarlo, doji tiene que estar en marcha (<code class="nowrap">npm start</code>). Después se registra en tu aplicación de IA este comando, cambiando <code>&lt;doji&gt;</code> por la ruta completa de la carpeta (en los <a href="/primeros-pasos#ia">primeros pasos</a> se explica cómo averiguarla):</p>
+      <h2 id="app-escritorio">Con la app de escritorio</h2>
+      <p>En la app de escritorio no hace falta Node ni terminal. «Settings» › «Connect your AI» enseña, para Claude Code, Claude Desktop, Codex y ChatGPT de escritorio, GitHub Copilot CLI y otras aplicaciones, el texto exacto que hay que pegar, con la ruta de tu app, y un botón «Copy». El comando es siempre la app con el argumento <code class="nowrap">--mcp</code>:</p>
+      <dl class="defs">
+        <div>
+          <dt>macOS</dt>
+          <dd><code>/Applications/doji.app/Contents/MacOS/doji --mcp</code></dd>
+        </div>
+        <div>
+          <dt>Windows</dt>
+          <dd><code>%LOCALAPPDATA%\doji\doji.exe --mcp</code></dd>
+        </div>
+        <div>
+          <dt>Linux</dt>
+          <dd><code class="nowrap">/usr/bin/doji --mcp</code> (paquetes <code>.deb</code> y <code>.rpm</code>) o la ruta del <code>.AppImage</code> con <code class="nowrap">--mcp</code></dd>
+        </div>
+      </dl>
+      <ul>
+        <li>Si doji está cerrado, tu aplicación de IA lo abre sin ventana, como al iniciar el ordenador, y espera a que esté listo. Así Claude Desktop no marca doji como fallido si arranca antes que él.</li>
+        <li>Lo que añade la IA aparece en la app en unos segundos, sin recargar, y va a tu Google Drive como cualquier otro cambio. Las alertas se vigilan aunque cierres la ventana.</li>
+        <li>Si la ventana lleva mucho rato oculta y doji no contesta, la IA recibe un aviso: abre la ventana de doji y vuelve a pedírselo.</li>
+        <li>Solo se conecta desde tu ordenador (<code>127.0.0.1</code>), con una clave que solo puede leer tu usuario y que doji borra al salir.</li>
+        <li>En macOS, si abres doji desde el <code>.dmg</code> o desde una copia que el sistema aísla al descargarla, «Settings» no enseña nada que copiar y te pide moverlo a «Aplicaciones» y abrirlo desde allí, como en <a href="/primeros-pasos#app-mac">La app de Mac</a>.</li>
+      </ul>
+
+      <h2 id="repositorio">Con el doji del repositorio</h2>
+      <p>Aquí doji tiene que estar en marcha (<code class="nowrap">npm start</code>). Después se registra en tu aplicación de IA este comando, cambiando <code>&lt;doji&gt;</code> por la ruta completa de la carpeta (en los <a href="/primeros-pasos#ia">primeros pasos</a> se explica cómo averiguarla):</p>
       <pre class="wraps"><code>&lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/apps/mcp/index.ts</code></pre>
       <p>Si ya lo registraste con <code>&lt;doji&gt;/mcp/index.ts</code>, sigue funcionando.</p>
 
