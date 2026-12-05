@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connect your AI (MCP) – doji guide</title>
-<meta name="description" content="The doji MCP server: the tools it gives your AI, what it can and can’t do, and how to connect it.">
+<meta name="description" content="The doji MCP server: the tools it gives your AI, what it can and can’t do, and how to connect it to the desktop app or to doji from the repository.">
 <link rel="canonical" href="https://dojicharts.github.io/en/guide/ai">
 <link rel="alternate" hreflang="es" href="https://dojicharts.github.io/guia/ia">
 <link rel="alternate" hreflang="en" href="https://dojicharts.github.io/en/guide/ai">
@@ -54,12 +54,13 @@
       <ul>
         <li><a href="#tools">Tools</a></li>
         <li><a href="#limits">What it can and can’t do</a></li>
-        <li><a href="#connect">Connecting your app</a></li>
+        <li><a href="#desktop-app">With the desktop app</a></li>
+        <li><a href="#repository">With doji from the repository</a></li>
       </ul>
     </nav>
 
     <div class="prose">
-      <p>doji includes an <a href="https://modelcontextprotocol.io">MCP</a> server, so that the AI app you use (Claude, ChatGPT, Gemini, Copilot…) can read your charts and work on them, on your own subscription. doji doesn’t call any AI and needs no keys.</p>
+      <p>doji includes an <a href="https://modelcontextprotocol.io">MCP</a> server, in the desktop app and in doji from the repository, so that the AI app you use (Claude, ChatGPT, Gemini, Copilot…) can read your charts and work on them, on your own subscription. doji doesn’t call any AI and needs no keys.</p>
 
       <h2 id="tools">Tools</h2>
       <p>This is what doji offers your app:</p>
@@ -147,11 +148,35 @@
         <li>The AI can’t delete whole lists or your drawings; it only deletes drawings it made itself.</li>
         <li>It can remove symbols from a list (<code>remove_from_watchlist</code>), and <code>write_note</code> in <code>replace</code> mode replaces the whole note. AI apps usually ask you to confirm before using tools marked as destructive.</li>
         <li>What it adds shows up in doji within a few seconds, without reloading.</li>
-        <li>Alerts fire as long as the doji server is running, even with no tab open.</li>
+        <li>Alerts fire as long as doji is running, even with no tab or window open.</li>
       </ul>
 
-      <h2 id="connect">Connecting your app</h2>
-      <p>To use it, doji must be running (<code class="nowrap">npm start</code>). Then register this command in your AI app, replacing <code>&lt;doji&gt;</code> with the full path of the folder (<a href="/en/getting-started#ai">Getting started</a> explains how to find it):</p>
+      <h2 id="desktop-app">With the desktop app</h2>
+      <p>The desktop app needs no Node and no terminal. “Settings” › “Connect your AI” shows, for Claude Code, Claude Desktop, Codex and the ChatGPT desktop app, GitHub Copilot CLI and other apps, the exact text to paste, with the path of your app, and a “Copy” button. The command is always the app with the <code class="nowrap">--mcp</code> argument:</p>
+      <dl class="defs">
+        <div>
+          <dt>macOS</dt>
+          <dd><code>/Applications/doji.app/Contents/MacOS/doji --mcp</code></dd>
+        </div>
+        <div>
+          <dt>Windows</dt>
+          <dd><code>%LOCALAPPDATA%\doji\doji.exe --mcp</code></dd>
+        </div>
+        <div>
+          <dt>Linux</dt>
+          <dd><code class="nowrap">/usr/bin/doji --mcp</code> (<code>.deb</code> and <code>.rpm</code> packages) or the path of the <code>.AppImage</code> with <code class="nowrap">--mcp</code></dd>
+        </div>
+      </dl>
+      <ul>
+        <li>If doji is closed, your AI app opens it without a window, as when the computer starts, and waits until it is ready. That way Claude Desktop doesn’t mark doji as failed if it starts first.</li>
+        <li>What the AI adds shows up in the app within a few seconds, without reloading, and goes to your Google Drive like any other change. Alerts are watched even if you close the window.</li>
+        <li>If the window has been hidden for a long time and doji doesn’t answer, the AI gets a notice: open the doji window and ask again.</li>
+        <li>It only connects from your computer (<code>127.0.0.1</code>), with a key that only your user can read and that doji deletes when it quits.</li>
+        <li>On macOS, if you open doji from the <code>.dmg</code> or from a copy the system isolates when it is downloaded, “Settings” shows nothing to copy and asks you to move it to “Applications” and open it from there, as in <a href="/en/getting-started#mac-app">The Mac app</a>.</li>
+      </ul>
+
+      <h2 id="repository">With doji from the repository</h2>
+      <p>Here doji must be running (<code class="nowrap">npm start</code>). Then register this command in your AI app, replacing <code>&lt;doji&gt;</code> with the full path of the folder (<a href="/en/getting-started#ai">Getting started</a> explains how to find it):</p>
       <pre class="wraps"><code>&lt;doji&gt;/node_modules/.bin/tsx &lt;doji&gt;/apps/mcp/index.ts</code></pre>
       <p>If you already registered it with <code>&lt;doji&gt;/mcp/index.ts</code>, it still works.</p>
 
