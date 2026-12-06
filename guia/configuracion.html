@@ -94,8 +94,8 @@
       <p>Lo que da una reserva se guarda aparte, en memoria (Twelve Data 15 minutos y Alpha Vantage 6 horas), y nunca se mezcla con la caché de Yahoo que hay en disco.</p>
       <h3>El histórico reciente de Alpha Vantage</h3>
       <p>Se une, solo en lo que ves, al histórico que doji tuviera guardado, así que no pierdes lo anterior. Sus precios no van ajustados por splits, así que doji solo mira los últimos días guardados: si ahí no cuadran (por un split reciente, o porque la fuente cierra el día a otra hora, como puede pasar con divisas y criptomonedas) o queda un hueco, sigue enseñando el histórico guardado con el aviso de su fecha. Un split posterior al último día guardado se ve como un salto hasta que Yahoo vuelve. Sin nada guardado se ven solo esos días (las criptomonedas traen más).</p>
-      <h3>Últimos precios (listas, cinta de mercados y tu IA)</h3>
-      <p>Si Yahoo falla tres veces seguidas al pedirlos, doji pide a Finnhub los de las acciones de EE.&nbsp;UU. De los demás símbolos, la lista y la cinta siguen enseñando el último precio de Yahoo que tenían; una página abierta durante el fallo y tu IA se quedan sin su precio.</p>
+      <h3>Últimos precios (listas y tu IA)</h3>
+      <p>Si Yahoo falla tres veces seguidas al pedirlos, doji pide a Finnhub los de las acciones de EE.&nbsp;UU. De los demás símbolos, la lista sigue enseñando el último precio de Yahoo que tenían; una página abierta durante el fallo y tu IA se quedan sin su precio.</p>
       <p>Pide como mucho 15 cada vez, empezando por los que llevan más tiempo esperando, y cada uno como mucho una vez por minuto: con una lista larga, unos precios tardan más que otros en llegar. Si no puede renovar un precio, lo da durante cinco minutos como mucho.</p>
       <p>En el gráfico solo mueve la última vela, si es de ese día. El volumen y los precios de pre y post mercado no los da. En cuanto Yahoo responde, su precio sustituye al de Finnhub.</p>
       <h3>Alertas mientras Yahoo falla</h3>
