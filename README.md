@@ -37,7 +37,9 @@ Además: `es/index.html` (`/es/` lleva a `/`), `404.html`, `sitemap.xml`, `robot
 
 Sale de [`docs/guia.md` de doji en el commit `8a26931`](https://github.com/dojicharts/doji/blob/8a269319b2bfbfd447b020ffb067bdcbd343ff12/docs/guia.md) (`8a269319b2bfbfd447b020ffb067bdcbd343ff12`): los mismos datos, escritos en cada idioma, sin añadir ninguno.
 
-El apartado «Conectar tu IA (MCP)» (`guia/ia.html` y `en/guide/ai.html`) sale ya del [commit `c862feb`](https://github.com/dojicharts/doji/blob/c862feb37f656f9595f8d29e706329d0f5528292/docs/guia.md) (`c862feb37f656f9595f8d29e706329d0f5528292`, doji 0.3.0), que añade la app de escritorio; los demás, todavía del `8a26931`. Ninguno trae ya la cinta de mercados, que doji quitó en el [commit `1c99580`](https://github.com/dojicharts/doji/commit/1c9958038102cadb867536f3d46b9945fde5d5f7) (`1c9958038102cadb867536f3d46b9945fde5d5f7`, doji 0.4.0): ni su apartado en «Gráfico» ni sus menciones en «Configuración» y «Guardar en Google Drive».
+El apartado «Conectar tu IA (MCP)» (`guia/ia.html` y `en/guide/ai.html`) sale ya del [commit `c862feb`](https://github.com/dojicharts/doji/blob/c862feb37f656f9595f8d29e706329d0f5528292/docs/guia.md) (`c862feb37f656f9595f8d29e706329d0f5528292`, doji 0.3.0), que añade la app de escritorio; los demás, salvo lo que se dice a continuación, todavía del `8a26931`. Ninguno trae ya la cinta de mercados, que doji quitó en el [commit `1c99580`](https://github.com/dojicharts/doji/commit/1c9958038102cadb867536f3d46b9945fde5d5f7) (`1c9958038102cadb867536f3d46b9945fde5d5f7`, doji 0.4.0): ni su apartado en «Gráfico» ni sus menciones en «Configuración» y «Guardar en Google Drive».
+
+El apartado «Temas» de «Gráfico» y el color de los soportes y resistencias en los temas claros (en «Indicadores») salen ya del [commit `81b015b`](https://github.com/dojicharts/doji/blob/81b015ba288d2ec1ad3d3dd5b065ad720080e061/docs/guia.md) (`81b015ba288d2ec1ad3d3dd5b065ad720080e061`, doji 0.4.0), que trae los diez temas.
 
 | Apartado de `docs/guia.md` | Español | Inglés |
 |---|---|---|
@@ -128,6 +130,24 @@ for name in ["doji-dark", "doji-light", "doji-dark-narrow", "doji-light-narrow"]
 ```
 
 Si cambia el tamaño, cambia `width` y `height` en las dos portadas. Mira cada captura antes de subirla: gráfico dibujado, lista completa y ningún aviso de error.
+
+### Los temas
+
+Los diez archivos `assets/shots/theme-*.webp` (`doji`, `midnight`, `light`, `dracula`, `catppuccin`, `one-dark-pro`, `tokyo-night`, `gruvbox`, `nord` y `solarized`) salen de doji 0.4.0 con datos de prueba. Para no mezclarlos con los de la portada, usa carpetas propias: `git clone --branch v0.4.0 https://github.com/dojicharts/doji.git /tmp/doji-themes`, `npm install` y `DOJI_DATA_DIR=/tmp/doji-themes-data PORT=4791 npm start`, como arriba. Prepara solo esto: AAPL en diario, medias móviles de 50 y 200, «Support & resistance» y «Volume profile», con la lista por defecto y sin dibujos, notas, posiciones ni cuenta.
+
+Para cada tema, elígelo con el botón de la paleta y, con doji en marcha, en otra Terminal y desde `/tmp/doji-themes`, haz la captura a 1280×800:
+
+```bash
+npm run shot -- http://127.0.0.1:4791 /tmp/theme-<nombre>.png 1280 800
+```
+
+Pásala a WebP (640×400) desde la carpeta de la web:
+
+```bash
+cwebp -q 86 -m 6 -resize 640 400 /tmp/theme-<nombre>.png -o assets/shots/theme-<nombre>.webp
+```
+
+Mira cada captura antes de subirla: gráfico dibujado, el tema que dice su nombre y ningún aviso de error. Si doji añade un tema, añade su captura a las dos páginas «Gráfico» (`guia/grafico.html` y `en/guide/chart.html`).
 
 ## Capturas del aviso de Mac
 
