@@ -37,7 +37,7 @@ Además: `es/index.html` (`/es/` lleva a `/`), `404.html`, `sitemap.xml`, `robot
 
 Sale de [`docs/guia.md` de doji en el commit `8a26931`](https://github.com/dojicharts/doji/blob/8a269319b2bfbfd447b020ffb067bdcbd343ff12/docs/guia.md) (`8a269319b2bfbfd447b020ffb067bdcbd343ff12`): los mismos datos, escritos en cada idioma, sin añadir ninguno.
 
-El apartado «Conectar tu IA (MCP)» (`guia/ia.html` y `en/guide/ai.html`) sale ya del [commit `c862feb`](https://github.com/dojicharts/doji/blob/c862feb37f656f9595f8d29e706329d0f5528292/docs/guia.md) (`c862feb37f656f9595f8d29e706329d0f5528292`, doji 0.3.0), que añade la app de escritorio; los demás, todavía del `8a26931`.
+El apartado «Conectar tu IA (MCP)» (`guia/ia.html` y `en/guide/ai.html`) sale ya del [commit `c862feb`](https://github.com/dojicharts/doji/blob/c862feb37f656f9595f8d29e706329d0f5528292/docs/guia.md) (`c862feb37f656f9595f8d29e706329d0f5528292`, doji 0.3.0), que añade la app de escritorio; los demás, todavía del `8a26931`. Ninguno trae ya la cinta de mercados, que doji quitó en el [commit `1c99580`](https://github.com/dojicharts/doji/commit/1c9958038102cadb867536f3d46b9945fde5d5f7) (`1c9958038102cadb867536f3d46b9945fde5d5f7`, doji 0.4.0): ni su apartado en «Gráfico» ni sus menciones en «Configuración» y «Guardar en Google Drive».
 
 | Apartado de `docs/guia.md` | Español | Inglés |
 |---|---|---|
@@ -110,7 +110,7 @@ npm run shot -- http://127.0.0.1:4791 /tmp/doji-dark.png 1440 900
 npm run shot -- http://127.0.0.1:4791 /tmp/doji-light.png 1440 900
 ```
 
-Para las de teléfono, pliega la lista (`Alt+W`), oculta la cinta de mercados («Hide ticker») y repite con los dos temas:
+Para las de teléfono, pliega la lista (`Alt+W`) y repite con los dos temas:
 
 ```bash
 npm run shot -- http://127.0.0.1:4791 /tmp/doji-dark-narrow.png 720 800
