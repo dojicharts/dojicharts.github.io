@@ -102,6 +102,20 @@ const internalPart = (url) => {
   return url
 }
 
+const matchesAnchor = (ids, anchor) => {
+  if (!ids) return false
+  if (ids.includes(anchor)) return true
+  if (!anchor.includes('%')) return false
+  let decoded
+  try {
+    decoded = decodeURIComponent(anchor)
+  } catch (error) {
+    if (error instanceof URIError) return false
+    throw error
+  }
+  return ids.includes(decoded)
+}
+
 const isLastmodDate = (value) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value ?? '')) return false
   // Date can roll an impossible day into the next month.
@@ -123,12 +137,14 @@ const inspect = (folder) => {
     if (internal === null) return
     links += 1
     if (!internal.startsWith('/') && !internal.startsWith('#')) return report(file, `relative link ${url}: start it with /`)
-    const [path, anchor] = [internal.split('#')[0].split('?')[0], internal.split('#')[1]]
+    const hash = internal.indexOf('#')
+    const path = (hash === -1 ? internal : internal.slice(0, hash)).split('?')[0]
+    const anchor = hash === -1 ? '' : internal.slice(hash + 1)
     if (path.endsWith('.html')) return report(file, `link ending in .html: ${url}`)
     const target = path === '' ? from : byAddress.get(path)
     const isFile = !target && all.includes(path.slice(1))
     if (!target && !isFile) return report(file, `broken link ${url}`)
-    if (anchor && !target?.ids.includes(anchor)) report(file, `broken anchor ${url}`)
+    if (anchor && !matchesAnchor(target?.ids, anchor)) report(file, `broken anchor ${url}`)
   }
 
   // Anything the browser fetches by itself must come from this site.

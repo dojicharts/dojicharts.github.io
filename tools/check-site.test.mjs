@@ -53,6 +53,47 @@ test('the site as it is has no problems', () => {
 broken('a broken link', page, '<a href="/privacidad">política', '<a href="/privacidaad">política', /broken link \/privacidaad/)
 broken('a broken anchor in another page', 'index.html', 'href="/primeros-pasos#ia"', 'href="/primeros-pasos#iax"', /broken anchor \/primeros-pasos#iax/)
 broken('a broken anchor in the same page', page, 'href="#arrancar"', 'href="#arrancarx"', /broken anchor #arrancarx/)
+
+test('an encoded anchor in the same page', () => {
+  const site = freshSite()
+  edit(site, page, 'href="#arrancar"', 'href="#%61rrancar"')
+  assert.deepEqual(checkSite(site), [])
+})
+
+test('an encoded anchor in another page after a query', () => {
+  const site = freshSite()
+  edit(site, 'index.html', 'href="/primeros-pasos#ia"', 'href="/primeros-pasos?x=1#%69a"')
+  assert.deepEqual(checkSite(site), [])
+})
+
+for (const [anchor, id] of [
+  ['caf%C3%A9+uno', 'café+uno'],
+  ['%61bc#x', 'abc#x'],
+  ['%61bc', '%61bc'],
+  ['mal%ZZ', 'mal%ZZ'],
+]) {
+  test(`#${anchor} matches the id "${id}"`, () => {
+    const site = freshSite()
+    edit(site, page, 'href="#arrancar"', `href="#${anchor}"`)
+    edit(site, page, '</body>', `<div id="${id}"></div></body>`)
+    assert.deepEqual(checkSite(site), [])
+  })
+}
+
+for (const anchor of ['#%2561rrancar', '#%61rrancar#x', '#mal%ZZ', '#%C3%28']) {
+  test(`a broken anchor is reported as written: ${anchor}`, () => {
+    const site = freshSite()
+    edit(site, page, 'href="#arrancar"', `href="${anchor}"`)
+    assert.deepEqual(checkSite(site), [`${page}: broken anchor ${anchor}`])
+  })
+}
+
+test('a broken encoded anchor in another page keeps the query and fragment', () => {
+  const site = freshSite()
+  edit(site, 'index.html', 'href="/primeros-pasos#ia"', 'href="/primeros-pasos?x=1#%69ax"')
+  assert.deepEqual(checkSite(site), ['index.html: broken anchor /primeros-pasos?x=1#%69ax'])
+})
+
 broken('a link ending in .html', page, '<a href="/privacidad">política', '<a href="/privacidad.html">política', /\.html/)
 broken('a relative link', page, '<a href="/privacidad">política', '<a href="privacidad">política', /relative link privacidad/)
 broken('a broken link written with the site’s own domain', page, `content="${url}/assets/og.png"`, `content="${url}/assets/nope.png"`, /broken link .*nope\.png/)
