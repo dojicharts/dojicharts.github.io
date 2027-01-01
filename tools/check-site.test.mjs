@@ -107,6 +107,25 @@ broken(
   /\/nope is not a page/,
 )
 broken('a sitemap entry without a date', 'sitemap.xml', '<lastmod>', '<lastmodx>', /lastmod/)
+for (const [date, valid] of [
+  ['2026-02-29', false],
+  ['2026-04-31', false],
+  ['2026-13-01', false],
+  ['2026-2-01', false],
+  ['2024-02-29', true],
+]) {
+  test(`sitemap lastmod ${date} is ${valid ? 'valid' : 'invalid'}`, () => {
+    const site = freshSite()
+    const sitemap = readFileSync(join(site, 'sitemap.xml'), 'utf8')
+    const rootEntry = sitemap.match(/<url>[\s\S]*?<\/url>/g)?.find((entry) => entry.includes(`<loc>${url}/</loc>`))
+    assert.ok(rootEntry)
+    const lastmod = /<lastmod>[^<]*<\/lastmod>/
+    assert.match(rootEntry, lastmod)
+    edit(site, 'sitemap.xml', rootEntry, rootEntry.replace(lastmod, `<lastmod>${date}</lastmod>`))
+    if (valid) assert.deepEqual(checkSite(site), [])
+    else assert.deepEqual(checkSite(site), [`sitemap.xml: ${url}/ needs a lastmod date`])
+  })
+}
 broken('a sitemap entry whose alternates differ', 'sitemap.xml', `hreflang="en" href="${url}/en/"/>`, `hreflang="en" href="${url}/en/privacy"/>`, /alternates/)
 broken('a robots.txt without the sitemap', 'robots.txt', 'Sitemap:', 'Map:', /sitemap/i)
 

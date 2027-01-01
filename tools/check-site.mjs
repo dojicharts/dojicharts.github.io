@@ -102,6 +102,13 @@ const internalPart = (url) => {
   return url
 }
 
+const isLastmodDate = (value) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value ?? '')) return false
+  // Date can roll an impossible day into the next month.
+  const date = new Date(`${value}T00:00:00Z`)
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+}
+
 const inspect = (folder) => {
   const problems = []
   const report = (file, what) => problems.push(`${file}: ${what}`)
@@ -204,7 +211,7 @@ const inspect = (folder) => {
     const page = listed.find((candidate) => ORIGIN + candidate.address === entry.loc)
     if (!page) report('sitemap.xml', `${entry.loc} is not a page`)
     if (entries.find((other) => other.loc === entry.loc) !== entry) report('sitemap.xml', `${entry.loc} is listed twice`)
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(entry.lastmod ?? '')) report('sitemap.xml', `${entry.loc} needs a lastmod date`)
+    if (!isLastmodDate(entry.lastmod)) report('sitemap.xml', `${entry.loc} needs a lastmod date`)
     if (page && entry.alternates.join() !== page.alternates.join()) report('sitemap.xml', `${entry.loc} has other alternates than the page`)
   }
   const robots = all.includes('robots.txt') ? readFileSync(join(folder, 'robots.txt'), 'utf8') : ''
